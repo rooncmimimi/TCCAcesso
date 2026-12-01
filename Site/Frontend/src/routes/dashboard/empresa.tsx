@@ -5,6 +5,8 @@ import { Briefcase, ClipboardList, Loader2, Users } from "lucide-react";
 import { EstruturaApp } from "@/layouts/EstruturaApp";
 import { Button } from "@/components/ui/button";
 import { GuardaAcesso } from "@/components/GuardaAcesso";
+import { PainelDaEmpresaDoAdministrador } from "@/components/dashboard/PainelDaEmpresaDoAdministrador";
+import { useSessao } from "@/hooks/useSessao";
 import { MetricaCard } from "@/components/dashboard/MetricaCard";
 import { MinhasVagas } from "@/components/dashboard/MinhasVagas";
 import { CandidaturasDaVaga } from "@/components/dashboard/CandidaturasDaVaga";
@@ -27,11 +29,26 @@ export const Route = createFileRoute("/dashboard/empresa")({
     ],
   }),
   component: () => (
-    <GuardaAcesso tipos={["empresa"]}>
-      <PainelEmpresa />
+    <GuardaAcesso tipos={["empresa", "administrador"]}>
+      <PainelPorTipo />
     </GuardaAcesso>
   ),
 });
+
+/** A empresa vê o painel dela; o administrador escolhe uma empresa e vê o painel dela. */
+function PainelPorTipo() {
+  const { usuario } = useSessao();
+
+  if (usuario?.tipo === "administrador") {
+    return (
+      <EstruturaApp>
+        <PainelDaEmpresaDoAdministrador />
+      </EstruturaApp>
+    );
+  }
+
+  return <PainelEmpresa />;
+}
 
 function PainelEmpresa() {
   const { t } = useIdioma();

@@ -55,7 +55,7 @@ export const empresasService = {
   },
 
   async vagasDaEmpresa(
-    params: { page?: number; limit?: number; status?: "aberta" | "pausada" | "encerrada" } = {},
+    params: { page?: number; limit?: number; status?: "aberta" | "pausada" | "encerrada"; empresaId?: string } = {},
   ): Promise<Paginado<Vaga>> {
     return buscarPaginado<Vaga>("/vagas/minhas", "vagas", params);
   },

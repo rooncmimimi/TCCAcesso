@@ -28,7 +28,7 @@ router.get("/", VagaController.listar);
 router.get(
     "/minhas",
     autenticacaoMiddleware,
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     VagaController.minhas
 );
 
@@ -49,11 +49,11 @@ router.get(
     VagaController.obterMidia
 );
 
-// Vídeo (mp4 ou webm) + transcrição obrigatória no mesmo envio. Só a empresa dona (o service confere).
+// Vídeo (mp4 ou webm) + transcrição obrigatória no mesmo envio. A empresa dona ou o administrador (o service confere).
 router.put(
     "/:id/midia/video",
     autenticacaoMiddleware,
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     validarUuidParam("id"),
     validacaoMiddleware,
     uploadVideoDaVaga.single("video"),
@@ -64,7 +64,7 @@ router.put(
 router.put(
     "/:id/midia/legenda",
     autenticacaoMiddleware,
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     validarUuidParam("id"),
     validacaoMiddleware,
     uploadLegenda.single("legenda"),
@@ -74,7 +74,7 @@ router.put(
 router.delete(
     "/:id/midia/legenda",
     autenticacaoMiddleware,
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     validarUuidParam("id"),
     validacaoMiddleware,
     VagaController.removerLegenda
@@ -83,7 +83,7 @@ router.delete(
 router.patch(
     "/:id/midia",
     autenticacaoMiddleware,
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     validarUuidParam("id"),
     validacaoMiddleware,
     VagaController.atualizarMidia
@@ -92,7 +92,7 @@ router.patch(
 router.delete(
     "/:id/midia",
     autenticacaoMiddleware,
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     validarUuidParam("id"),
     validacaoMiddleware,
     VagaController.removerMidia

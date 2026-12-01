@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { VagasTabela } from "@/components/admin/VagasTabela";
 import { NovaVagaDialog } from "@/components/dashboard/NovaVagaDialog";
@@ -27,7 +28,12 @@ function AdminVagas() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-extrabold">{t("cabecalho.vagas")}</h1>
         {/* O administrador também cria vaga, em nome de uma empresa aprovada que ele escolhe. */}
-        <NovaVagaDialog comoAdministrador />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild variant="outline" className="min-h-11">
+            <Link to="/dashboard/empresa">{t("cabecalho.painelIndicadores")}</Link>
+          </Button>
+          <NovaVagaDialog comoAdministrador />
+        </div>
       </div>
       <Card className="overflow-hidden p-0 shadow-none">
         <VagasTabela />

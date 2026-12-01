@@ -10,7 +10,8 @@ import {
     FavoritoVaga
 } from "../models/index.js";
 import sequelize from "../config/bancoDeDados.js";
-import { garantirEmpresaAprovadaSeForEmpresa } from "../utils/autorizacao.js";
+import { garantirEmpresaAprovadaSeForEmpresa, ehAdministrador } from "../utils/autorizacao.js";
+import ErroApi from "../utils/ErroApi.js";
 
 /**
  * Métricas agregadas.
@@ -57,11 +58,31 @@ class DashboardService {
         };
     }
 
-    async empresa(solicitante) {
+    /**
+     * Os números do painel da empresa. A conta de empresa vê os dela. O administrador vê os da
+     * empresa que escolheu (`empresaId`), para poder criar e acompanhar vagas em nome dela.
+     */
+    async empresa(solicitante, empresaId) {
         await garantirEmpresaAprovadaSeForEmpresa(solicitante);
 
-        const usuarioId = solicitante.id;
-        const empresa = await Empresa.findOne({ where: { usuarioId } });
+        let usuarioId = solicitante.id;
+        let empresa;
+
+        if (ehAdministrador(solicitante)) {
+            if (!empresaId) {
+                throw ErroApi.requisicaoInvalida("Informe de qual empresa é o painel.");
+            }
+
+            empresa = await Empresa.findByPk(empresaId);
+
+            if (!empresa) {
+                throw ErroApi.naoEncontrado("Empresa não encontrada.");
+            }
+
+            usuarioId = empresa.usuarioId;
+        } else {
+            empresa = await Empresa.findOne({ where: { usuarioId } });
+        }
 
         if (!empresa) {
             return {

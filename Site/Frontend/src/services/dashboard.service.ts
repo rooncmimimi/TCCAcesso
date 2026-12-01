@@ -15,8 +15,11 @@ export const dashboardService = {
     return data.metricas ?? {};
   },
 
-  async empresa(): Promise<MetricasEmpresa> {
-    const { data } = await clienteApi.get<{ metricas: MetricasEmpresa }>("/dashboard/empresa");
+  /** O administrador diz de qual empresa quer os números (`empresaId`); a conta de empresa vê os dela. */
+  async empresa(empresaId?: string): Promise<MetricasEmpresa> {
+    const { data } = await clienteApi.get<{ metricas: MetricasEmpresa }>("/dashboard/empresa", {
+      params: empresaId ? { empresaId } : undefined,
+    });
     return data.metricas ?? {};
   },
 

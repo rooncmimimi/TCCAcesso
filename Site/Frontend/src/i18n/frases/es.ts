@@ -1308,4 +1308,8 @@ export const ES: Record<string, string> = {
   "Adaptações respondidas": "Adaptaciones respondidas",
   "Adaptações retiradas": "Adaptaciones retiradas",
   "Adaptações encerradas": "Adaptaciones cerradas",
+  "Escolha uma empresa para ver os números dela e criar, editar e acompanhar as vagas em nome dela.": "Elige una empresa para ver sus números y crear, editar y seguir sus vacantes en su nombre.",
+  "Só aparecem empresas aprovadas: vaga de empresa em outra situação não aparece para ninguém.": "Solo aparecen empresas aprobadas: la vacante de una empresa en otra situación no se muestra a nadie.",
+  "Não foi possível carregar as empresas.": "No fue posible cargar las empresas.",
+  "Por privacidade, o administrador vê só os números das candidaturas, não quem se candidatou.": "Por privacidad, el administrador ve solo el número de candidaturas, no quién se postuló.",
 };

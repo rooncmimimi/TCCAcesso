@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatarDataHora } from "@/utils/formatacao";
 import type { LogAdmin } from "@/services/admin.service";
 import { tx } from "@/i18n/frases";
+import { rotuloDaAcao, rotuloDoValor } from "@/utils/rotulos";
 
 const ROTULOS_SNAPSHOT: Record<string, ChaveBase> = {
   id: "admin.detalheLogSheet.id",
@@ -34,7 +35,7 @@ function formatarValorSnapshot(chave: string, valor: unknown): string {
   if (chave === "publica") return valor ? tx("Sim") : tx("Não");
   if (chave === "midiaPorTipo" && typeof valor === "object") {
     const entradas = Object.entries(valor as Record<string, number>);
-    return entradas.length ? entradas.map(([tipo, qtd]) => `${qtd} ${tipo}`).join(", ") : tx("Nenhum");
+    return entradas.length ? entradas.map(([tipo, qtd]) => `${rotuloDoValor(tipo)}: ${qtd}`).join(", ") : tx("Nenhum");
   }
   return String(valor);
 }
@@ -62,13 +63,13 @@ export function DetalheLogSheet({
         {log && (
           <>
             <SheetHeader>
-              <SheetTitle className="font-mono text-base">{log.acao}</SheetTitle>
+              <SheetTitle className="text-base">{rotuloDaAcao(log.acao)}</SheetTitle>
               <SheetDescription>{formatarDataHora(log.criadoEm)}</SheetDescription>
             </SheetHeader>
 
             <div className="mt-4 space-y-4 text-sm">
               <div className="flex flex-wrap gap-2">
-                {log.entidadeTipo && <Badge variant="outline">{tx(log.entidadeTipo)}</Badge>}
+                {log.entidadeTipo && <Badge variant="outline">{rotuloDoValor(log.entidadeTipo)}</Badge>}
                 <Badge variant="secondary">{tx("Admin:")}{" "}{log.administrador?.nome ?? t("admin.conteudoDenunciado.contaRemovida")}</Badge>
               </div>
 

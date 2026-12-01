@@ -33,6 +33,7 @@ import {
   type VagaAdmin,
 } from "@/services/admin.service";
 import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 const STATUS: VagaAdmin["status"][] = ["aberta", "pausada", "encerrada"];
 
@@ -119,10 +120,10 @@ export function VagasTabela() {
                 <span className="block text-xs font-normal text-muted-foreground">{textoDoResumo(resumoDoMapa(vaga.acessibilidadeFisica))}</span>
               </TableCell>
               <TableCell>
-                {[vaga.cidade, vaga.estado].filter(Boolean).join("/") || (vaga.modalidade ? tx(vaga.modalidade) : "—")}
+                {[vaga.cidade, vaga.estado].filter(Boolean).join("/") || (vaga.modalidade ? rotuloDoValor(vaga.modalidade) : "—")}
               </TableCell>
               <TableCell>
-                <StatusBadge tom={TOM[vaga.status]}>{tx(vaga.status)}</StatusBadge>
+                <StatusBadge tom={TOM[vaga.status]}>{rotuloDoValor(vaga.status)}</StatusBadge>
               </TableCell>
               <TableCell>
                 <Select
@@ -137,7 +138,7 @@ export function VagasTabela() {
                   <SelectContent>
                     {STATUS.map((status) => (
                       <SelectItem key={status} value={status}>
-                        {tx(status)}
+                        {rotuloDoValor(status)}
                       </SelectItem>
                     ))}
                   </SelectContent>

@@ -12,6 +12,7 @@ import denunciaService, { MOTIVO_ROTULO } from "@/services/denuncia.service";
 import { useIdioma } from "@/hooks/useIdioma";
 import { textoDaPagina } from "@/i18n/textoDaPagina";
 import { tx, localeAtual } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 export const Route = createFileRoute("/admin/usuarios/$usuarioId")({
   head: () => ({
@@ -83,7 +84,7 @@ function AdminUsuarioDetalhe() {
           </div>
           <div>
             <p className="text-xs font-bold uppercase text-muted-foreground">{t("admin.usuariosusuarioId.tipo")}</p>
-            <p className="mt-1 text-sm capitalize">{tx(usuario.tipoUsuario)}</p>
+            <p className="mt-1 text-sm">{rotuloDoValor(usuario.tipoUsuario)}</p>
           </div>
           <div>
             <p className="text-xs font-bold uppercase text-muted-foreground">{t("admin.usuariosusuarioId.cadastradoEm")}</p>
@@ -116,7 +117,7 @@ function AdminUsuarioDetalhe() {
                   >
                     {MOTIVO_ROTULO[denuncia.motivo]}
                   </Link>{" "}
-                  <span className="text-muted-foreground">— {tx(denuncia.status)}</span>
+                  <span className="text-muted-foreground">— {rotuloDoValor(denuncia.status)}</span>
                 </li>
               ))}
             </ul>

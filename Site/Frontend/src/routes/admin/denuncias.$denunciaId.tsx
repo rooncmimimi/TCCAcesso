@@ -34,6 +34,7 @@ import denunciaService, {
   type StatusDenuncia,
 } from "@/services/denuncia.service";
 import { tx, localeAtual } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 export const Route = createFileRoute("/admin/denuncias/$denunciaId")({
   head: () => ({
@@ -175,7 +176,7 @@ function AdminDenunciaDetalhe() {
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold sm:text-3xl">{tx`Denúncia de ${tx(denuncia.entidadeTipo)}`}</h1>
+        <h1 className="text-2xl font-extrabold sm:text-3xl">{tx`Denúncia de ${rotuloDoValor(denuncia.entidadeTipo).toLowerCase()}`}</h1>
         <StatusBadge tom={STATUS_TOM[denuncia.status]}>{t(STATUS_ROTULO[denuncia.status])}</StatusBadge>
       </div>
 

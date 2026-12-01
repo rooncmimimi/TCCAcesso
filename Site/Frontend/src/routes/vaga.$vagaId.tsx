@@ -39,6 +39,7 @@ import { PlayerDeVideoAcessivel } from "@/components/vagas/PlayerDeVideoAcessive
 import { ExplicacaoDeRequisitos } from "@/components/acessibilidade/ExplicacaoDeRequisitos";
 import { BotaoComparar } from "@/components/vagas/BotaoComparar";
 import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 export const Route = createFileRoute("/vaga/$vagaId")({
   head: () => ({
@@ -223,7 +224,7 @@ function DetalheVaga() {
         <ul className="mt-3 flex flex-wrap gap-2">
           <li>
             <Badge variant="secondary" className="font-medium">
-              {tx(vaga.status)}
+              {rotuloDoValor(vaga.status)}
             </Badge>
           </li>
           {vaga.publicoAlvo && vaga.publicoAlvo !== "geral" && (

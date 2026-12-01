@@ -34,6 +34,7 @@ import {
   type UsuarioAdmin,
 } from "@/services/admin.service";
 import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 const TIPOS = ["todos", "candidato", "empresa", "administrador"] as const;
 
@@ -48,18 +49,20 @@ export function UsuariosTabela() {
   const queryClient = useQueryClient();
 
   const [pagina, setPagina] = useState(1);
+  // O que está no formulário só vale depois de "Filtrar" (ou Enter).
   const [busca, setBusca] = useState("");
   const [tipo, setTipo] = useState<(typeof TIPOS)[number]>("todos");
+  const [filtro, setFiltro] = useState<{ nome: string; tipo: (typeof TIPOS)[number] }>({ nome: "", tipo: "todos" });
   const [alvo, setAlvo] = useState<UsuarioAdmin | null>(null);
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["admin", "usuarios", pagina, busca, tipo],
+    queryKey: ["admin", "usuarios", pagina, filtro.nome, filtro.tipo],
     queryFn: () =>
       listarUsuarios({
         page: pagina,
         limit: 10,
-        nome: busca || undefined,
-        tipoUsuario: tipo === "todos" ? undefined : tipo,
+        nome: filtro.nome || undefined,
+        tipoUsuario: filtro.tipo === "todos" ? undefined : filtro.tipo,
       }),
     enabled: Boolean(usuarioLogado),
   });
@@ -83,6 +86,7 @@ export function UsuariosTabela() {
         className="flex flex-wrap items-end gap-3 p-4"
         onSubmit={(evento) => {
           evento.preventDefault();
+          setFiltro({ nome: busca.trim(), tipo });
           setPagina(1);
         }}
       >
@@ -93,25 +97,22 @@ export function UsuariosTabela() {
             value={busca}
             onChange={(evento) => setBusca(evento.target.value)}
             placeholder={t("admin.usuariosTabela.nomeDoUsuario")}
-            className="mt-1"
+            className="mt-1 h-11"
           />
         </div>
         <div className="w-48">
           <Label htmlFor="tipo-usuarios">{t("admin.usuariosTabela.tipo")}</Label>
           <Select
             value={tipo}
-            onValueChange={(valor) => {
-              setTipo(valor as (typeof TIPOS)[number]);
-              setPagina(1);
-            }}
+            onValueChange={(valor) => setTipo(valor as (typeof TIPOS)[number])}
           >
-            <SelectTrigger id="tipo-usuarios" className="mt-1">
+            <SelectTrigger id="tipo-usuarios" className="mt-1 h-11">
               <SelectValue placeholder={t("admin.usuariosTabela.todos")} />
             </SelectTrigger>
             <SelectContent>
               {TIPOS.map((item) => (
                 <SelectItem key={item} value={item}>
-                  {item === "todos" ? tx("Todos") : item}
+                  {item === "todos" ? tx("Todos") : rotuloDoValor(item)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -157,7 +158,7 @@ export function UsuariosTabela() {
                       com `break-all`, o e-mail quebraria a cada caractere e a tabela ficaria
                       ilegível em telas menores. */}
                   <TableCell className="whitespace-nowrap">{usuario.email}</TableCell>
-                  <TableCell className="capitalize">{tx(usuario.tipoUsuario)}</TableCell>
+                  <TableCell>{rotuloDoValor(usuario.tipoUsuario)}</TableCell>
                   <TableCell>
                     <StatusBadge tom={usuario.ativo ? "sucesso" : "perigo"}>
                       {usuario.ativo ? tx("Ativo") : tx("Bloqueado")}

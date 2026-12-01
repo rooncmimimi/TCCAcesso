@@ -19,7 +19,7 @@ import { AvisoAprovacaoEmpresa } from "./AvisoAprovacaoEmpresa";
 import { LinhaDoTempoUsuario } from "./LinhaDoTempoUsuario";
 import { useIdioma } from "@/hooks/useIdioma";
 import type { ChaveBase } from "@/i18n/dicionarios";
-import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 /**
  * Perfil empresarial: dados, vagas abertas, publicações e seguidores da empresa.
@@ -238,7 +238,7 @@ export function PerfilEmpresa({ usuarioId }: { usuarioId?: string } = {}) {
                     </p>
                   </div>
                   <Badge variant={vaga.status === "aberta" ? "default" : "secondary"} className="shrink-0 font-medium">
-                    {tx(vaga.status)}
+                    {rotuloDoValor(vaga.status)}
                   </Badge>
                 </li>
               ))}

@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { Vaga } from "@/types";
 import { cn } from "@/lib/utils";
 import { ICONE_RECURSO_ACESSIBILIDADE, rotuloDoContrato } from "@/components/dashboard/constantesVaga";
-import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 export function VagaCard({
   vaga,
@@ -92,7 +92,7 @@ export function VagaCard({
                 })}
               <li>
                 <Badge variant="secondary" className="font-medium">
-                  {tx(vaga.status)}
+                  {rotuloDoValor(vaga.status)}
                 </Badge>
               </li>
             </ul>

@@ -124,7 +124,7 @@ export function PostagensTabela() {
             value={busca}
             onChange={(evento) => setBusca(evento.target.value)}
             placeholder={t("admin.postagensTabela.exPalavraNaPublicacao")}
-            className="mt-1"
+            className="mt-1 h-11"
           />
         </div>
         <Button type="submit" className="min-h-11 gap-1.5">

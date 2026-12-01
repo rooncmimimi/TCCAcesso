@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
@@ -66,6 +66,20 @@ describe("tabela de usuários do painel", () => {
     expect(screen.getByRole("button", { name: "Desbloquear Eduardo Empresa" })).toBeInTheDocument();
     // O nome da pessoa é o link para o detalhe dela.
     expect(screen.getByRole("link", { name: "Carla Candidata" })).toBeInTheDocument();
+  });
+});
+
+describe("filtro de usuários", () => {
+  it("só busca quando a pessoa aperta Filtrar", async () => {
+    renderizar();
+    await screen.findByText("Carla Candidata");
+    expect(screen.getByRole("cell", { name: "Candidato" })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Buscar por nome"), { target: { value: " Carla " } });
+    expect(admin.listarUsuarios).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Filtrar" }));
+    await waitFor(() => expect(admin.listarUsuarios).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, nome: "Carla" })));
   });
 });
 

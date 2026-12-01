@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ROTULO_PUBLICO_ALVO_CURTO, rotuloDoContrato } from "@/components/dashboard/constantesVaga";
 import type { Vaga } from "@/types";
 import { useIdioma } from "@/hooks/useIdioma";
-import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 /** Card compacto de vaga em destaque, usado na página inicial. */
 export function VagaDestaqueCard({ vaga }: { vaga: Vaga }) {
@@ -35,7 +35,7 @@ export function VagaDestaqueCard({ vaga }: { vaga: Vaga }) {
             </span>
           )}
           <span>
-            · {tx(vaga.modalidade)}
+            · {rotuloDoValor(vaga.modalidade)}
             {local ? ` · ${local}` : ""}
           </span>
         </p>

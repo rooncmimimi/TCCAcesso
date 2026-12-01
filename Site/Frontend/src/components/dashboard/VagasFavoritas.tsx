@@ -9,6 +9,7 @@ import { dashboardService } from "@/services/dashboard.service";
 import { useIdioma } from "@/hooks/useIdioma";
 import type { ChaveBase } from "@/i18n/dicionarios";
 import { tx } from "@/i18n/frases";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 /** Vagas que o candidato marcou como favoritas. */
 export function VagasFavoritas() {
@@ -58,7 +59,7 @@ export function VagasFavoritas() {
                     {vaga.cidade ?? t("dashboard.vagasFavoritas.localNaoInformado")} · {t(`vaga.modalidade.${vaga.modalidade}` as ChaveBase)}
                   </p>
                   <Badge variant="secondary" className="mt-2 font-medium">
-                    {tx(vaga.status)}
+                    {rotuloDoValor(vaga.status)}
                   </Badge>
                 </li>
               ))}

@@ -14,6 +14,7 @@ import { empresasService } from "@/services/empresas.service";
 import type { Vaga } from "@/types";
 import { useIdioma } from "@/hooks/useIdioma";
 import { textoDaPagina } from "@/i18n/textoDaPagina";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 export const Route = createFileRoute("/dashboard/empresa")({
   head: () => ({
@@ -53,7 +54,7 @@ function PainelEmpresa() {
 
   const porStatus = data?.candidaturasPorStatus ?? {};
   const resumoTextual = Object.entries(porStatus)
-    .map(([status, total]) => `${status}: ${total}`)
+    .map(([status, total]) => `${rotuloDoValor(status)}: ${total}`)
     .join(", ");
 
   if (carregandoEmpresa) {

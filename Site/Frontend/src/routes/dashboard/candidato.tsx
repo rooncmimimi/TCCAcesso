@@ -10,6 +10,7 @@ import { VagasFavoritas } from "@/components/dashboard/VagasFavoritas";
 import { dashboardService } from "@/services/dashboard.service";
 import { useIdioma } from "@/hooks/useIdioma";
 import { textoDaPagina } from "@/i18n/textoDaPagina";
+import { rotuloDoValor } from "@/utils/rotulos";
 
 export const Route = createFileRoute("/dashboard/candidato")({
   head: () => ({
@@ -37,7 +38,7 @@ function PainelCandidato() {
 
   const porStatus = data?.candidaturasPorStatus ?? {};
   const resumoTextual = Object.entries(porStatus)
-    .map(([status, total]) => `${status}: ${total}`)
+    .map(([status, total]) => `${rotuloDoValor(status)}: ${total}`)
     .join(", ");
 
   return (

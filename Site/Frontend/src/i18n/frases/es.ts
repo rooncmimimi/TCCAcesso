@@ -1312,4 +1312,5 @@ export const ES: Record<string, string> = {
   "Só aparecem empresas aprovadas: vaga de empresa em outra situação não aparece para ninguém.": "Solo aparecen empresas aprobadas: la vacante de una empresa en otra situación no se muestra a nadie.",
   "Não foi possível carregar as empresas.": "No fue posible cargar las empresas.",
   "Por privacidade, o administrador vê só os números das candidaturas, não quem se candidatou.": "Por privacidad, el administrador ve solo el número de candidaturas, no quién se postuló.",
+  "Vagas da empresa": "Vacantes de la empresa",
 };

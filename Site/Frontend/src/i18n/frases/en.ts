@@ -1312,4 +1312,5 @@ export const EN: Record<string, string> = {
   "Só aparecem empresas aprovadas: vaga de empresa em outra situação não aparece para ninguém.": "Only approved companies appear here: a job from a company in any other status is not shown to anyone.",
   "Não foi possível carregar as empresas.": "Could not load the companies.",
   "Por privacidade, o administrador vê só os números das candidaturas, não quem se candidatou.": "For privacy, the administrator sees only the number of applications, not who applied.",
+  "Vagas da empresa": "Company jobs",
 };

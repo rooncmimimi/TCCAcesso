@@ -227,9 +227,21 @@ class EmpresaService {
             garantirDono(solicitante, empresa.usuarioId);
             garantirEmpresaAprovada(empresa, solicitante);
 
-            await empresa.update(this.filtrarCampos(data, solicitante), {
+            const campos = this.filtrarCampos(data, solicitante);
+
+            await empresa.update(campos, {
                 transaction
             });
+
+            // O logotipo é a foto da conta da empresa. O cabeçalho, o feed, os comentários e a busca
+            // mostram a foto da CONTA (`usuarios.foto_perfil`); só a página da empresa lia `empresas.logo`.
+            // Gravar os dois juntos, na mesma transação, mantém a foto igual em todo lugar.
+            if (campos.logo !== undefined) {
+                await Usuario.update(
+                    { fotoPerfil: empresa.getDataValue("logo") },
+                    { where: { id: empresa.usuarioId }, transaction }
+                );
+            }
 
             await transaction.commit();
 

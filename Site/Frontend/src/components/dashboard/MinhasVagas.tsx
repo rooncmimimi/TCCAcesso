@@ -107,7 +107,7 @@ export function MinhasVagas({
   return (
     <Card className="shadow-none">
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
-        <CardTitle className="text-lg">{t("dashboard.minhasVagas.minhasVagas")}</CardTitle>
+        <CardTitle className="text-lg">{empresaId ? tx("Vagas da empresa") : t("dashboard.minhasVagas.minhasVagas")}</CardTitle>
         <NovaVagaDialog comoAdministrador={Boolean(empresaId)} empresaFixa={empresaId} />
       </CardHeader>
       <Tabs defaultValue="aberta" className="px-6 pb-6">

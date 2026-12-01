@@ -245,6 +245,13 @@ export function CabecalhoApp() {
             )}
             {usuario?.tipo === "administrador" && (
               <DropdownMenuItem asChild>
+                <Link to="/dashboard/empresa">
+                  <LayoutDashboard aria-hidden="true" /> {t("cabecalho.painelIndicadores")}
+                </Link>
+              </DropdownMenuItem>
+            )}
+            {usuario?.tipo === "administrador" && (
+              <DropdownMenuItem asChild>
                 <Link to="/admin">
                   <ShieldCheck aria-hidden="true" /> {t("cabecalho.painelAdmin")}
                 </Link>

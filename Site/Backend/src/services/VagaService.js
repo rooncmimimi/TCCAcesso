@@ -269,7 +269,10 @@ class VagaService {
      * chamada.
      */
     async buscarPorEmpresaAutenticada(solicitante, query) {
-        const empresa = await this.empresaDoUsuario(solicitante.id);
+        // O administrador vê o painel da empresa que escolheu (`empresaId`); a empresa, sempre o dela.
+        const empresa = ehAdministrador(solicitante)
+            ? await this.empresaParaVagaDoAdministrador(query.empresaId)
+            : await this.empresaDoUsuario(solicitante.id);
 
         garantirEmpresaAprovada(empresa, solicitante);
 
@@ -379,8 +382,9 @@ class VagaService {
     }
 
     /* Atualizar (empresa dona ou administrador) */
-    async atualizar(id, data, solicitante) {
+    async atualizar(id, data, solicitante, contexto = {}) {
         const transaction = await sequelize.transaction();
+        let auditoria = null;
 
         try {
             const vaga = await this.buscarVagaComEmpresa(id, transaction);
@@ -388,17 +392,38 @@ class VagaService {
             garantirDono(solicitante, vaga.empresa.usuarioId);
             garantirEmpresaAprovada(vaga.empresa, solicitante);
 
+            const campos = this.filtrarCampos(data);
+
             await vaga.update(
-                { ...this.filtrarCampos(data), ...this.normalizarAmbiente(data, vaga.acessibilidadeFisica ?? {}) },
+                { ...campos, ...this.normalizarAmbiente(data, vaga.acessibilidadeFisica ?? {}) },
                 { transaction }
             );
             await transaction.commit();
 
-            return this.buscarPorId(id);
+            // Editar a vaga de outra empresa é ato de moderação: fica no log. Só os NOMES dos campos
+            // vão para o registro, nunca o conteúdo.
+            if (ehAdministrador(solicitante) && String(vaga.empresa.usuarioId) !== String(solicitante.id)) {
+                auditoria = {
+                    administradorId: solicitante.id,
+                    acao: "editar_vaga",
+                    entidadeTipo: "vaga",
+                    entidadeId: vaga.id,
+                    descricao: `Vaga "${vaga.titulo}" editada pelo administrador.`,
+                    metadados: { campos: Object.keys(campos) },
+                    ip: contexto.ip,
+                    userAgent: contexto.userAgent
+                };
+            }
         } catch (erro) {
             await transaction.rollback();
             throw erro;
         }
+
+        if (auditoria) {
+            await AdminAuditoriaService.registrar(auditoria);
+        }
+
+        return this.buscarPorId(id);
     }
 
     /**

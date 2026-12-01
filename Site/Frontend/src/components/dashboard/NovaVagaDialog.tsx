@@ -50,9 +50,11 @@ const CAMPOS_DO_RASCUNHO = ["titulo", "descricao", "requisitos", "requisitosDese
  * Quem publica é a empresa autenticada, e a vaga nasce na empresa dela. Com `comoAdministrador`, o
  * mesmo formulário serve ao administrador, que não tem empresa: ele escolhe, entre as APROVADAS, a
  * que vai receber a vaga (`empresaId`). O servidor confere isso de novo — o seletor é conveniência,
- * não a regra.
+ * não a regra. Dentro do painel de uma empresa, o administrador já escolheu a empresa
+ * (`empresaFixa`): o seletor some e a vaga vai para ela.
  */
-export function NovaVagaDialog({ comoAdministrador = false }: { comoAdministrador?: boolean } = {}) {
+export function NovaVagaDialog({ comoAdministrador = false, empresaFixa }: { comoAdministrador?: boolean; empresaFixa?: string } = {}) {
+  const escolheEmpresa = comoAdministrador && !empresaFixa;
   const { t } = useIdioma();
   const [aberto, setAberto] = useState(false);
   const [publicoAlvo, setPublicoAlvo] = useState<PublicoAlvoVaga>("pcd");
@@ -80,7 +82,7 @@ export function NovaVagaDialog({ comoAdministrador = false }: { comoAdministrado
   const empresas = useQuery({
     queryKey: ["admin", "empresas-aprovadas"],
     queryFn: () => listarEmpresas({ status: "aprovada", limit: 100 }),
-    enabled: comoAdministrador && aberto,
+    enabled: escolheEmpresa && aberto,
   });
 
   const criar = useMutation({
@@ -104,7 +106,7 @@ export function NovaVagaDialog({ comoAdministrador = false }: { comoAdministrado
 
     criar.mutate({
       // Só o administrador manda isto; para a conta de empresa o servidor ignora e usa a da sessão.
-      ...(comoAdministrador ? { empresaId: texto("empresaId") } : {}),
+      ...(comoAdministrador ? { empresaId: empresaFixa ?? texto("empresaId") } : {}),
       titulo: texto("titulo"),
       descricao: texto("descricao"),
       requisitos: texto("requisitos") || null,
@@ -157,7 +159,7 @@ export function NovaVagaDialog({ comoAdministrador = false }: { comoAdministrado
         >
           <AvisoDeRascunho rascunho={rascunho.rascunho} aoRestaurar={rascunho.restaurar} aoDescartar={rascunho.descartar} />
 
-          {comoAdministrador ? (
+          {escolheEmpresa ? (
             <div className="space-y-2">
               <Label htmlFor="empresaId">{t("dashboard.novaVagaDialog.empresaDaVaga")}</Label>
               <select

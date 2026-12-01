@@ -16,7 +16,7 @@ router.get(
 
 router.get(
     "/empresa",
-    exigirTipoUsuarioMiddleware("empresa"),
+    exigirTipoUsuarioMiddleware("empresa", "administrador"),
     DashboardController.empresa
 );
 

@@ -641,4 +641,11 @@ export const FRASES_DO_SERVIDOR: ReadonlyArray<readonly [string, string, string]
   ["Não foi possível extrair texto deste PDF — ele pode ser uma imagem escaneada. Envie um PDF com texto selecionável ou um DOCX.","Could not extract text from this PDF — it may be a scanned image. Send a PDF with selectable text or a DOCX.","No fue posible extraer texto de este PDF — puede ser una imagen escaneada. Envía un PDF con texto seleccionable o un DOCX."],
   ["Não foi possível extrair texto deste arquivo DOCX.","Could not extract text from this DOCX file.","No fue posible extraer texto de este archivo DOCX."],
   ["Extração automática só é suportada para PDF e DOCX. Arquivos .doc (formato antigo do Word) não são suportados — salve como .docx ou PDF e envie novamente.","Automatic extraction only supports PDF and DOCX. .doc files (old Word format) are not supported — save as .docx or PDF and send it again.","La extracción automática solo admite PDF y DOCX. Los archivos .doc (formato antiguo de Word) no se admiten — guárdalo como .docx o PDF y envíalo de nuevo."],
+  ["Informe de qual empresa é o painel.","Say which company the panel is for.","Indica de qué empresa es el panel."],
+  ["Vaga \"{0}\" editada pelo administrador.","Job \"{0}\" edited by the administrator.","Vacante \"{0}\" editada por el administrador."],
+  ["Vídeo em Libras enviado da vaga \"{0}\" pelo administrador.","Libras video sent for job \"{0}\" by the administrator.","Video en Libras enviado de la vacante \"{0}\" por el administrador."],
+  ["Legenda do vídeo enviada da vaga \"{0}\" pelo administrador.","Video captions sent for job \"{0}\" by the administrator.","Subtítulos del video enviados de la vacante \"{0}\" por el administrador."],
+  ["Legenda do vídeo removida da vaga \"{0}\" pelo administrador.","Video captions removed from job \"{0}\" by the administrator.","Subtítulos del video eliminados de la vacante \"{0}\" por el administrador."],
+  ["Transcrição do vídeo atualizada da vaga \"{0}\" pelo administrador.","Video transcript updated for job \"{0}\" by the administrator.","Transcripción del video actualizada de la vacante \"{0}\" por el administrador."],
+  ["Vídeo em Libras removido da vaga \"{0}\" pelo administrador.","Libras video removed from job \"{0}\" by the administrator.","Video en Libras eliminado de la vacante \"{0}\" por el administrador."],
 ];

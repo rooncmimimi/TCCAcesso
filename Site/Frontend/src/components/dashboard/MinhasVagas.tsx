@@ -17,17 +17,20 @@ function ListaVagasPorStatus({
   status,
   vagaSelecionada,
   onSelecionar,
+  empresaId,
 }: {
   status: StatusVaga;
   vagaSelecionada: string | null;
   onSelecionar: (vaga: Vaga) => void;
+  empresaId?: string;
 }) {
   const { t } = useIdioma();
   const [pagina, setPagina] = useState(1);
 
   const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["minhas-vagas", status, pagina],
-    queryFn: () => empresasService.vagasDaEmpresa({ status, page: pagina, limit: 5 }),
+    // A chave da empresa só entra quando é o administrador: a da própria empresa não muda.
+    queryKey: empresaId ? ["minhas-vagas", status, pagina, empresaId] : ["minhas-vagas", status, pagina],
+    queryFn: () => empresasService.vagasDaEmpresa({ status, page: pagina, limit: 5, ...(empresaId ? { empresaId } : {}) }),
   });
 
   if (isLoading) {
@@ -63,7 +66,7 @@ function ListaVagasPorStatus({
       <ul className="space-y-3">
         {data.dados.map((vaga) => (
           <li key={vaga.id}>
-            <VagaEmpresaCard vaga={vaga} selecionada={vagaSelecionada === vaga.id} onVerCandidaturas={onSelecionar} />
+            <VagaEmpresaCard vaga={vaga} selecionada={vagaSelecionada === vaga.id} onVerCandidaturas={onSelecionar} semCandidaturas={Boolean(empresaId)} />
           </li>
         ))}
       </ul>
@@ -93,16 +96,19 @@ function ListaVagasPorStatus({
 export function MinhasVagas({
   vagaSelecionada,
   onSelecionar,
+  empresaId,
 }: {
   vagaSelecionada: string | null;
   onSelecionar: (vaga: Vaga) => void;
+  /** Só o administrador usa: as vagas desta empresa, e a vaga nova vai para ela. */
+  empresaId?: string;
 }) {
   const { t } = useIdioma();
   return (
     <Card className="shadow-none">
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
         <CardTitle className="text-lg">{t("dashboard.minhasVagas.minhasVagas")}</CardTitle>
-        <NovaVagaDialog />
+        <NovaVagaDialog comoAdministrador={Boolean(empresaId)} empresaFixa={empresaId} />
       </CardHeader>
       <Tabs defaultValue="aberta" className="px-6 pb-6">
         <TabsList>
@@ -111,13 +117,13 @@ export function MinhasVagas({
           <TabsTrigger value="encerrada">{ROTULO_STATUS_VAGA.encerrada}</TabsTrigger>
         </TabsList>
         <TabsContent value="aberta">
-          <ListaVagasPorStatus status="aberta" vagaSelecionada={vagaSelecionada} onSelecionar={onSelecionar} />
+          <ListaVagasPorStatus status="aberta" vagaSelecionada={vagaSelecionada} onSelecionar={onSelecionar} empresaId={empresaId} />
         </TabsContent>
         <TabsContent value="pausada">
-          <ListaVagasPorStatus status="pausada" vagaSelecionada={vagaSelecionada} onSelecionar={onSelecionar} />
+          <ListaVagasPorStatus status="pausada" vagaSelecionada={vagaSelecionada} onSelecionar={onSelecionar} empresaId={empresaId} />
         </TabsContent>
         <TabsContent value="encerrada">
-          <ListaVagasPorStatus status="encerrada" vagaSelecionada={vagaSelecionada} onSelecionar={onSelecionar} />
+          <ListaVagasPorStatus status="encerrada" vagaSelecionada={vagaSelecionada} onSelecionar={onSelecionar} empresaId={empresaId} />
         </TabsContent>
       </Tabs>
     </Card>

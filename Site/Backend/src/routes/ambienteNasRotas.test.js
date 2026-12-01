@@ -41,21 +41,21 @@ describe("rotas públicas", () => {
     });
 });
 
-describe("gestão do vídeo: só empresa", () => {
+describe("gestão do vídeo: empresa e administrador", () => {
     it.each([
         ["put", "/:id/midia/video"],
         ["put", "/:id/midia/legenda"],
         ["delete", "/:id/midia/legenda"],
         ["patch", "/:id/midia"],
         ["delete", "/:id/midia"]
-    ])("%s %s exige sessão e papel de empresa", (metodo, caminho) => {
+    ])("%s %s exige sessão e papel de empresa ou administrador", (metodo, caminho) => {
         const handlers = camadas(vagaRoutes, metodo, caminho);
 
         expect(handlers, caminho).toBeDefined();
         expect(handlers).toContain(autenticacaoMiddleware);
         expect(aceita(handlers, "empresa")).toBe(true);
         expect(aceita(handlers, "candidato")).toBe(false);
-        expect(aceita(handlers, "administrador")).toBe(false);
+        expect(aceita(handlers, "administrador")).toBe(true);
     });
 
     it("o envio do vídeo passa por sessão, papel, validação, upload, armazenamento privado e só então o controller", () => {

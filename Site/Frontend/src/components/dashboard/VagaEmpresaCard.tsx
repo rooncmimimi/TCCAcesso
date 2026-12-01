@@ -49,10 +49,13 @@ export function VagaEmpresaCard({
   vaga,
   selecionada,
   onVerCandidaturas,
+  semCandidaturas = false,
 }: {
   vaga: Vaga;
   selecionada: boolean;
   onVerCandidaturas: (vaga: Vaga) => void;
+  /** No painel visto pelo administrador: só o número de candidaturas, nunca quem se candidatou. */
+  semCandidaturas?: boolean;
 }) {
   const { t } = useIdioma();
   const queryClient = useQueryClient();
@@ -118,14 +121,17 @@ export function VagaEmpresaCard({
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button
-            size="sm"
-            variant={selecionada ? "default" : "outline"}
-            className="min-h-9 gap-1"
-            onClick={() => onVerCandidaturas(vaga)}
-          >
-            <Users className="size-4" aria-hidden="true" /> {t("admin.graficosRelatorios.candidaturas")}
-          </Button>
+          {semCandidaturas ? null : (
+            <Button
+              size="sm"
+              variant={selecionada ? "default" : "outline"}
+              className="min-h-9 gap-1"
+              onClick={() => onVerCandidaturas(vaga)}
+            >
+              <Users className="size-4" aria-hidden="true" /> {t("admin.graficosRelatorios.candidaturas")}
+            </Button>
+  
+          )}
 
           <Button asChild size="sm" variant="outline" className="min-h-9 gap-1">
             <Link to="/vaga/$vagaId" params={{ vagaId: vaga.id }}>

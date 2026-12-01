@@ -35,7 +35,7 @@ class VagaController {
 
     async enviarVideo(req, res, next) {
         try {
-            const midia = await VagaMidiaService.salvarVideo(req.params.id, req.file, req.body, req.user);
+            const midia = await VagaMidiaService.salvarVideo(req.params.id, req.file, req.body, req.user, contextoRequisicao(req));
 
             return res.status(200).json({ sucesso: true, midia });
         } catch (erro) {
@@ -45,7 +45,7 @@ class VagaController {
 
     async enviarLegenda(req, res, next) {
         try {
-            const midia = await VagaMidiaService.salvarLegenda(req.params.id, req.file, req.user);
+            const midia = await VagaMidiaService.salvarLegenda(req.params.id, req.file, req.user, contextoRequisicao(req));
 
             return res.status(200).json({ sucesso: true, midia });
         } catch (erro) {
@@ -55,7 +55,7 @@ class VagaController {
 
     async removerLegenda(req, res, next) {
         try {
-            const midia = await VagaMidiaService.removerLegenda(req.params.id, req.user);
+            const midia = await VagaMidiaService.removerLegenda(req.params.id, req.user, contextoRequisicao(req));
 
             return res.status(200).json({ sucesso: true, midia });
         } catch (erro) {
@@ -65,7 +65,7 @@ class VagaController {
 
     async atualizarMidia(req, res, next) {
         try {
-            const midia = await VagaMidiaService.atualizarTextos(req.params.id, req.body, req.user);
+            const midia = await VagaMidiaService.atualizarTextos(req.params.id, req.body, req.user, contextoRequisicao(req));
 
             return res.status(200).json({ sucesso: true, midia });
         } catch (erro) {
@@ -75,7 +75,7 @@ class VagaController {
 
     async removerMidia(req, res, next) {
         try {
-            const resultado = await VagaMidiaService.remover(req.params.id, req.user);
+            const resultado = await VagaMidiaService.remover(req.params.id, req.user, contextoRequisicao(req));
 
             return res.status(200).json({ sucesso: true, ...resultado });
         } catch (erro) {
@@ -121,7 +121,8 @@ class VagaController {
             const vaga = await VagaService.atualizar(
                 req.params.id,
                 req.body,
-                req.user
+                req.user,
+                contextoRequisicao(req)
             );
 
             return res.status(200).json({ sucesso: true, vaga });

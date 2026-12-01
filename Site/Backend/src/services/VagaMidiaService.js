@@ -1,6 +1,7 @@
 import { VagaMidia } from "../models/index.js";
 import ErroApi from "../utils/ErroApi.js";
-import { garantirDono, garantirEmpresaAprovada } from "../utils/autorizacao.js";
+import { garantirDono, garantirEmpresaAprovada, ehAdministrador } from "../utils/autorizacao.js";
+import AdminAuditoriaService from "./AdminAuditoriaService.js";
 import { gerarUrlAssinada } from "../utils/supabaseStorage.js";
 import { urlPublica, LIMITE_LEGENDA_BYTES } from "../middlewares/uploadMiddleware.js";
 import ArmazenamentoService from "./ArmazenamentoService.js";
@@ -13,7 +14,8 @@ const limpar = (texto) => (typeof texto === "string" ? texto.replace(/\r\n/g, "\
 /**
  * Vídeo da vaga em Libras (um por vaga), com TRANSCRIÇÃO obrigatória e legenda WebVTT opcional.
  *
- * - Só a empresa dona da vaga (empresa aprovada) envia, troca e remove. A visibilidade do vídeo é a
+ * - Só a empresa dona da vaga (empresa aprovada) envia, troca e remove; o administrador faz o mesmo em nome
+ *   da empresa, e isso fica na auditoria. A visibilidade do vídeo é a
  *   da própria vaga (`VagaService.buscarPorId`): vaga que o público não vê, mídia que o público não vê.
  * - O arquivo vai para o bucket PRIVADO; a URL é assinada e temporária, resolvida a cada leitura.
  * - O vídeo só existe com a transcrição: quem não consegue ver ou ouvir o vídeo lê o texto.
@@ -29,6 +31,24 @@ class VagaMidiaService {
         garantirEmpresaAprovada(vaga.empresa, solicitante);
 
         return vaga;
+    }
+
+    /** Mexer no vídeo da vaga de outra empresa é ato de moderação: vai para o log, sem copiar o conteúdo. */
+    async auditar(vaga, solicitante, acao, descricao, contexto = {}) {
+        if (!ehAdministrador(solicitante) || String(vaga.empresa.usuarioId) === String(solicitante.id)) {
+            return;
+        }
+
+        await AdminAuditoriaService.registrar({
+            administradorId: solicitante.id,
+            acao,
+            entidadeTipo: "vaga",
+            entidadeId: vaga.id,
+            descricao: `${descricao} da vaga "${vaga.titulo}" pelo administrador.`,
+            metadados: { empresaId: vaga.empresa.id },
+            ip: contexto.ip,
+            userAgent: contexto.userAgent
+        });
     }
 
     async paraResposta(midia) {
@@ -79,13 +99,13 @@ class VagaMidiaService {
         await ArmazenamentoService.removerArquivoFisico(urlPublica(arquivo), { privado: true }).catch(() => false);
     }
 
-    async salvarVideo(vagaId, arquivo, corpo, solicitante) {
+    async salvarVideo(vagaId, arquivo, corpo, solicitante, contexto = {}) {
         try {
             if (!arquivo) {
                 throw ErroApi.requisicaoInvalida("Envie o arquivo de vídeo (MP4 ou WEBM).");
             }
 
-            await this.vagaDaEmpresa(vagaId, solicitante);
+            const vaga = await this.vagaDaEmpresa(vagaId, solicitante);
             const textos = this.validarTextos(corpo ?? {});
             const existente = await VagaMidia.findOne({ where: { vagaId } });
             const anterior = existente?.videoCaminho ?? null;
@@ -97,6 +117,8 @@ class VagaMidiaService {
                 await ArmazenamentoService.removerArquivoFisico(anterior, { privado: true }).catch(() => false);
             }
 
+            await this.auditar(vaga, solicitante, "enviar_video_vaga", "Vídeo em Libras enviado", contexto);
+
             return this.paraResposta(midia);
         } catch (erro) {
             await this.descartarArquivoNovo(arquivo);
@@ -105,12 +127,12 @@ class VagaMidiaService {
     }
 
     /** Legenda WebVTT para o vídeo já enviado. Texto, validado de novo aqui. */
-    async salvarLegenda(vagaId, arquivo, solicitante) {
+    async salvarLegenda(vagaId, arquivo, solicitante, contexto = {}) {
         if (!arquivo?.buffer) {
             throw ErroApi.requisicaoInvalida("Envie a legenda no formato WebVTT (.vtt).");
         }
 
-        await this.vagaDaEmpresa(vagaId, solicitante);
+        const vaga = await this.vagaDaEmpresa(vagaId, solicitante);
         const midia = await VagaMidia.findOne({ where: { vagaId } });
 
         if (!midia) {
@@ -128,34 +150,37 @@ class VagaMidiaService {
         }
 
         await midia.update({ legendaVtt: texto });
+        await this.auditar(vaga, solicitante, "atualizar_video_vaga", "Legenda do vídeo enviada", contexto);
 
         return this.paraResposta(midia);
     }
 
-    async removerLegenda(vagaId, solicitante) {
-        await this.vagaDaEmpresa(vagaId, solicitante);
+    async removerLegenda(vagaId, solicitante, contexto = {}) {
+        const vaga = await this.vagaDaEmpresa(vagaId, solicitante);
         const midia = await VagaMidia.findOne({ where: { vagaId } });
 
         if (!midia) throw ErroApi.naoEncontrado("Esta vaga não tem vídeo.");
 
         await midia.update({ legendaVtt: null });
+        await this.auditar(vaga, solicitante, "atualizar_video_vaga", "Legenda do vídeo removida", contexto);
 
         return this.paraResposta(midia);
     }
 
-    async atualizarTextos(vagaId, corpo, solicitante) {
-        await this.vagaDaEmpresa(vagaId, solicitante);
+    async atualizarTextos(vagaId, corpo, solicitante, contexto = {}) {
+        const vaga = await this.vagaDaEmpresa(vagaId, solicitante);
         const midia = await VagaMidia.findOne({ where: { vagaId } });
 
         if (!midia) throw ErroApi.naoEncontrado("Esta vaga não tem vídeo.");
 
         await midia.update(this.validarTextos({ transcricao: corpo?.transcricao ?? midia.transcricao, descricao: corpo?.descricao ?? midia.descricao }));
+        await this.auditar(vaga, solicitante, "atualizar_video_vaga", "Transcrição do vídeo atualizada", contexto);
 
         return this.paraResposta(midia);
     }
 
-    async remover(vagaId, solicitante) {
-        await this.vagaDaEmpresa(vagaId, solicitante);
+    async remover(vagaId, solicitante, contexto = {}) {
+        const vaga = await this.vagaDaEmpresa(vagaId, solicitante);
         const midia = await VagaMidia.findOne({ where: { vagaId } });
 
         if (!midia) return { removido: false };
@@ -163,6 +188,7 @@ class VagaMidiaService {
         const caminho = midia.videoCaminho;
         await midia.destroy();
         await ArmazenamentoService.removerArquivoFisico(caminho, { privado: true }).catch(() => false);
+        await this.auditar(vaga, solicitante, "remover_video_vaga", "Vídeo em Libras removido", contexto);
 
         return { removido: true };
     }

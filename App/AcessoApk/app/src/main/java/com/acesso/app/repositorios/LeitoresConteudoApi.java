@@ -120,6 +120,31 @@ final class LeitoresConteudoApi {
         return lista;
     }
 
+    /**
+     * {@code { itens: [{ tipo: "postagem" | "compartilhamento", criadoEm, comentario?, postagem: {...} }] }}: a linha do
+     * tempo de um perfil. Item sem publicação (por exemplo, a original foi removida) é ignorado.
+     */
+    static List<com.acesso.app.modelos.ItemLinhaDoTempo> linhaDoTempo(JsonObject json, long agora) {
+        List<com.acesso.app.modelos.ItemLinhaDoTempo> itens = new ArrayList<>();
+        for (JsonElement elemento : lista(json, "itens")) {
+            if (!elemento.isJsonObject()) {
+                continue;
+            }
+            JsonObject dados = elemento.getAsJsonObject();
+            JsonObject postagem = objeto(dados, "postagem");
+            if (postagem == null) {
+                continue;
+            }
+            com.acesso.app.modelos.ItemLinhaDoTempo item = new com.acesso.app.modelos.ItemLinhaDoTempo();
+            item.compartilhamento = "compartilhamento".equals(texto(dados, "tipo"));
+            item.quando = TempoRelativo.formatar(texto(dados, "criadoEm"), agora);
+            item.comentario = texto(dados, "comentario");
+            item.publicacao = publicacao(postagem, agora);
+            itens.add(item);
+        }
+        return itens;
+    }
+
     static Publicacao publicacao(JsonObject json, long agora) {
         Publicacao publicacao = new Publicacao();
         publicacao.id = texto(json, "id");

@@ -170,6 +170,20 @@ public class RepositorioConteudoApi implements RepositorioConteudo {
                 retorno, json -> null);
     }
 
+    /** GET /api/postagens/usuario/:usuarioId/linha-do-tempo?page=1&limit=20 */
+    @Override
+    public void linhaDoTempo(SessaoUsuario sessao, String usuarioId,
+                             RetornoRepositorio<List<com.acesso.app.modelos.ItemLinhaDoTempo>> retorno) {
+        if (!estaConfigurada(retorno) || !idValido(usuarioId, retorno)) {
+            return;
+        }
+        executor.executarComSessao(
+                token -> requisicoes.get("postagens/usuario/" + usuarioId + "/linha-do-tempo", token,
+                        "page", "1", "limit", String.valueOf(TAMANHO_PAGINA)),
+                retorno,
+                json -> LeitoresConteudoApi.linhaDoTempo(json, relogio.get()));
+    }
+
     /** POST /api/traducoes { textos, origem, destino } -> { textos } */
     @Override
     public void traduzir(SessaoUsuario sessao, List<String> textos, String origem, String destino,

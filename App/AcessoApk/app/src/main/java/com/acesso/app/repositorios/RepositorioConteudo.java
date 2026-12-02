@@ -54,6 +54,15 @@ public interface RepositorioConteudo {
     }
 
     /**
+     * GET /api/postagens/usuario/:usuarioId/linha-do-tempo: as publicações e os compartilhamentos de um perfil,
+     * intercalados por data (mais recente primeiro). Sem integração, a lista vem vazia.
+     */
+    default void linhaDoTempo(SessaoUsuario sessao, String usuarioId,
+                              RetornoRepositorio<List<com.acesso.app.modelos.ItemLinhaDoTempo>> retorno) {
+        retorno.aoConcluir(new java.util.ArrayList<>());
+    }
+
+    /**
      * POST /api/traducoes { textos, origem, destino }: traduz conteúdo público (publicação, comentário) pelo servidor,
      * na mesma ordem. Sem integração, devolve os textos como estão.
      */

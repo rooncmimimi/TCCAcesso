@@ -1,6 +1,5 @@
 package com.acesso.app.fragmentos;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,31 +14,29 @@ import com.acesso.app.R;
 import com.acesso.app.databinding.FragmentoPerfilBinding;
 import com.acesso.app.modelos.PerfilConta;
 import com.acesso.app.modelos.SessaoUsuario;
-import com.acesso.app.telas.TelaAcessibilidade;
-import com.acesso.app.utilitarios.DialogoDeIdioma;
-import com.acesso.app.telas.TelaCadastro;
-import com.acesso.app.telas.TelaCandidaturas;
-import com.acesso.app.telas.TelaConversas;
 import com.acesso.app.telas.TelaEditarPerfil;
-import com.acesso.app.telas.TelaTermos;
 import com.acesso.app.telas.TelaVaga;
-import com.acesso.app.utilitarios.AtalhosSistema;
+import com.acesso.app.utilitarios.ExibidorEstado;
+import com.acesso.app.utilitarios.ExibidorLinhaDoTempo;
 import com.acesso.app.utilitarios.ExibidorPerfil;
 import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.viewmodels.EstadoConteudo;
+import com.acesso.app.viewmodels.ViewModelLinhaDoTempo;
 import com.acesso.app.viewmodels.ViewModelPerfil;
 import com.acesso.app.viewmodels.ViewModelSessao;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * Aba Perfil: o perfil profissional da conta (cabeçalho e seções, como o perfil do site) e, abaixo,
- * atalhos da conta e do app e o botão Sair. Enquanto o servidor não responde, mostra o que está na sessão.
+ * Aba Perfil: o seu perfil (cabeçalho e seções profissionais, como o perfil do site), o botão de editar e a linha
+ * do tempo com as suas publicações e os seus compartilhamentos. Os atalhos da conta e do app (candidaturas,
+ * mensagens, idioma, termos, sair...) ficam na aba Configurações. Enquanto o servidor não responde, mostra o que
+ * está na sessão.
  */
 public class FragmentoPerfil extends Fragment {
 
     private FragmentoPerfilBinding componentes;
     private ViewModelSessao viewModelSessao;
     private ViewModelPerfil viewModelPerfil;
+    private ViewModelLinhaDoTempo viewModelLinhaDoTempo;
     /** Dados da conta vindos do servidor; enquanto não chegam (ou se falhar), vale o que está na sessão. */
     private PerfilConta perfilServidor;
 
@@ -48,7 +45,6 @@ public class FragmentoPerfil extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflador, @Nullable ViewGroup container,
                              @Nullable Bundle estadoSalvo) {
         componentes = FragmentoPerfilBinding.inflate(inflador, container, false);
-        // Mesmo ViewModel da TelaPrincipal: ao sair, é ela quem leva à apresentação.
         viewModelSessao = new ViewModelProvider(requireActivity()).get(ViewModelSessao.class);
         viewModelSessao.getSessao().observe(getViewLifecycleOwner(), this::mostrarConta);
         viewModelPerfil = new ViewModelProvider(requireActivity()).get(ViewModelPerfil.class);
@@ -56,28 +52,21 @@ public class FragmentoPerfil extends Fragment {
         viewModelPerfil.carregar();
 
         SessaoUsuario sessao = viewModelSessao.getSessao().getValue();
-        // Candidaturas são da pessoa candidata; a empresa acompanha as recebidas no Painel.
-        componentes.botaoCandidaturas.setVisibility(sessao != null && sessao.ehEmpresa() ? View.GONE : View.VISIBLE);
-        componentes.botaoCandidaturas.setOnClickListener(v -> TelaCandidaturas.abrir(requireContext()));
-        // A conta de empresa nasce de uma conta de pessoa (regra da API): o atalho fica aqui, na conta da pessoa.
-        componentes.botaoCadastrarEmpresa.setVisibility(viewModelSessao.podeCadastrarEmpresa(sessao) ? View.VISIBLE : View.GONE);
-        componentes.botaoCadastrarEmpresa.setOnClickListener(v ->
-                startActivity(TelaCadastro.intencaoParaEmpresa(requireContext())));
-        componentes.botaoMensagens.setOnClickListener(v -> TelaConversas.abrir(requireContext()));
         componentes.botaoEditarPerfil.setOnClickListener(v -> TelaEditarPerfil.abrir(requireContext()));
-        viewModelPerfil.getResumo().observe(getViewLifecycleOwner(), resumo -> {
-            ExibidorPerfil.seguidores(componentes.cabecalho, resumo, sessao != null && sessao.ehEmpresa());
-        });
-        componentes.botaoSair.setOnClickListener(v -> confirmarSaida());
-        componentes.botaoAcessibilidade.setOnClickListener(v -> TelaAcessibilidade.abrir(requireContext()));
-        componentes.botaoIdioma.setOnClickListener(v -> DialogoDeIdioma.mostrar(requireActivity()));
-        componentes.botaoTermos.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), TelaTermos.class)));
-        componentes.botaoFaleConosco.setOnClickListener(v -> {
-            if (!AtalhosSistema.escreverParaEquipe(requireContext())) {
-                MensagemStatus.mostrarAviso(componentes.mensagemStatus, getString(R.string.sem_app_email));
+        viewModelPerfil.getResumo().observe(getViewLifecycleOwner(), resumo ->
+                ExibidorPerfil.seguidores(componentes.cabecalho, resumo, sessao != null && sessao.ehEmpresa()));
+
+        viewModelLinhaDoTempo = new ViewModelProvider(requireActivity()).get(ViewModelLinhaDoTempo.class);
+        viewModelLinhaDoTempo.getItens().observe(getViewLifecycleOwner(), estado -> {
+            componentes.listaLinhaDoTempo.removeAllViews();
+            boolean vazio = estado != null && estado.dados != null && estado.dados.isEmpty();
+            if (ExibidorEstado.mostrar(componentes.estadoLinhaDoTempo, estado, vazio,
+                    getString(R.string.perfil_sem_publicacoes), viewModelLinhaDoTempo::carregar)) {
+                ExibidorLinhaDoTempo.mostrar(requireContext(), getLayoutInflater(),
+                        componentes.listaLinhaDoTempo, estado.dados);
             }
         });
+        viewModelLinhaDoTempo.carregar();
         return componentes.getRoot();
     }
 
@@ -85,17 +74,26 @@ public class FragmentoPerfil extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (!isHidden() && viewModelPerfil != null) {
-            viewModelPerfil.carregar();
+        if (!isHidden()) {
+            recarregar();
         }
     }
 
-    /** A aba fica no FragmentManager: a cada volta a ela, busca de novo os dados da conta. */
+    /** A aba fica no FragmentManager: a cada volta a ela, busca de novo os dados da conta e a linha do tempo. */
     @Override
     public void onHiddenChanged(boolean oculto) {
         super.onHiddenChanged(oculto);
-        if (!oculto && viewModelPerfil != null) {
+        if (!oculto) {
+            recarregar();
+        }
+    }
+
+    private void recarregar() {
+        if (viewModelPerfil != null) {
             viewModelPerfil.carregar();
+        }
+        if (viewModelLinhaDoTempo != null) {
+            viewModelLinhaDoTempo.carregar();
         }
     }
 
@@ -132,15 +130,6 @@ public class FragmentoPerfil extends Fragment {
             ExibidorPerfil.secoes(componentes.secoes, perfilServidor, true, getLayoutInflater(),
                     vaga -> TelaVaga.abrir(requireContext(), vaga.id));
         }
-    }
-
-    private void confirmarSaida() {
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.sair_confirmar_titulo)
-                .setMessage(R.string.sair_confirmar_mensagem)
-                .setNegativeButton(R.string.cancelar, null)
-                .setPositiveButton(R.string.acao_sair, (dialogo, botao) -> viewModelSessao.sair())
-                .show();
     }
 
     @Override

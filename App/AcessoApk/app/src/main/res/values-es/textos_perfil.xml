@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_configuracoes">Ajustes</string>
+    <string name="configuracoes_titulo">Ajustes</string>
+    <string name="perfil_secao_publicacoes">Publicaciones y compartidos</string>
+    <string name="perfil_compartilhou">Compartiste · %1$s</string>
+    <string name="perfil_sem_publicacoes">Aún no has publicado ni compartido nada. Toca Escribir publicación en Inicio.</string>
+</resources>

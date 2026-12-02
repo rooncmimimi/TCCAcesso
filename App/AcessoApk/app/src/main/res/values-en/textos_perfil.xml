@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_configuracoes">Settings</string>
+    <string name="configuracoes_titulo">Settings</string>
+    <string name="perfil_secao_publicacoes">Posts and shares</string>
+    <string name="perfil_compartilhou">You shared · %1$s</string>
+    <string name="perfil_sem_publicacoes">You have not posted or shared anything yet. Tap Write a post on the Home tab.</string>
+</resources>

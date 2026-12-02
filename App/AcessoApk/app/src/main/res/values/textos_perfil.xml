@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra de baixo, Configurações e a linha do tempo do perfil -->
+<resources>
+    <string name="aba_configuracoes">Configurações</string>
+    <string name="configuracoes_titulo">Configurações</string>
+    <string name="perfil_secao_publicacoes">Publicações e compartilhamentos</string>
+    <string name="perfil_compartilhou">Você compartilhou · %1$s</string>
+    <string name="perfil_sem_publicacoes">Você ainda não publicou nem compartilhou nada. Toque em Escrever publicação, no Início.</string>
+</resources>

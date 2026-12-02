@@ -18,6 +18,7 @@ import com.acesso.app.utilitarios.ExibidorImagem;
 import com.acesso.app.utilitarios.MargensSistema;
 import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.utilitarios.Rotulos;
+import com.acesso.app.utilitarios.TextoComLinks;
 import com.acesso.app.viewmodels.EstadoConteudo;
 import com.acesso.app.viewmodels.ViewModelComentarios;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -65,7 +66,9 @@ public class TelaComentarios extends TelaAutenticada {
 
         String autor = getIntent().getStringExtra(EXTRA_AUTOR);
         componentes.textoAutorPublicacao.setText(autor);
-        componentes.textoConteudoPublicacao.setText(getIntent().getStringExtra(EXTRA_CONTEUDO));
+        String conteudoDaPublicacao = getIntent().getStringExtra(EXTRA_CONTEUDO);
+        TextoComLinks.aplicar(componentes.textoConteudoPublicacao,
+                conteudoDaPublicacao == null ? "" : conteudoDaPublicacao, null);
         componentes.resumoPublicacao.setContentDescription(autor + ": " + getIntent().getStringExtra(EXTRA_CONTEUDO));
 
         viewModel = new ViewModelProvider(this).get(ViewModelComentarios.class);
@@ -145,7 +148,7 @@ public class TelaComentarios extends TelaAutenticada {
         String quando = comentario.editado
                 ? comentario.quando + " · " + getString(R.string.comentarios_editado) : comentario.quando;
         item.textoQuando.setText(quando);
-        item.textoComentario.setText(comentario.texto);
+        TextoComLinks.aplicar(item.textoComentario, comentario.texto == null ? "" : comentario.texto, comentario.mencoes);
         item.balao.setContentDescription(nome + ", " + quando + ": " + comentario.texto);
         item.textoAutor.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         item.textoQuando.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.acesso.app.R;
 import com.acesso.app.databinding.FragmentoCriarBinding;
+import com.acesso.app.modelos.NovaPublicacao;
 import com.acesso.app.modelos.SessaoUsuario;
 import com.acesso.app.repositorios.FabricaRepositorios;
 import com.acesso.app.utilitarios.GerenciadorSessao;
@@ -40,6 +41,21 @@ public class FragmentoCriar extends Fragment {
     private FragmentoCriarBinding componentes;
     private ViewModelCriar viewModel;
     private boolean ehEmpresa;
+    private CompositorDePublicacao compositor;
+
+    /** Fotos e vídeos: registrados aqui (e não ao inflar a tela) porque registrar com o fragmento iniciado não é permitido. */
+    private final androidx.activity.result.ActivityResultLauncher<String> escolherFoto = registerForActivityResult(
+            CompositorDePublicacao.contratoDeSelecao(), uris -> {
+                if (compositor != null) {
+                    compositor.adicionar(uris, true);
+                }
+            });
+    private final androidx.activity.result.ActivityResultLauncher<String> escolherVideo = registerForActivityResult(
+            CompositorDePublicacao.contratoDeSelecao(), uris -> {
+                if (compositor != null) {
+                    compositor.adicionar(uris, false);
+                }
+            });
 
     /** Valores (da API) escolhidos nas listas suspensas, na ordem de Rotulos. */
     private String modalidade = "presencial";
@@ -79,9 +95,21 @@ public class FragmentoCriar extends Fragment {
         }
         mostrarFormulario(ehEmpresa && componentes.grupoTipoCriacao.getCheckedButtonId() == R.id.botaoOpcaoVaga);
 
+        compositor = new CompositorDePublicacao(this, componentes, escolherFoto, escolherVideo);
+        compositor.ligar();
         componentes.botaoEnviar.setOnClickListener(v -> enviar());
         observarViewModel();
         return componentes.getRoot();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (compositor != null) {
+            compositor.desligar();
+            compositor = null;
+        }
+        componentes = null;
     }
 
     /** Pedido de outra aba (ex.: "Publicar nova vaga" no Painel): mostra o formulário certo, sem recriar a aba. */
@@ -148,8 +176,27 @@ public class FragmentoCriar extends Fragment {
             formulario.recursosAcessibilidade = recursos;
             viewModel.criarVaga(formulario);
         } else {
-            viewModel.publicar(String.valueOf(componentes.entradaPublicacao.getText()));
+            publicar(false);
         }
+    }
+
+    /**
+     * Como no site: se há imagem sem descrição, avisa antes de publicar; quem usa leitor de tela não vai saber o que
+     * há nela. Não bloqueia: a pessoa decide ({@code ignorarAviso}).
+     */
+    private void publicar(boolean ignorarAviso) {
+        NovaPublicacao publicacao = compositor.montar(String.valueOf(componentes.entradaPublicacao.getText()));
+        int semDescricao = publicacao.imagensSemDescricao();
+        if (semDescricao > 0 && !ignorarAviso) {
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.criar_sem_descricao_titulo)
+                    .setMessage(R.string.criar_sem_descricao_texto)
+                    .setNegativeButton(R.string.criar_sem_descricao_voltar, null)
+                    .setPositiveButton(R.string.criar_sem_descricao_publicar, (dialogo, botao) -> publicar(true))
+                    .show();
+            return;
+        }
+        viewModel.publicar(publicacao);
     }
 
     private void observarViewModel() {
@@ -199,6 +246,7 @@ public class FragmentoCriar extends Fragment {
     }
 
     private void limparCampos() {
+        compositor.limpar();
         componentes.entradaPublicacao.setText(null);
         componentes.entradaTituloVaga.setText(null);
         componentes.entradaDescricaoVaga.setText(null);
@@ -211,9 +259,4 @@ public class FragmentoCriar extends Fragment {
         campo.setError(erros.get(chave));
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        componentes = null;
-    }
 }

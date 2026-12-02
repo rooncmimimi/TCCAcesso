@@ -5,7 +5,9 @@ import android.content.Context;
 import com.acesso.app.modelos.Candidatura;
 import com.acesso.app.modelos.EscolhaDeCompartilhamento;
 import com.acesso.app.modelos.ItemBusca;
+import com.acesso.app.modelos.NovaPublicacao;
 import com.acesso.app.modelos.OpcoesDeCompartilhamento;
+import com.acesso.app.modelos.PerfilParaMarcar;
 import com.acesso.app.modelos.PerfilConta;
 import com.acesso.app.modelos.PreviaDaCandidatura;
 import com.acesso.app.modelos.Publicacao;
@@ -64,6 +66,18 @@ public class RepositorioConteudoApi implements RepositorioConteudo {
         }
         executor.executarComSessao(
                 token -> requisicoes.get("postagens", token, "page", "1", "limit", String.valueOf(TAMANHO_PAGINA)),
+                retorno,
+                json -> LeitoresConteudoApi.publicacoes(json, relogio.get()));
+    }
+
+    /** GET /api/postagens?hashtag=tag&page=1&limit=20 */
+    @Override
+    public void listarPublicacoesDaHashtag(SessaoUsuario sessao, String tag, RetornoRepositorio<List<Publicacao>> retorno) {
+        if (!estaConfigurada(retorno)) {
+            return;
+        }
+        executor.executarComSessao(
+                token -> requisicoes.get("postagens", token, "hashtag", tag, "page", "1", "limit", String.valueOf(TAMANHO_PAGINA)),
                 retorno,
                 json -> LeitoresConteudoApi.publicacoes(json, relogio.get()));
     }
@@ -135,6 +149,36 @@ public class RepositorioConteudoApi implements RepositorioConteudo {
         }
         JsonObject corpo = LeitoresConteudoApi.corpoPostagem(conteudo);
         executor.executarComSessao(token -> requisicoes.post("postagens", token, corpo), retorno, json -> null);
+    }
+
+    /**
+     * POST /api/postagens (multipart): {@code conteudo}, {@code arquivos} (até 4), {@code descricoesAnexos} (JSON, uma
+     * por arquivo no mesmo índice) e {@code mencoes} (JSON). Sem arquivo, vai o mesmo corpo de sempre.
+     */
+    @Override
+    public void publicar(SessaoUsuario sessao, NovaPublicacao publicacao, RetornoRepositorio<Void> retorno) {
+        if (!estaConfigurada(retorno)) {
+            return;
+        }
+        if (publicacao.anexos.isEmpty() && publicacao.mencoes.isEmpty()) {
+            publicar(sessao, publicacao.conteudo, retorno);
+            return;
+        }
+        java.util.Map<String, String> campos = LeitoresConteudoApi.camposDaPublicacao(publicacao);
+        executor.executarComSessao(
+                token -> requisicoes.postMultipart("postagens", token, campos, "arquivos", publicacao.anexos),
+                retorno, json -> null);
+    }
+
+    /** GET /api/busca/mencoes?q= */
+    @Override
+    public void perfisParaMarcar(SessaoUsuario sessao, String termo, RetornoRepositorio<List<PerfilParaMarcar>> retorno) {
+        if (!estaConfigurada(retorno)) {
+            return;
+        }
+        executor.executarComSessao(
+                token -> requisicoes.get("busca/mencoes", token, "q", termo),
+                retorno, LeitoresSocialApi::perfisParaMarcar);
     }
 
     /** POST /api/vagas (só empresa aprovada; a API recusa as outras com 403) */

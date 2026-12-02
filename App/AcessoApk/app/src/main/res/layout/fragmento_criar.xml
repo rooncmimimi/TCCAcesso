@@ -74,6 +74,57 @@
                     android:inputType="textMultiLine|textCapSentences"
                     android:minLines="5" />
             </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Perfis sugeridos quando a pessoa digita "@" -->
+            <LinearLayout
+                android:id="@+id/listaSugestoes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/acesso_fundo_secundario"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botaoAdicionarFoto"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:text="@string/criar_adicionar_foto" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botaoAdicionarVideo"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:text="@string/criar_adicionar_video" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/avisoAnexo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/listaAnexos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
         </LinearLayout>
 
         <!-- ===== Vaga (só empresa) ===== -->

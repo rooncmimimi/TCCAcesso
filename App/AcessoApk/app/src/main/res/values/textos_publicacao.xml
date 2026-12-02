@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Publicações: hashtags, fotos e vídeos, marcação de perfis -->
+<resources>
+    <string name="hashtag_sem_publicacoes">Nenhuma publicação com esta hashtag.</string>
+
+    <!-- Criar publicação: fotos, vídeos e marcação de perfis -->
+    <string name="criar_adicionar_foto">Adicionar foto</string>
+    <string name="criar_adicionar_video">Adicionar vídeo</string>
+    <string name="criar_remover_anexo">Remover</string>
+    <string name="criar_descricao_imagem">Descrição da imagem (para quem não enxerga)</string>
+    <string name="criar_descricao_video">Descrição do vídeo (opcional)</string>
+    <string name="criar_anexos_limite">Você pode anexar até %1$d arquivos.</string>
+    <string name="criar_anexo_grande">“%1$s” passa do limite de %2$d MB.</string>
+    <string name="criar_anexo_ilegivel">Não foi possível ler “%1$s”.</string>
+    <string name="criar_anexo_lendo">Preparando o arquivo…</string>
+    <string name="criar_anexo_adicionado">“%1$s” adicionado.</string>
+    <string name="criar_anexo_removido">Arquivo removido.</string>
+    <string name="criar_sem_descricao_titulo">Imagem sem descrição</string>
+    <string name="criar_sem_descricao_texto">Quem usa leitor de tela não vai saber o que há na imagem. Descreva antes de publicar ou publique assim mesmo.</string>
+    <string name="criar_sem_descricao_voltar">Voltar e descrever</string>
+    <string name="criar_sem_descricao_publicar">Publicar assim mesmo</string>
+    <string name="criar_perfis_para_marcar">Perfis para marcar</string>
+    <string name="criar_perfil_empresa">Empresa</string>
+    <string name="criar_perfil_pessoa">Pessoa</string>
+    <string name="criar_perfil_marcar">Marcar %1$s</string>
+</resources>

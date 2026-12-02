@@ -31,6 +31,7 @@ import com.acesso.app.utilitarios.ExibidorImagem;
 import com.acesso.app.utilitarios.GerenciadorSessao;
 import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.utilitarios.Rotulos;
+import com.acesso.app.utilitarios.TextoComLinks;
 import com.acesso.app.viewmodels.ViewModelInicio;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -114,7 +115,8 @@ public class FragmentoInicio extends Fragment {
                 detalhes += " · " + getString(R.string.publicacao_editada);
             }
             item.textoDetalhes.setText(detalhes);
-            item.textoConteudo.setText(publicacao.conteudo);
+            TextoComLinks.aplicar(item.textoConteudo, publicacao.conteudo == null ? "" : publicacao.conteudo,
+                    publicacao.mencoes);
             item.textoConteudo.setVisibility(publicacao.conteudo == null || publicacao.conteudo.trim().isEmpty()
                     ? View.GONE : View.VISIBLE);
             item.textoInteracoes.setText(getString(R.string.publicacao_contagem,

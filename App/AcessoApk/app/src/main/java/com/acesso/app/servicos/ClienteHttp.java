@@ -25,7 +25,8 @@ public final class ClienteHttp {
                 // A API no plano grátis do Render dorme quando fica parada e a primeira resposta leva cerca
                 // de 30 s ("partida a frio"): com 20 s o primeiro login falhava por tempo esgotado.
                 .connectTimeout(20, TimeUnit.SECONDS)
-                .readTimeout(60, TimeUnit.SECONDS)
+                // 120 s: um vídeo de até 50 MB leva tempo para o servidor guardar e responder.
+                .readTimeout(120, TimeUnit.SECONDS)
                 .writeTimeout(30, TimeUnit.SECONDS);
         if (BuildConfig.DEBUG) {
             // Só no build de debug: registra "MÉTODO /caminho -> status" para diagnosticar a conexão.

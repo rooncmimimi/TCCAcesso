@@ -48,6 +48,23 @@ final class MontadorRequisicao {
         return construir(caminho, token).patch(corpo).build();
     }
 
+    /**
+     * POST multipart (como o FormData do site): campos de texto e arquivos no campo {@code campoArquivos}.
+     * Cada arquivo é {@code {nome, tipo MIME, bytes}}.
+     */
+    Request postMultipart(String caminho, String token, java.util.Map<String, String> campos, String campoArquivos,
+                          java.util.List<com.acesso.app.modelos.NovaPublicacao.Anexo> arquivos) {
+        MultipartBody.Builder corpo = new MultipartBody.Builder().setType(MultipartBody.FORM);
+        for (java.util.Map.Entry<String, String> campo : campos.entrySet()) {
+            corpo.addFormDataPart(campo.getKey(), campo.getValue());
+        }
+        for (com.acesso.app.modelos.NovaPublicacao.Anexo arquivo : arquivos) {
+            corpo.addFormDataPart(campoArquivos, arquivo.nome,
+                    RequestBody.create(arquivo.bytes, MediaType.get(arquivo.tipoMime)));
+        }
+        return construir(caminho, token).post(corpo.build()).build();
+    }
+
     /** PATCH sem corpo (ex.: marcar como lida): a API não lê nada além da rota. */
     Request patch(String caminho, String token) {
         return construir(caminho, token).patch(json(new JsonObject())).build();

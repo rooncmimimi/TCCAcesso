@@ -88,6 +88,30 @@ public class ViewModelCadastroTeste {
         assertEquals("1970-09-25", dados.dataNascimentoIso);
     }
 
+    /**
+     * O erro que o servidor dá em "termosVersao" aparece na caixa de aceite; e um erro de campo que a tela não
+     * tem vira a mensagem do aviso, em vez de "Confira os campos destacados" sem nada destacado.
+     */
+    @Test
+    public void erroDoServidorSemCampoNaTelaViraMensagemELogoTermosVersaoVaiParaACaixa() {
+        java.util.Map<String, String> servidor = new java.util.LinkedHashMap<>();
+        servidor.put("termosVersao", "Aceite os Termos.");
+        servidor.put("campoQueATelaNaoTem", "Algo que o servidor recusou.");
+        servidor.put("email", "E-mail já cadastrado.");
+
+        java.util.Map<String, String> noFormulario = ViewModelCadastro.errosDoServidorNosCampos(servidor);
+
+        assertEquals("Aceite os Termos.", noFormulario.get(Campos.TERMOS));
+        assertEquals("E-mail já cadastrado.", noFormulario.get(Campos.EMAIL));
+        assertEquals("Algo que o servidor recusou.",
+                ViewModelCadastro.mensagemQuandoHaErroSemCampo(noFormulario, "Confira os campos destacados."));
+
+        java.util.Map<String, String> soCampos = new java.util.LinkedHashMap<>();
+        soCampos.put("email", "E-mail já cadastrado.");
+        assertEquals("Confira os campos destacados.",
+                ViewModelCadastro.mensagemQuandoHaErroSemCampo(soCampos, "Confira os campos destacados."));
+    }
+
     /** A versão dos termos que o app mostrou vai junto do aceite; sem aceite, não vai versão nenhuma. */
     @Test
     public void aVersaoDosTermosVaiSoQuandoAPessoaAceitou() {

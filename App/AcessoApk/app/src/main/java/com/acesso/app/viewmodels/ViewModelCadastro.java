@@ -216,6 +216,40 @@ public class ViewModelCadastro extends AndroidViewModel {
         repositorioAutenticacao.cadastrarEmpresa(montarDadosEmpresa(formulario), retornoCadastro());
     }
 
+    /** Os campos que a tela mostra (nomes de {@link Campos}). */
+    private static final java.util.Set<String> CAMPOS_DA_TELA = new java.util.HashSet<>(java.util.Arrays.asList(
+            Campos.NOME, Campos.EMAIL, Campos.SENHA, Campos.CONFIRMACAO_SENHA, Campos.TELEFONE, Campos.CPF,
+            Campos.CIDADE, Campos.DATA_NASCIMENTO, Campos.TERMOS, Campos.CNPJ, Campos.RAZAO_SOCIAL,
+            Campos.NOME_FANTASIA, Campos.SETOR, Campos.SITE, Campos.DESCRICAO, Campos.ESTADO, Campos.ENDERECO,
+            Campos.CEP));
+
+    /**
+     * Erros de campo que o servidor devolveu, nos nomes de campo da tela. {@code termosVersao} (a versão dos
+     * documentos legais) aparece junto da caixa de aceite, que é onde a pessoa consegue resolver.
+     */
+    static Map<String, String> errosDoServidorNosCampos(Map<String, String> errosCampos) {
+        Map<String, String> noFormulario = new LinkedHashMap<>();
+        for (Map.Entry<String, String> erro : errosCampos.entrySet()) {
+            String campo = "termosVersao".equals(erro.getKey()) ? Campos.TERMOS : erro.getKey();
+            noFormulario.putIfAbsent(campo, erro.getValue());
+        }
+        return noFormulario;
+    }
+
+    /**
+     * "Confira os campos destacados" só faz sentido se algum campo da tela ficar destacado. Se o servidor
+     * apontou um campo que a tela não tem, a mensagem dele é mostrada no lugar: antes a pessoa via esse aviso
+     * com tudo preenchido certo e nenhum campo marcado, sem saber o que corrigir.
+     */
+    static String mensagemQuandoHaErroSemCampo(Map<String, String> noFormulario, String mensagemPadrao) {
+        for (Map.Entry<String, String> erro : noFormulario.entrySet()) {
+            if (!CAMPOS_DA_TELA.contains(erro.getKey()) && erro.getValue() != null && !erro.getValue().isEmpty()) {
+                return erro.getValue();
+            }
+        }
+        return mensagemPadrao;
+    }
+
     /** Impede envio repetido e envio de formulário inválido. */
     private boolean prepararEnvio(Map<String, String> erros) {
         if (Boolean.TRUE.equals(carregando.getValue())) {
@@ -255,8 +289,9 @@ public class ViewModelCadastro extends AndroidViewModel {
             @Override
             public void aoFalharComCampos(String mensagem, Map<String, String> errosCampos) {
                 carregando.setValue(false);
-                errosFormulario.setValue(new LinkedHashMap<>(errosCampos));
-                mensagemErro.setValue(mensagem);
+                Map<String, String> noFormulario = errosDoServidorNosCampos(errosCampos);
+                errosFormulario.setValue(noFormulario);
+                mensagemErro.setValue(mensagemQuandoHaErroSemCampo(noFormulario, mensagem));
             }
         };
     }

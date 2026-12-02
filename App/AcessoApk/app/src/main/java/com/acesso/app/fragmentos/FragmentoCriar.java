@@ -21,8 +21,6 @@ import com.acesso.app.utilitarios.GerenciadorSessao;
 import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.utilitarios.Rotulos;
 import com.acesso.app.viewmodels.ViewModelCriar;
-import com.acesso.app.viewmodels.ViewModelInicio;
-import com.acesso.app.viewmodels.ViewModelOportunidades;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -237,10 +235,9 @@ public class FragmentoCriar extends Fragment {
                         ? (demonstracao ? R.string.criar_vaga_sucesso_demo : R.string.criar_vaga_sucesso)
                         : (demonstracao ? R.string.criar_publicacao_sucesso_demo : R.string.criar_publicacao_sucesso)));
                 limparCampos();
-                // O feed e o painel guardam a lista já carregada: marca para buscar de novo na próxima visita.
-                ViewModelProvider activity = new ViewModelProvider(requireActivity());
-                activity.get(ViewModelInicio.class).marcarDesatualizado();
-                activity.get(ViewModelOportunidades.class).marcarDesatualizado();
+                // O feed e o painel guardam a lista já carregada: a TelaPrincipal, que abriu esta tela, busca de novo
+                // quando receber o resultado.
+                requireActivity().setResult(android.app.Activity.RESULT_OK);
             }
         });
     }

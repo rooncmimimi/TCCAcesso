@@ -4,8 +4,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
 /**
- * "Meu Perfil" não mostra mais o painel de publicações; o de outra pessoa continua mostrando a linha do
- * tempo dela. Nada é apagado: as publicações seguem no feed.
+ * "Meu Perfil" mostra o painel de publicações com a linha do tempo da própria conta (como o app), e o de
+ * outra pessoa mostra a dela.
  *
  * O resto da tela (diálogos, seções, layout) é simulado; o que se testa é a condição do painel.
  */
@@ -67,20 +67,29 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("painel de publicações no perfil pessoal", () => {
-  it("não aparece em Meu Perfil", async () => {
+  it("aparece em Meu Perfil, com a linha do tempo da própria conta", async () => {
     renderizar();
 
     await waitFor(() => expect(perfil.meuCandidato).toHaveBeenCalled());
     expect(await screen.findByText("Ana Souza")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Publicações" })).not.toBeInTheDocument();
-    expect(screen.queryByTestId("linha-do-tempo")).not.toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Publicações" })).toBeInTheDocument();
+    expect(screen.getByTestId("linha-do-tempo")).toHaveTextContent("timeline de eu");
   });
 
-  it("não aparece quando o próprio id é passado na URL", async () => {
+  it("aparece também quando o próprio id é passado na URL", async () => {
     renderizar("eu");
 
     expect(await screen.findByText("Ana Souza")).toBeInTheDocument();
-    expect(screen.queryByTestId("linha-do-tempo")).not.toBeInTheDocument();
+    expect(await screen.findByTestId("linha-do-tempo")).toHaveTextContent("timeline de eu");
+  });
+
+  it("aparece no perfil de administrador (sem registro de candidato)", async () => {
+    sessao.usuario = { id: "adm", tipo: "administrador", nome: "Admin" };
+    perfil.meuCandidato.mockRejectedValue(new Error("sem candidato"));
+    perfil.usuarioPublico.mockResolvedValue({ id: "adm", nome: "Admin", tipoUsuario: "administrador" });
+    renderizar();
+
+    expect(await screen.findByTestId("linha-do-tempo")).toHaveTextContent("timeline de adm");
   });
 
   it("continua aparecendo no perfil de outra pessoa, com a linha do tempo dela", async () => {

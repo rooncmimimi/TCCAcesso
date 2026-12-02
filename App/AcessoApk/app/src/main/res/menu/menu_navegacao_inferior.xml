@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Organização de rede profissional: Início, Vagas (Painel para empresa), Publicar, Notificações e Perfil.
+<!-- Barra de baixo: Vagas (Painel para empresa), Notificações, Início, Perfil e Configurações.
+     Publicar não é aba: abre pelo botão "Escrever publicação" do Início e pelo "Publicar nova vaga" do Painel.
      Pesquisa e Mensagens ficam no cabeçalho (campo de busca e ícone à direita). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/aba_inicio" android:icon="@drawable/ic_inicio" android:title="@string/aba_inicio" />
     <item android:id="@+id/aba_oportunidades" android:icon="@drawable/ic_oportunidades" android:title="@string/aba_oportunidades" />
-    <item android:id="@+id/aba_criar" android:icon="@drawable/ic_criar" android:title="@string/aba_criar" />
     <item android:id="@+id/aba_notificacoes" android:icon="@drawable/ic_notificacao" android:title="@string/aba_notificacoes" />
+    <item android:id="@+id/aba_inicio" android:icon="@drawable/ic_inicio" android:title="@string/aba_inicio" />
     <item android:id="@+id/aba_perfil" android:icon="@drawable/ic_perfil" android:title="@string/aba_perfil" />
+    <item android:id="@+id/aba_configuracoes" android:icon="@drawable/ic_configuracoes" android:title="@string/aba_configuracoes" />
 </menu>

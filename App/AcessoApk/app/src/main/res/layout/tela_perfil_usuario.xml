@@ -89,6 +89,27 @@
                 <include
                     android:id="@+id/secoes"
                     layout="@layout/componente_secoes_perfil" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/perfil_secao_publicacoes"
+                    android:textAppearance="@style/Texto.Acesso.TituloSecao" />
+
+                <include
+                    android:id="@+id/estadoLinhaDoTempo"
+                    layout="@layout/componente_estado_conteudo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/listaLinhaDoTempo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

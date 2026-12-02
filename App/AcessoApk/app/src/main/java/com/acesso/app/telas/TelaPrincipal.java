@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -14,7 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.acesso.app.R;
 import com.acesso.app.databinding.TelaPrincipalBinding;
-import com.acesso.app.fragmentos.FragmentoCriar;
+import com.acesso.app.fragmentos.FragmentoConfiguracoes;
 import com.acesso.app.fragmentos.FragmentoInicio;
 import com.acesso.app.fragmentos.FragmentoNotificacoes;
 import com.acesso.app.fragmentos.FragmentoOportunidades;
@@ -25,13 +27,16 @@ import com.acesso.app.utilitarios.MargensSistema;
 import com.acesso.app.utilitarios.Navegacao;
 import com.acesso.app.utilitarios.Rotulos;
 import com.acesso.app.viewmodels.ViewModelContadores;
+import com.acesso.app.viewmodels.ViewModelInicio;
+import com.acesso.app.viewmodels.ViewModelOportunidades;
 import com.acesso.app.viewmodels.ViewModelSessao;
 import com.google.android.material.badge.BadgeDrawable;
 
 /**
  * Área logada (pessoa ou empresa aprovada), organizada como uma rede profissional: cabeçalho com o avatar
  * (abre o Perfil), o campo de busca (abre a Pesquisa) e o ícone de Mensagens com as não lidas; embaixo, as
- * abas Início, Vagas, Publicar, Notificações e Perfil.
+ * abas Vagas, Notificações, Início, Perfil e Configurações. Publicar não é aba: a nova publicação e a nova vaga
+ * abrem na TelaCriar, pelo "Escrever publicação" do Início e pelo "Publicar nova vaga" do Painel.
  * Só abre com sessão: sem ela, ou com a sessão encerrada, volta para a apresentação.
  * Para empresa, a aba Vagas vira "Painel" (como /dashboard/empresa no site).
  *
@@ -43,11 +48,18 @@ public class TelaPrincipal extends AppCompatActivity {
     private TelaPrincipalBinding componentes;
     private ViewModelSessao viewModelSessao;
     private ViewModelContadores contadores;
-    /**
-     * Pedido feito por outra aba: abrir a aba Criar já no formulário de vaga ("Publicar nova vaga") ou de
-     * publicação ("Escrever publicação"). Nulo quando a pessoa só tocou na aba, que mantém o que estava aberto.
-     */
-    private Boolean pedidoDeCriacao;
+    /** A TelaCriar devolve OK quando algo foi publicado: o feed e o painel buscam de novo. */
+    private final ActivityResultLauncher<android.content.Intent> criacao = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), resultado -> {
+                if (resultado.getResultCode() == RESULT_OK) {
+                    ViewModelProvider provedor = new ViewModelProvider(this);
+                    ViewModelInicio inicio = provedor.get(ViewModelInicio.class);
+                    inicio.marcarDesatualizado();
+                    inicio.carregarSeNecessario();
+                    ViewModelOportunidades oportunidades = provedor.get(ViewModelOportunidades.class);
+                    oportunidades.marcarDesatualizado();
+                }
+            });
     private int abaAtual = R.id.aba_inicio;
     private boolean tecladoAberto;
 
@@ -128,10 +140,9 @@ public class TelaPrincipal extends AppCompatActivity {
             }
         });
 
-        // A Início já vem marcada; setSelectedItemId nela contaria como "tocar de novo" e não
-        // abriria nada. Por isso o primeiro fragmento é mostrado direto.
+        // A barra começa marcando a primeira aba do menu (Vagas); a tela de abertura é o Início.
         if (estadoSalvo == null) {
-            mostrarAba(R.id.aba_inicio);
+            componentes.navegacaoInferior.setSelectedItemId(R.id.aba_inicio);
         }
     }
 
@@ -142,12 +153,7 @@ public class TelaPrincipal extends AppCompatActivity {
 
     /** Chamado por Início ("Escrever publicação") e pelo Painel ("Publicar nova vaga"). */
     public void abrirCriacao(boolean vaga) {
-        pedidoDeCriacao = vaga;
-        if (componentes.navegacaoInferior.getSelectedItemId() == R.id.aba_criar) {
-            mostrarAba(R.id.aba_criar);
-        } else {
-            componentes.navegacaoInferior.setSelectedItemId(R.id.aba_criar);
-        }
+        criacao.launch(TelaCriar.intencao(this, vaga));
     }
 
     private void mostrarAba(int idAba) {
@@ -167,12 +173,6 @@ public class TelaPrincipal extends AppCompatActivity {
         }
         transacao.commit();
 
-        if (destino instanceof FragmentoCriar && pedidoDeCriacao != null) {
-            // A aba Criar já existe (e guarda o que a pessoa digitou): só troca o formulário.
-            ((FragmentoCriar) destino).abrirFormulario(pedidoDeCriacao);
-        }
-        pedidoDeCriacao = null;
-
         abaAtual = idAba;
         WindowCompat.getInsetsController(getWindow(), componentes.getRoot()).hide(WindowInsetsCompat.Type.ime());
         atualizarCabecalho();
@@ -181,8 +181,8 @@ public class TelaPrincipal extends AppCompatActivity {
     private Fragment criarFragmento(int idAba) {
         if (idAba == R.id.aba_oportunidades) {
             return new FragmentoOportunidades();
-        } else if (idAba == R.id.aba_criar) {
-            return FragmentoCriar.novaInstancia(Boolean.TRUE.equals(pedidoDeCriacao));
+        } else if (idAba == R.id.aba_configuracoes) {
+            return new FragmentoConfiguracoes();
         } else if (idAba == R.id.aba_notificacoes) {
             return new FragmentoNotificacoes();
         } else if (idAba == R.id.aba_perfil) {
@@ -196,11 +196,11 @@ public class TelaPrincipal extends AppCompatActivity {
     }
 
     /**
-     * O cabeçalho com avatar, busca e mensagens fica nas abas de conteúdo (Início, Vagas, Notificações). Em
-     * Publicar o espaço é do formulário, e no Perfil ele repetiria o que a própria tela já mostra.
+     * O cabeçalho com avatar, busca e mensagens fica nas abas de conteúdo (Início, Vagas, Notificações). No Perfil
+     * ele repetiria o que a própria tela já mostra, e Configurações tem o seu título.
      */
     private void atualizarCabecalho() {
-        boolean tela = abaAtual != R.id.aba_criar && abaAtual != R.id.aba_perfil;
+        boolean tela = abaAtual != R.id.aba_configuracoes && abaAtual != R.id.aba_perfil;
         componentes.cabecalhoPrincipal.setVisibility(tela && !tecladoAberto ? View.VISIBLE : View.GONE);
     }
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_configuracoes">Ajustes</string>
+    <string name="configuracoes_titulo">Ajustes</string>
+    <string name="perfil_secao_publicacoes">Publicaciones y compartidos</string>
+    <string name="perfil_compartilhou">Compartiste · %1$s</string>
+    <string name="publicacao_compartilhar">Compartir</string>
+    <string name="compartilhar_titulo">Compartir publicación</string>
+    <string name="compartilhar_campo">Comentario (opcional)</string>
+    <string name="compartilhar_enviar">Compartir</string>
+    <string name="compartilhar_feito">Publicación compartida en tu perfil.</string>
+    <string name="compartilhar_comentario_longo">El comentario debe tener como máximo 500 caracteres.</string>
+    <string name="perfil_compartilhou_outro">%1$s compartió · %2$s</string>
+    <string name="perfil_sem_publicacoes_outro">Esta cuenta aún no ha publicado ni compartido nada.</string>
+    <string name="perfil_sem_publicacoes">Aún no has publicado ni compartido nada. Toca Escribir publicación en Inicio.</string>
+</resources>

@@ -4,12 +4,12 @@
 |---|---|
 | Arquivo | `Acesso-Android.apk` |
 | Versão | 1.0 (versionCode 1) |
-| Gerado em | 02/12/2026, a partir da branch `feat/app-paridade-com-o-site` (código do app em `App/AcessoApk`) |
-| O que mudou | Cadastro de pessoa e de empresa voltou a funcionar (o servidor exige a versão dos Termos); candidatura inclusiva; fotos e vídeos nas publicações; `@` e `#` como link; português, inglês e espanhol |
+| Gerado em | 02/12/2026, a partir da branch `feat/app-barra-e-perfil` (código do app em `App/AcessoApk`) |
+| O que mudou | Barra de baixo: Vagas, Notificações, Início, Perfil e Configurações (Publicar saiu da barra); Perfil com edição, publicações e compartilhamentos; Configurações com os atalhos da conta e do app; curtidas sem o coração vermelho; botão Compartilhar nas publicações (com comentário opcional); publicações e compartilhamentos também nos perfis de outras pessoas e empresas. Antes: cadastro corrigido, candidatura inclusiva, fotos e vídeos, `@` e `#`, português/inglês/espanhol |
 | Tipo | Release (sem depuração, sem minificação) |
 | Android mínimo | 8.0 (API 26) |
 | API usada | `https://acesso-backend.onrender.com/api` (a publicada) |
-| SHA-256 do arquivo | `b97d870b4ba0e4a2415e30d2d119fcc21ec0f81b432e2a8696d8c74491f4492d` |
+| SHA-256 do arquivo | `e48449bcc46495b2f46ad19eba8bbaa6d6e638ea764e2074113fd573086a1431` |
 
 ## Como instalar
 

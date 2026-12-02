@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_configuracoes">Settings</string>
+    <string name="configuracoes_titulo">Settings</string>
+    <string name="perfil_secao_publicacoes">Posts and shares</string>
+    <string name="perfil_compartilhou">You shared · %1$s</string>
+    <string name="publicacao_compartilhar">Share</string>
+    <string name="compartilhar_titulo">Share post</string>
+    <string name="compartilhar_campo">Comment (optional)</string>
+    <string name="compartilhar_enviar">Share</string>
+    <string name="compartilhar_feito">Post shared on your profile.</string>
+    <string name="compartilhar_comentario_longo">The comment can have at most 500 characters.</string>
+    <string name="perfil_compartilhou_outro">%1$s shared · %2$s</string>
+    <string name="perfil_sem_publicacoes_outro">This account has not posted or shared anything yet.</string>
+    <string name="perfil_sem_publicacoes">You have not posted or shared anything yet. Tap Write a post on the Home tab.</string>
+</resources>

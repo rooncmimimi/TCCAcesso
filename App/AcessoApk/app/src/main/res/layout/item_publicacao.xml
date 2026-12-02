@@ -18,6 +18,16 @@
         android:paddingEnd="16dp"
         android:paddingBottom="4dp">
 
+        <!-- Só na linha do tempo do perfil: "Você compartilhou · há 2 dias" e o comentário de quem compartilhou -->
+        <TextView
+            android:id="@+id/textoCompartilhamento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:textColor="@color/acesso_texto_secundario"
+            android:visibility="gone" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -124,12 +134,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:drawablePadding="6dp"
             android:gravity="center_vertical"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/acesso_texto_secundario"
-            app:drawableStartCompat="@drawable/ic_favorito"
-            app:drawableTint="@color/acesso_erro" />
+            android:textColor="@color/acesso_texto_secundario" />
 
         <View
             android:layout_width="match_parent"
@@ -162,6 +169,16 @@
                 android:text="@string/publicacao_comentar"
                 android:textColor="@color/acesso_texto_secundario"
                 app:icon="@drawable/ic_comentario"
+                app:iconTint="@color/acesso_texto_secundario" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botaoCompartilhar"
+                style="@style/Estilo.Acesso.BotaoTexto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/publicacao_compartilhar"
+                android:textColor="@color/acesso_texto_secundario"
+                app:icon="@drawable/ic_enviar"
                 app:iconTint="@color/acesso_texto_secundario" />
         </LinearLayout>
     </LinearLayout>

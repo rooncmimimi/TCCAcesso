@@ -97,6 +97,7 @@ public class TelaHashtag extends TelaAutenticada {
             item.botaoMais.setVisibility(View.GONE);
             item.botaoCurtir.setVisibility(View.GONE);
             item.botaoComentar.setVisibility(View.GONE);
+            item.botaoCompartilhar.setVisibility(View.GONE);
             componentes.listaPublicacoes.addView(item.getRoot());
         }
     }

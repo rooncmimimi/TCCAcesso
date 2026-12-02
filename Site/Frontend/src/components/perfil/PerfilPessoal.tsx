@@ -385,9 +385,9 @@ export function PerfilPessoal({ usuarioId }: { usuarioId?: string } = {}) {
         ) : null
       ) : null}
 
-      {/* O painel de publicações não aparece em "Meu Perfil": as publicações continuam no feed e nada é
-          apagado. Ao ver o perfil de outra pessoa, a linha do tempo dela segue aqui. */}
-      {!proprioPerfil && (
+      {/* Publicações e compartilhamentos da conta, no próprio perfil (candidato e administrador) e no de
+          outra pessoa. É o mesmo painel que o app mostra na aba Perfil. */}
+      {alvoId ? (
         <Card className="mt-4 shadow-card">
           <CardContent className="p-5 sm:p-6">
             {/* Uma única linha do tempo, com publicações e compartilhamentos intercalados por
@@ -396,7 +396,7 @@ export function PerfilPessoal({ usuarioId }: { usuarioId?: string } = {}) {
             <LinhaDoTempoUsuario usuarioId={alvoId} />
           </CardContent>
         </Card>
-      )}
+      ) : null}
     </EstruturaApp>
   );
 }

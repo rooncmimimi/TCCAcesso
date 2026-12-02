@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone accessibility guide (TelaAcessibilidade). It explains the features Android itself offers and
+     takes you to the settings; the app does not redo what the system already does. The paths are those of
+     stock Android and change a little by brand, hence the note at the end of the screen. -->
+<resources>
+    <string name="guia_titulo">Accessibility on your phone</string>
+    <string name="guia_introducao">Your phone already has accessibility features, and ACESSO works with them. See what each one does and how to turn it on. You can switch them on and off whenever you like.</string>
+    <string name="guia_abrir_configuracoes">Open accessibility settings</string>
+    <string name="guia_nota_caminhos">Names and paths change a little by brand and Android version (Samsung, Motorola, Xiaomi and others). If you cannot find it, use the Settings search and type the feature name.</string>
+    <!-- %1$s: what the feature does; %2$s: where to turn it on -->
+    <string name="guia_recurso_texto">%1$s\n\nHow to turn it on: %2$s</string>
+
+    <!-- The three lists go together: item N in each one is the same feature. -->
+    <string-array name="guia_recursos_nomes">
+        <item>TalkBack (screen reader)</item>
+        <item>Text and display size</item>
+        <item>Magnification</item>
+        <item>Contrast and colors</item>
+        <item>Select to Speak</item>
+        <item>Voice Access</item>
+        <item>Switch Access</item>
+        <item>Live Caption</item>
+        <item>Live Transcribe and Sound Notifications</item>
+        <item>Fewer animations and more time to read</item>
+    </string-array>
+
+    <string-array name="guia_recursos_descricoes">
+        <item>Reads aloud what appears on the screen. Tap once on something to hear it and double-tap to activate it. To scroll, swipe with two fingers.</item>
+        <item>Makes letters and screen elements bigger. ACESSO follows this setting on every screen.</item>
+        <item>Zooms in on part of the screen, like a magnifying glass, using a shortcut (for example, triple-tapping the screen).</item>
+        <item>Makes text sharper, adjusts colors for color blindness or inverts the screen colors.</item>
+        <item>Tap a text and the phone reads it aloud, without turning TalkBack on.</item>
+        <item>Control the phone by speaking, for example: \"tap Sign in\" or \"scroll down\".</item>
+        <item>Use the phone with a switch, a keyboard or face movements through the camera, without touching the screen.</item>
+        <item>Creates automatic captions for audio and video playing on the phone. Available on some devices.</item>
+        <item>Turns the speech of people around you into text and warns you of important sounds, such as a doorbell or alarm, with vibration and light.</item>
+        <item>Reduces movement on the screen and gives more time to read notices that disappear on their own.</item>
+    </string-array>
+
+    <string-array name="guia_recursos_caminhos">
+        <item>Settings › Accessibility › TalkBack. If the shortcut is on, you can also hold both volume buttons for 3 seconds.</item>
+        <item>Settings › Accessibility › Display size and text (on some devices: Settings › Display › Font size).</item>
+        <item>Settings › Accessibility › Magnification.</item>
+        <item>Settings › Accessibility › Color and motion (or Text and display): High contrast text, Color correction and Color inversion.</item>
+        <item>Settings › Accessibility › Select to Speak.</item>
+        <item>Settings › Accessibility › Voice Access. If it does not appear, install the Voice Access app from the Play Store.</item>
+        <item>Settings › Accessibility › Switch Access.</item>
+        <item>Settings › Accessibility › Live Caption (or through the captions button that shows up next to the volume).</item>
+        <item>Install \"Live Transcribe and Sound Notifications\" from the Play Store and turn it on in Settings › Accessibility.</item>
+        <item>Settings › Accessibility › Color and motion › Remove animations; and Settings › Accessibility › Time to take action.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome_app">ACESSO</string>
+    <string name="slogan_app">Inclusive professional network</string>
+    <string name="voltar">Back</string>
+
+    <!-- Welcome (first screen the first time the app opens) -->
+    <string name="apresentacao_logo">ACESSO logo</string>
+    <string name="apresentacao_selo">Accessibility from the very first tap</string>
+    <string name="apresentacao_titulo">Connecting talented people with disabilities to opportunities that <annotation cor="verde">transform</annotation> <annotation cor="vermelho">lives</annotation>.</string>
+    <string name="apresentacao_descricao">ACESSO is the professional network built for people with disabilities, professionals aged 50+ and companies that take inclusion seriously.</string>
+    <string name="apresentacao_acao_vagas">I want to find jobs</string>
+    <string name="apresentacao_acao_empresa">I am a company</string>
+    <string name="apresentacao_recursos_titulo">App accessibility features</string>
+    <string name="apresentacao_recurso_voz">Voice reading ready to turn on</string>
+    <string name="apresentacao_recurso_fonte">Text that follows your phone’s font size</string>
+    <string name="apresentacao_recurso_leitor">Works with screen readers (TalkBack)</string>
+    <string name="apresentacao_recurso_contraste">High contrast and easy-to-tap buttons</string>
+    <string name="apresentacao_acao_configurar">Set up accessibility now</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Sign in to your account</string>
+    <string name="rotulo_email">Email</string>
+    <string name="rotulo_senha">Password</string>
+    <string name="acao_entrar">Sign in</string>
+    <string name="acao_entrando">Signing in…</string>
+    <string name="acao_esqueci_senha">I forgot my password</string>
+    <string name="login_sem_conta">Don’t have an account yet?</string>
+    <string name="acao_criar_conta">Create account</string>
+
+    <!-- Sign up -->
+    <string name="cadastro_titulo">Create account</string>
+    <string name="cadastro_introducao">Fill in your details. Fields marked as optional can be left blank.</string>
+    <string name="rotulo_nome_completo">Full name</string>
+    <string name="rotulo_confirmar_senha">Confirm password</string>
+    <string name="ajuda_senha">8 to 72 characters, with an uppercase letter, a lowercase letter, a number and a symbol (e.g. @, #, !).</string>
+    <string name="rotulo_cidade">City</string>
+    <string name="ajuda_cidade">Used to show opportunities near you.</string>
+    <string name="rotulo_data_nascimento">Date of birth</string>
+    <string name="ajuda_data_nascimento">Format day/month/year, for example 25/09/2000.</string>
+    <string name="abrir_calendario">Pick a date on the calendar</string>
+    <string name="titulo_calendario_nascimento">Date of birth</string>
+    <string name="caixa_termos">I have read and accept the Terms of Use and the Privacy Policy.</string>
+    <string name="acao_ler_termos">Read the Terms and the Privacy Policy</string>
+    <string name="acao_cadastrar">Create my account</string>
+    <string name="acao_cadastrando">Creating your account…</string>
+    <string name="cadastro_ja_tem_conta">Already have an account? Sign in</string>
+    <string name="cadastro_confirmar_email_titulo">Confirm your email</string>
+    <string name="cadastro_confirmar_email_mensagem">Your account was created. We sent a confirmation link to your email. After confirming, come back here and sign in.</string>
+    <string name="acao_ir_para_login">Go to sign in</string>
+
+    <!-- Email confirmation by code -->
+    <string name="confirmar_email_titulo">Confirm your email</string>
+    <string name="confirmar_email_introducao">We sent a 6-digit code to %1$s. Enter it below to activate the account. The code is valid for 15 minutes.</string>
+    <string name="rotulo_codigo_email">6-digit code</string>
+    <string name="acao_confirmar_email">Confirm email</string>
+    <string name="acao_confirmando">Confirming…</string>
+    <string name="acao_reenviar_codigo">Resend code</string>
+    <string name="acao_reenviar_codigo_espera">Resend code in %1$d s</string>
+    <string name="confirmar_email_reenviado">Done! If the account is not confirmed yet, you will receive a new code in a few minutes. Check your spam folder too.</string>
+    <string name="login_email_confirmado">Email confirmed! Now just tap Sign in.</string>
+
+    <!-- Company sign-up from a person’s account (the site API requires that account) -->
+    <string name="cadastro_portao_titulo">First, your personal account</string>
+    <string name="cadastro_portao_mensagem">On ACESSO the company account is linked to the candidate account of the person responsible for it. Create your personal account — it takes a few minutes — and the company sign-up continues right after.</string>
+    <string name="acao_criar_conta_candidato">Create my candidate account</string>
+    <string name="acao_ja_tenho_conta_candidato">I already have a candidate account: sign in</string>
+    <string name="cadastro_depois_empresa">After creating your personal account, you move on to the company sign-up.</string>
+    <string name="cadastro_empresa_vinculada">The company is linked to your candidate account (%1$s). The company account has its own login.</string>
+    <string name="perfil_cadastrar_empresa">Register my company</string>
+    <string name="cadastro_email_pendente_titulo">Email still to be confirmed</string>
+    <string name="cadastro_email_pendente_mensagem">The company account was created, but it only gets in after the email %1$s is confirmed. You can confirm now or later, when you sign in with the company account.</string>
+    <string name="acao_confirmar_agora">Confirm now</string>
+    <string name="acao_depois">Later</string>
+    <string name="cadastro_email_confirmado_titulo">Email confirmed</string>
+    <string name="cadastro_email_confirmado_mensagem_pessoa">The company account can now sign in. It has its own login: sign out of your personal account and sign in with the company’s email and password.</string>
+    <string name="cadastro_email_confirmado_mensagem">The company account can now sign in with the email and password you registered.</string>
+    <string name="acao_entrar_com_empresa">Sign in as the company</string>
+    <string name="acao_agora_nao">Not now</string>
+
+    <!-- Password recovery -->
+    <string name="esqueci_titulo">Recover password</string>
+    <string name="esqueci_introducao">Enter your account email. We will send you a link to create a new password.</string>
+    <string name="acao_enviar_link">Send link</string>
+    <string name="acao_enviando">Sending…</string>
+    <string name="esqueci_enviado">Done! If there is an account with that email, you will receive the link in a few minutes. Check your spam folder too.</string>
+
+    <string name="nova_senha_titulo">Create new password</string>
+    <string name="nova_senha_introducao">Choose a new password for your account.</string>
+    <string name="rotulo_nova_senha">New password</string>
+    <string name="acao_salvar_senha">Save new password</string>
+    <string name="acao_salvando">Saving…</string>
+    <string name="nova_senha_sucesso">Password changed. Now just sign in with the new password.</string>
+    <string name="nova_senha_link_invalido">This recovery link is invalid or has expired. Ask for a new link.</string>
+
+    <!-- Main navigation -->
+    <string name="aba_inicio">Home</string>
+    <string name="aba_oportunidades">Jobs</string>
+    <string name="aba_criar">Post</string>
+    <string name="aba_perfil">Profile</string>
+    <string name="acao_sair">Sign out</string>
+    <string name="sair_confirmar_titulo">Sign out?</string>
+    <string name="sair_confirmar_mensagem">You will need to sign in again with your email and password.</string>
+    <string name="cancelar">Cancel</string>
+
+    <!-- Integration notices and demo mode -->
+    <string name="aviso_modo_demonstracao">Demo mode: simulated responses, no server. Nothing you do is saved.</string>
+    <string name="aviso_modo_demonstracao_curto">Demo mode: nothing is saved.</string>
+    <string name="aviso_contas_demonstracao">Demo accounts (password Acesso@2026): pessoa@acesso.test, empresa@acesso.test and empresa.pendente@acesso.test.</string>
+    <string name="login_reativar_titulo">Your account is paused</string>
+    <string name="login_reativar_mensagem">You paused this account earlier. Do you want to reactivate it and continue?</string>
+    <string name="acao_reativar">Reactivate my account</string>
+    <string name="tentar_novamente">Try again</string>
+    <string name="carregando">Loading…</string>
+
+    <!-- Sign-up: account type and company fields -->
+    <string name="cadastro_eu_sou">I am a</string>
+    <string name="cadastro_tipo_pessoa">Job candidate</string>
+    <string name="cadastro_tipo_empresa">Company</string>
+    <string name="rotulo_telefone">Phone with area code</string>
+    <string name="rotulo_telefone_opcional">Phone with area code (optional)</string>
+    <string name="rotulo_cpf">CPF (Brazilian tax ID)</string>
+    <string name="rotulo_nome_responsavel">Name of the person in charge</string>
+    <string name="secao_dados_empresa">Company details</string>
+    <string name="secao_localizacao">Location (optional)</string>
+    <string name="secao_informacoes_profissionais">Professional information (optional)</string>
+    <string name="secao_seguranca">Security</string>
+    <string name="rotulo_razao_social">Registered company name</string>
+    <string name="rotulo_nome_fantasia">Trade name (optional)</string>
+    <string name="rotulo_cnpj">CNPJ (Brazilian company ID)</string>
+    <string name="rotulo_cidade_empresa">City</string>
+    <string name="rotulo_uf">State</string>
+    <string name="rotulo_endereco">Address</string>
+    <string name="rotulo_cep">Postal code (CEP)</string>
+    <string name="rotulo_setor">Industry</string>
+    <string name="ajuda_setor">E.g.: Technology, Retail, Health</string>
+    <string name="rotulo_porte">Company size</string>
+    <string name="rotulo_site">Website</string>
+    <string name="rotulo_descricao_empresa">Company description</string>
+    <string name="cadastro_empresa_aviso_aprovacao">Company accounts go through approval by the ACESSO team before posting jobs.</string>
+    <string name="porte_mei">Individual micro-entrepreneur (MEI)</string>
+    <string name="porte_micro">Micro company</string>
+    <string name="porte_pequena">Small</string>
+    <string name="porte_media">Medium</string>
+    <string name="porte_grande">Large</string>
+
+    <!-- Home (feed) -->
+    <string name="aba_painel">Dashboard</string>
+    <string name="inicio_saudacao">Hello, %1$s!</string>
+    <string name="inicio_saudacao_sem_nome">Hello!</string>
+    <string name="inicio_subtitulo_pessoa">Inclusive jobs, community stories and news from companies.</string>
+    <string name="inicio_subtitulo_empresa">Follow the community and share your company’s inclusive culture.</string>
+    <string name="cabecalho_abrir_perfil">Open my profile</string>
+    <string name="cabecalho_pesquisar">Search</string>
+    <string name="cabecalho_pesquisar_descricao">Search jobs, people and companies</string>
+    <string name="acao_escrever_publicacao">Write a post</string>
+    <string name="inicio_publicacoes_titulo">Community posts</string>
+    <string name="inicio_sem_publicacoes">There are no posts yet. Be the first to share something with the community.</string>
+    <string name="publicacao_contagem">%1$d likes · %2$d comments</string>
+    <string name="tipo_conta_pessoa">Job candidate</string>
+    <string name="tipo_conta_empresa">Company</string>
+
+    <!-- Opportunities (jobs) -->
+    <string name="vagas_titulo">Inclusive jobs</string>
+    <string name="vagas_busca">Job title, company or keyword</string>
+    <string name="acao_buscar">Search</string>
+    <string name="vagas_filtro_modalidade">Work mode</string>
+    <string name="vagas_filtro_publico">Who the job is for</string>
+    <string name="filtro_todas">All</string>
+    <string name="filtro_todos">All</string>
+    <string name="modalidade_presencial">On-site</string>
+    <string name="modalidade_hibrido">Hybrid</string>
+    <string name="modalidade_remoto">Remote</string>
+    <string name="publico_geral">Everyone</string>
+    <string name="publico_pcd">People with disabilities only</string>
+    <string name="publico_cinquenta_mais">Aged 50+ only</string>
+    <string name="publico_pcd_cinquenta_mais">People with disabilities and 50+</string>
+    <plurals name="vagas_contagem">
+        <item quantity="one">%d opportunity found.</item>
+        <item quantity="other">%d opportunities found.</item>
+    </plurals>
+    <string name="vagas_nenhuma">No jobs found with these filters.</string>
+    <string name="vaga_empresa_verificada">Verified company</string>
+    <string name="vaga_local_nao_informado">Location not provided</string>
+    <string name="vaga_candidaturas">%1$d applications received</string>
+    <string name="contrato_clt">CLT (employee)</string>
+    <string name="contrato_pj">PJ (contractor)</string>
+    <string name="contrato_estagio">Internship</string>
+    <string name="contrato_jovem_aprendiz">Young apprentice</string>
+    <string name="contrato_temporario">Temporary</string>
+    <string name="recurso_interprete_libras">Libras interpreter</string>
+    <string name="recurso_tecnologia_assistiva">Assistive technology</string>
+    <string name="recurso_ambiente_fisico_acessivel">Accessible physical environment</string>
+    <string name="recurso_banheiro_adaptado">Accessible restroom</string>
+    <string name="recurso_elevador_rampa">Elevator or access ramp</string>
+    <string name="recurso_jornada_adaptavel">Flexible work schedule</string>
+    <string name="recurso_ferramentas_digitais_acessiveis">Accessible digital tools</string>
+    <string name="recurso_outro">Other resource (see description)</string>
+
+    <!-- Company dashboard -->
+    <string name="painel_titulo">Company dashboard</string>
+    <string name="painel_subtitulo">Manage your posted jobs and follow the applications received.</string>
+    <string name="painel_vagas_publicadas">Posted jobs</string>
+    <string name="painel_vagas_abertas">Open jobs</string>
+    <string name="painel_candidaturas">Applications received</string>
+    <string name="painel_seguidores">Followers</string>
+    <string name="painel_minhas_vagas">My jobs</string>
+    <string name="painel_sem_vagas">You have not posted any jobs yet.</string>
+    <string name="acao_publicar_vaga">Post a new job</string>
+
+    <!-- Create -->
+    <string name="criar_titulo">Create</string>
+    <string name="criar_opcao_publicacao">Post</string>
+    <string name="criar_opcao_vaga">Job</string>
+    <string name="criar_publicacao_rotulo">What do you want to share?</string>
+    <string name="criar_publicacao_ajuda">Do not post personal data of yours or of other people.</string>
+    <string name="acao_publicar">Post</string>
+    <string name="acao_publicando">Posting…</string>
+    <string name="criar_publicacao_sucesso_demo">Simulated post (demo mode): nothing was sent to a server.</string>
+    <string name="criar_publicacao_sucesso">Post published!</string>
+    <string name="rotulo_titulo_vaga">Job title</string>
+    <string name="rotulo_descricao_vaga">Job description</string>
+    <string name="ajuda_descricao_vaga">At least 20 characters. Include tasks and requirements.</string>
+    <string name="rotulo_modalidade">Work mode</string>
+    <string name="rotulo_contrato">Contract type</string>
+    <string name="rotulo_publico_alvo">Who the job is for</string>
+    <string name="rotulo_cidade_vaga">City (optional)</string>
+    <string name="rotulo_uf_vaga">State (optional)</string>
+    <string name="criar_recursos_titulo">Accessibility resources offered</string>
+    <string name="criar_vaga_sucesso_demo">Simulated job (demo mode): nothing was sent to a server.</string>
+    <string name="criar_vaga_sucesso">Job published!</string>
+
+    <!-- Search -->
+    <string name="pesquisa_titulo">Search</string>
+    <string name="pesquisa_campo">Name, job title, company or job</string>
+    <string name="pesquisa_categoria">What are you looking for</string>
+    <string name="pesquisa_categoria_pessoas">People</string>
+    <string name="pesquisa_categoria_empresas">Companies</string>
+    <string name="pesquisa_categoria_vagas">Jobs</string>
+    <string name="pesquisa_instrucao">Type what you are looking for and tap Search.</string>
+    <string name="pesquisa_nada_encontrado">Nothing found for this search.</string>
+
+    <!-- Profile -->
+    <string name="perfil_secao_conta">Account</string>
+    <string name="perfil_secao_app">App</string>
+    <string name="perfil_editar">Edit profile</string>
+    <string name="perfil_acessibilidade">Phone accessibility</string>
+    <string name="perfil_termos">Terms and privacy</string>
+    <string name="perfil_fale_conosco">Contact us</string>
+    <string name="perfil_email_contato">projetoacessoinclusivo@gmail.com</string>
+    <string name="perfil_status_empresa">Status: %1$s</string>
+    <string name="status_aprovada">approved</string>
+    <string name="status_pendente">under review</string>
+    <string name="status_reprovada">not approved</string>
+    <string name="status_suspensa">suspended</string>
+    <string name="sem_app_email">No email app found. Write to projetoacessoinclusivo@gmail.com.</string>
+
+    <!-- Company waiting for approval (like the site’s company status screen) -->
+    <string name="status_empresa_titulo_pendente">Your company is under review</string>
+    <string name="status_empresa_texto_pendente">Your registration was received and is waiting for approval by an ACESSO administrator. Until then, posting jobs, editing the company profile and viewing applications are unavailable.\n\nWhen the review is done, sign out and sign in again to refresh the status.</string>
+    <string name="status_empresa_titulo_suspensa">Company account suspended</string>
+    <string name="status_empresa_texto_suspensa">Your company was suspended by ACESSO moderation. While the suspension is active, access to the platform stays blocked.</string>
+    <string name="status_empresa_titulo_reprovada">Your company registration was not approved</string>
+    <string name="status_empresa_texto_reprovada">The ACESSO team reviewed your registration and it was not approved. Company features stay unavailable while this status does not change.</string>
+
+    <!-- Terms -->
+    <string name="termos_titulo">Terms and Privacy</string>
+    <string name="termos_texto">ACESSO’s Terms of Use and Privacy Notice are the same as on the website and open in your browser, always in the current version. Read both before creating your account.</string>
+    <string name="termos_abrir_termos">Open the Terms of Use</string>
+    <string name="termos_abrir_privacidade">Open the Privacy Notice</string>
+    <string name="termos_sem_navegador">There is no browser on this device to open the page.</string>
+</resources>

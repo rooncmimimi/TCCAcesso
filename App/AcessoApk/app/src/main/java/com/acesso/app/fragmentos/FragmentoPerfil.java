@@ -16,6 +16,7 @@ import com.acesso.app.databinding.FragmentoPerfilBinding;
 import com.acesso.app.modelos.PerfilConta;
 import com.acesso.app.modelos.SessaoUsuario;
 import com.acesso.app.telas.TelaAcessibilidade;
+import com.acesso.app.utilitarios.DialogoDeIdioma;
 import com.acesso.app.telas.TelaCadastro;
 import com.acesso.app.telas.TelaCandidaturas;
 import com.acesso.app.telas.TelaConversas;
@@ -69,6 +70,7 @@ public class FragmentoPerfil extends Fragment {
         });
         componentes.botaoSair.setOnClickListener(v -> confirmarSaida());
         componentes.botaoAcessibilidade.setOnClickListener(v -> TelaAcessibilidade.abrir(requireContext()));
+        componentes.botaoIdioma.setOnClickListener(v -> DialogoDeIdioma.mostrar(requireActivity()));
         componentes.botaoTermos.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), TelaTermos.class)));
         componentes.botaoFaleConosco.setOnClickListener(v -> {

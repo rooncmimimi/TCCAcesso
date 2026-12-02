@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Posts: comment, edit and delete -->
+    <string name="publicacao_comentar">Comment</string>
+    <string name="publicacao_mais_opcoes">More post options</string>
+    <string name="publicacao_editar">Edit post</string>
+    <string name="publicacao_excluir">Delete post</string>
+    <string name="publicacao_editada">edited</string>
+    <string name="publicacao_editar_titulo">Edit post</string>
+    <string name="publicacao_editar_campo">Post text</string>
+    <string name="publicacao_salvar">Save</string>
+    <string name="publicacao_excluir_titulo">Delete this post?</string>
+    <string name="publicacao_excluir_mensagem">It disappears from the feed, and so do its comments. This cannot be undone.</string>
+    <string name="publicacao_atualizada">Post updated.</string>
+    <string name="publicacao_excluida">Post deleted.</string>
+    <string name="publicacao_texto_vazio">Write something to post.</string>
+    <string name="publicacao_texto_longo">The text can have at most 3000 characters.</string>
+    <string name="publicacao_imagem_sem_descricao">Post image, without a description</string>
+    <string name="publicacao_imagem_com_descricao">Image: %1$s</string>
+
+    <!-- Comments -->
+    <string name="comentarios_titulo">Comments</string>
+    <string name="comentarios_campo">Write a comment</string>
+    <string name="comentarios_enviar">Send comment</string>
+    <string name="comentarios_vazio">No comments yet. Be the first to comment!</string>
+    <string name="comentarios_responder">Reply</string>
+    <string name="comentarios_responder_a">Reply to %1$s</string>
+    <string name="comentarios_respondendo">Replying to %1$s</string>
+    <string name="comentarios_cancelar_resposta">Cancel reply</string>
+    <string name="comentarios_excluir">Delete</string>
+    <string name="comentarios_excluir_a">Delete %1$s’s comment</string>
+    <string name="comentarios_excluir_titulo">Delete this comment?</string>
+    <string name="comentarios_excluir_mensagem">This cannot be undone.</string>
+    <string name="comentarios_excluido">Comment deleted.</string>
+    <string name="comentarios_enviado">Comment sent.</string>
+    <string name="comentarios_editado">edited</string>
+    <string name="comentarios_resposta_de">Reply from %1$s, %2$s: %3$s</string>
+
+    <!-- Follow -->
+    <string name="perfil_seguir">Follow</string>
+    <string name="perfil_seguindo">Following</string>
+    <string name="perfil_solicitar_seguir">Request to follow</string>
+    <string name="perfil_solicitacao_enviada">Request sent</string>
+    <string name="perfil_seguir_a">Follow %1$s</string>
+    <string name="perfil_deixar_de_seguir_a">Following %1$s. Tap to unfollow</string>
+    <string name="perfil_cancelar_pedido_a">Request to follow %1$s sent. Tap to cancel</string>
+    <string name="perfil_seguiu">You now follow %1$s.</string>
+    <string name="perfil_deixou_de_seguir">You stopped following %1$s.</string>
+    <string name="perfil_pedido_enviado">Request sent. %1$s needs to accept it for you to see the posts.</string>
+    <string name="perfil_pedido_cancelado">Request canceled.</string>
+    <string name="perfil_perfil_privado">This profile is private: to follow, you need to send a request.</string>
+    <plurals name="perfil_seguidores">
+        <item quantity="one">%d follower</item>
+        <item quantity="other">%d followers</item>
+    </plurals>
+    <string name="perfil_seguidores_seguindo">%1$s · %2$d following</string>
+
+    <!-- Edit profile -->
+    <string name="editar_perfil_titulo">Edit profile</string>
+    <string name="editar_perfil_imagens">Photos</string>
+    <string name="editar_perfil_dados">Profile details</string>
+    <string name="editar_foto">Change photo</string>
+    <string name="editar_logo">Change logo</string>
+    <string name="editar_capa">Change cover</string>
+    <string name="editar_foto_atual">Profile photo</string>
+    <string name="editar_logo_atual">Company logo</string>
+    <string name="editar_capa_atual">Profile cover</string>
+    <string name="editar_enviando">Uploading image…</string>
+    <string name="editar_foto_sucesso">Photo updated.</string>
+    <string name="editar_logo_sucesso">Logo updated.</string>
+    <string name="editar_capa_sucesso">Cover updated.</string>
+    <string name="editar_imagem_dica">The image is reduced before uploading. Accepted formats: JPEG, PNG and WebP.</string>
+    <string name="editar_imagem_ilegivel">This image could not be used.</string>
+    <string name="editar_nome">Name</string>
+    <string name="editar_nome_fantasia">Company name</string>
+    <string name="editar_titulo_profissional">Professional title</string>
+    <string name="editar_sobre_pessoa">About you</string>
+    <string name="editar_sobre_empresa">Company description</string>
+    <string name="editar_cultura">Inclusive culture</string>
+    <string name="editar_setor">Industry</string>
+    <string name="editar_site">Website (https://…)</string>
+    <string name="editar_cidade">City</string>
+    <string name="editar_estado">State (abbreviation, e.g. SP)</string>
+    <string name="editar_salvar">Save changes</string>
+    <string name="editar_salvando">Saving…</string>
+    <string name="editar_sucesso">Profile updated.</string>
+    <string name="editar_descartar_titulo">Discard the changes?</string>
+    <string name="editar_descartar_mensagem">What you changed in the fields has not been saved yet.</string>
+    <string name="editar_descartar">Discard</string>
+    <string name="editar_continuar">Keep editing</string>
+    <string name="editar_erro_nome">Enter a name with at least 3 characters.</string>
+    <string name="editar_erro_estado">Use the state abbreviation, with two letters (e.g. SP).</string>
+    <string name="editar_erro_site">Enter a full address, such as https://example.com.</string>
+    <string name="editar_erro_carregar">Your profile could not be loaded for editing.</string>
+    <string name="editar_empresa_pendente">Uploading a logo and cover is only available for approved companies.</string>
+</resources>

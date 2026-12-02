@@ -41,12 +41,12 @@ public final class PreparadorImagem {
         medidas.inJustDecodeBounds = true;
         try (InputStream entrada = resolvedor.openInputStream(origem)) {
             if (entrada == null) {
-                throw new ImagemInvalida("Não foi possível abrir a imagem escolhida.");
+                throw new ImagemInvalida(Frases.t("Não foi possível abrir a imagem escolhida."));
             }
             BitmapFactory.decodeStream(entrada, null, medidas);
         }
         if (medidas.outWidth <= 0 || medidas.outHeight <= 0) {
-            throw new ImagemInvalida("O arquivo escolhido não é uma imagem.");
+            throw new ImagemInvalida(Frases.t("O arquivo escolhido não é uma imagem."));
         }
         BitmapFactory.Options opcoes = new BitmapFactory.Options();
         opcoes.inSampleSize = MedidasImagem.amostragem(medidas.outWidth, medidas.outHeight, ladoMaximo);
@@ -54,10 +54,10 @@ public final class PreparadorImagem {
         try (InputStream entrada = resolvedor.openInputStream(origem)) {
             lida = entrada == null ? null : BitmapFactory.decodeStream(entrada, null, opcoes);
         } catch (OutOfMemoryError memoria) {
-            throw new ImagemInvalida("A imagem é grande demais para este aparelho.");
+            throw new ImagemInvalida(Frases.t("A imagem é grande demais para este aparelho."));
         }
         if (lida == null) {
-            throw new ImagemInvalida("O arquivo escolhido não é uma imagem.");
+            throw new ImagemInvalida(Frases.t("O arquivo escolhido não é uma imagem."));
         }
         Bitmap pronta = ajustar(lida, rotacao(resolvedor, origem), ladoMaximo);
         return comprimir(pronta);
@@ -115,6 +115,6 @@ public final class PreparadorImagem {
                 return saida.toByteArray();
             }
         }
-        throw new ImagemInvalida("A imagem continua grande demais depois de reduzida. Escolha outra.");
+        throw new ImagemInvalida(Frases.t("A imagem continua grande demais depois de reduzida. Escolha outra."));
     }
 }

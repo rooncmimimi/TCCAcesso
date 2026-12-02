@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Posts: hashtags, photos and videos, tagging profiles -->
+<resources>
+    <string name="hashtag_sem_publicacoes">No posts with this hashtag.</string>
+
+    <!-- Create post: photos, videos and tagging profiles -->
+    <string name="criar_adicionar_foto">Add photo</string>
+    <string name="criar_adicionar_video">Add video</string>
+    <string name="criar_remover_anexo">Remove</string>
+    <string name="criar_descricao_imagem">Image description (for people who cannot see)</string>
+    <string name="criar_descricao_video">Video description (optional)</string>
+    <string name="criar_anexos_limite">You can attach up to %1$d files.</string>
+    <string name="criar_anexo_grande">“%1$s” is over the %2$d MB limit.</string>
+    <string name="criar_anexo_ilegivel">“%1$s” could not be read.</string>
+    <string name="criar_anexo_lendo">Preparing the file…</string>
+    <string name="criar_anexo_adicionado">“%1$s” added.</string>
+    <string name="criar_anexo_removido">File removed.</string>
+    <string name="criar_sem_descricao_titulo">Image without a description</string>
+    <string name="criar_sem_descricao_texto">People who use a screen reader will not know what is in the image. Describe it before posting, or post it anyway.</string>
+    <string name="criar_sem_descricao_voltar">Go back and describe</string>
+    <string name="criar_sem_descricao_publicar">Post anyway</string>
+    <string name="criar_perfis_para_marcar">Profiles to tag</string>
+    <string name="criar_perfil_empresa">Company</string>
+    <string name="criar_perfil_pessoa">Person</string>
+    <string name="criar_perfil_marcar">Tag %1$s</string>
+</resources>

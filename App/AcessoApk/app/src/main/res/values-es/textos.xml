@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome_app">ACESSO</string>
+    <string name="slogan_app">Red profesional inclusiva</string>
+    <string name="voltar">Volver</string>
+
+    <!-- Bienvenida (primera pantalla la primera vez que se abre la app) -->
+    <string name="apresentacao_logo">Logotipo de ACESSO</string>
+    <string name="apresentacao_selo">Accesibilidad desde el primer toque</string>
+    <string name="apresentacao_titulo">Conectando talentos con discapacidad con oportunidades que <annotation cor="verde">transforman</annotation> <annotation cor="vermelho">vidas</annotation>.</string>
+    <string name="apresentacao_descricao">ACESSO es la red profesional hecha para personas con discapacidad, profesionales de 50+ y empresas que se toman la inclusión en serio.</string>
+    <string name="apresentacao_acao_vagas">Quiero encontrar vacantes</string>
+    <string name="apresentacao_acao_empresa">Soy una empresa</string>
+    <string name="apresentacao_recursos_titulo">Recursos de accesibilidad de la app</string>
+    <string name="apresentacao_recurso_voz">Lectura por voz lista para activar</string>
+    <string name="apresentacao_recurso_fonte">Textos que siguen el tamaño de letra del teléfono</string>
+    <string name="apresentacao_recurso_leitor">Compatible con lectores de pantalla (TalkBack)</string>
+    <string name="apresentacao_recurso_contraste">Alto contraste y botones fáciles de tocar</string>
+    <string name="apresentacao_acao_configurar">Configurar la accesibilidad ahora</string>
+
+    <!-- Inicio de sesión -->
+    <string name="login_titulo">Inicia sesión en tu cuenta</string>
+    <string name="rotulo_email">Correo electrónico</string>
+    <string name="rotulo_senha">Contraseña</string>
+    <string name="acao_entrar">Iniciar sesión</string>
+    <string name="acao_entrando">Iniciando sesión…</string>
+    <string name="acao_esqueci_senha">Olvidé mi contraseña</string>
+    <string name="login_sem_conta">¿Aún no tienes cuenta?</string>
+    <string name="acao_criar_conta">Crear cuenta</string>
+
+    <!-- Registro -->
+    <string name="cadastro_titulo">Crear cuenta</string>
+    <string name="cadastro_introducao">Completa tus datos. Los campos marcados como opcionales pueden quedar en blanco.</string>
+    <string name="rotulo_nome_completo">Nombre completo</string>
+    <string name="rotulo_confirmar_senha">Confirmar contraseña</string>
+    <string name="ajuda_senha">De 8 a 72 caracteres, con mayúscula, minúscula, número y símbolo (ej.: @, #, !).</string>
+    <string name="rotulo_cidade">Ciudad</string>
+    <string name="ajuda_cidade">Se usa para mostrar oportunidades cerca de ti.</string>
+    <string name="rotulo_data_nascimento">Fecha de nacimiento</string>
+    <string name="ajuda_data_nascimento">Formato día/mes/año, por ejemplo 25/09/2000.</string>
+    <string name="abrir_calendario">Elegir la fecha en el calendario</string>
+    <string name="titulo_calendario_nascimento">Fecha de nacimiento</string>
+    <string name="caixa_termos">He leído y acepto los Términos de Uso y la Política de Privacidad.</string>
+    <string name="acao_ler_termos">Leer los Términos y la Política de Privacidad</string>
+    <string name="acao_cadastrar">Crear mi cuenta</string>
+    <string name="acao_cadastrando">Creando tu cuenta…</string>
+    <string name="cadastro_ja_tem_conta">¿Ya tienes cuenta? Iniciar sesión</string>
+    <string name="cadastro_confirmar_email_titulo">Confirma tu correo</string>
+    <string name="cadastro_confirmar_email_mensagem">Tu cuenta fue creada. Enviamos un enlace de confirmación a tu correo. Después de confirmar, vuelve aquí e inicia sesión.</string>
+    <string name="acao_ir_para_login">Ir al inicio de sesión</string>
+
+    <!-- Confirmación de correo por código -->
+    <string name="confirmar_email_titulo">Confirma tu correo</string>
+    <string name="confirmar_email_introducao">Enviamos un código de 6 dígitos a %1$s. Escríbelo abajo para activar la cuenta. El código vale por 15 minutos.</string>
+    <string name="rotulo_codigo_email">Código de 6 dígitos</string>
+    <string name="acao_confirmar_email">Confirmar correo</string>
+    <string name="acao_confirmando">Confirmando…</string>
+    <string name="acao_reenviar_codigo">Reenviar código</string>
+    <string name="acao_reenviar_codigo_espera">Reenviar código en %1$d s</string>
+    <string name="confirmar_email_reenviado">¡Listo! Si la cuenta aún no está confirmada, recibirás un código nuevo en unos minutos. Revisa también la carpeta de spam.</string>
+    <string name="login_email_confirmado">¡Correo confirmado! Ahora solo toca Iniciar sesión.</string>
+
+    <!-- Registro de empresa desde la cuenta de una persona (la API del sitio exige esa cuenta) -->
+    <string name="cadastro_portao_titulo">Primero, tu cuenta personal</string>
+    <string name="cadastro_portao_mensagem">En ACESSO la cuenta de la empresa queda vinculada a la cuenta de candidato de quien responde por ella. Crea tu cuenta personal — toma pocos minutos — y el registro de la empresa continúa enseguida.</string>
+    <string name="acao_criar_conta_candidato">Crear mi cuenta de candidato</string>
+    <string name="acao_ja_tenho_conta_candidato">Ya tengo cuenta de candidato: iniciar sesión</string>
+    <string name="cadastro_depois_empresa">Después de crear tu cuenta personal, sigues con el registro de la empresa.</string>
+    <string name="cadastro_empresa_vinculada">La empresa queda vinculada a tu cuenta de candidato (%1$s). La cuenta de la empresa tiene su propio inicio de sesión.</string>
+    <string name="perfil_cadastrar_empresa">Registrar mi empresa</string>
+    <string name="cadastro_email_pendente_titulo">Falta confirmar el correo</string>
+    <string name="cadastro_email_pendente_mensagem">La cuenta de la empresa fue creada, pero solo entra después de confirmar el correo %1$s. Puedes confirmar ahora o después, al iniciar sesión con la cuenta de la empresa.</string>
+    <string name="acao_confirmar_agora">Confirmar ahora</string>
+    <string name="acao_depois">Después</string>
+    <string name="cadastro_email_confirmado_titulo">Correo confirmado</string>
+    <string name="cadastro_email_confirmado_mensagem_pessoa">La cuenta de la empresa ya puede entrar. Tiene su propio inicio de sesión: cierra la sesión de tu cuenta personal e inicia con el correo y la contraseña de la empresa.</string>
+    <string name="cadastro_email_confirmado_mensagem">La cuenta de la empresa ya puede entrar con el correo y la contraseña que registraste.</string>
+    <string name="acao_entrar_com_empresa">Entrar con la empresa</string>
+    <string name="acao_agora_nao">Ahora no</string>
+
+    <!-- Recuperación de contraseña -->
+    <string name="esqueci_titulo">Recuperar contraseña</string>
+    <string name="esqueci_introducao">Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.</string>
+    <string name="acao_enviar_link">Enviar enlace</string>
+    <string name="acao_enviando">Enviando…</string>
+    <string name="esqueci_enviado">¡Listo! Si existe una cuenta con ese correo, recibirás el enlace en unos minutos. Revisa también la carpeta de spam.</string>
+
+    <string name="nova_senha_titulo">Crear contraseña nueva</string>
+    <string name="nova_senha_introducao">Elige una contraseña nueva para tu cuenta.</string>
+    <string name="rotulo_nova_senha">Contraseña nueva</string>
+    <string name="acao_salvar_senha">Guardar contraseña nueva</string>
+    <string name="acao_salvando">Guardando…</string>
+    <string name="nova_senha_sucesso">Contraseña cambiada. Ahora solo inicia sesión con la contraseña nueva.</string>
+    <string name="nova_senha_link_invalido">Este enlace de recuperación no es válido o venció. Pide un enlace nuevo.</string>
+
+    <!-- Navegación principal -->
+    <string name="aba_inicio">Inicio</string>
+    <string name="aba_oportunidades">Vacantes</string>
+    <string name="aba_criar">Publicar</string>
+    <string name="aba_perfil">Perfil</string>
+    <string name="acao_sair">Cerrar sesión</string>
+    <string name="sair_confirmar_titulo">¿Cerrar sesión?</string>
+    <string name="sair_confirmar_mensagem">Tendrás que iniciar sesión de nuevo con tu correo y contraseña.</string>
+    <string name="cancelar">Cancelar</string>
+
+    <!-- Avisos de integración y modo demostración -->
+    <string name="aviso_modo_demonstracao">Modo demostración: respuestas simuladas, sin servidor. Nada de lo que hagas se guarda.</string>
+    <string name="aviso_modo_demonstracao_curto">Modo demostración: nada se guarda.</string>
+    <string name="aviso_contas_demonstracao">Cuentas de demostración (contraseña Acesso@2026): pessoa@acesso.test, empresa@acesso.test y empresa.pendente@acesso.test.</string>
+    <string name="login_reativar_titulo">Tu cuenta está en pausa</string>
+    <string name="login_reativar_mensagem">Pausaste esta cuenta antes. ¿Quieres reactivarla y continuar?</string>
+    <string name="acao_reativar">Reactivar mi cuenta</string>
+    <string name="tentar_novamente">Intentar de nuevo</string>
+    <string name="carregando">Cargando…</string>
+
+    <!-- Registro: tipo de cuenta y campos de empresa -->
+    <string name="cadastro_eu_sou">Soy</string>
+    <string name="cadastro_tipo_pessoa">Persona candidata</string>
+    <string name="cadastro_tipo_empresa">Empresa</string>
+    <string name="rotulo_telefone">Teléfono con código de área</string>
+    <string name="rotulo_telefone_opcional">Teléfono con código de área (opcional)</string>
+    <string name="rotulo_cpf">CPF (documento fiscal brasileño)</string>
+    <string name="rotulo_nome_responsavel">Nombre de la persona responsable</string>
+    <string name="secao_dados_empresa">Datos de la empresa</string>
+    <string name="secao_localizacao">Ubicación (opcional)</string>
+    <string name="secao_informacoes_profissionais">Información profesional (opcional)</string>
+    <string name="secao_seguranca">Seguridad</string>
+    <string name="rotulo_razao_social">Razón social</string>
+    <string name="rotulo_nome_fantasia">Nombre comercial (opcional)</string>
+    <string name="rotulo_cnpj">CNPJ (documento fiscal de empresas)</string>
+    <string name="rotulo_cidade_empresa">Ciudad</string>
+    <string name="rotulo_uf">Estado</string>
+    <string name="rotulo_endereco">Dirección</string>
+    <string name="rotulo_cep">Código postal (CEP)</string>
+    <string name="rotulo_setor">Sector</string>
+    <string name="ajuda_setor">Ej.: Tecnología, Comercio, Salud</string>
+    <string name="rotulo_porte">Tamaño de la empresa</string>
+    <string name="rotulo_site">Sitio web</string>
+    <string name="rotulo_descricao_empresa">Descripción de la empresa</string>
+    <string name="cadastro_empresa_aviso_aprovacao">Las cuentas de empresa pasan por la aprobación del equipo de ACESSO antes de publicar vacantes.</string>
+    <string name="porte_mei">Microemprendedor individual (MEI)</string>
+    <string name="porte_micro">Microempresa</string>
+    <string name="porte_pequena">Pequeña</string>
+    <string name="porte_media">Mediana</string>
+    <string name="porte_grande">Grande</string>
+
+    <!-- Inicio (feed) -->
+    <string name="aba_painel">Panel</string>
+    <string name="inicio_saudacao">¡Hola, %1$s!</string>
+    <string name="inicio_saudacao_sem_nome">¡Hola!</string>
+    <string name="inicio_subtitulo_pessoa">Vacantes inclusivas, historias de la comunidad y novedades de las empresas.</string>
+    <string name="inicio_subtitulo_empresa">Sigue a la comunidad y difunde la cultura inclusiva de tu empresa.</string>
+    <string name="cabecalho_abrir_perfil">Abrir mi perfil</string>
+    <string name="cabecalho_pesquisar">Buscar</string>
+    <string name="cabecalho_pesquisar_descricao">Buscar vacantes, personas y empresas</string>
+    <string name="acao_escrever_publicacao">Escribir publicación</string>
+    <string name="inicio_publicacoes_titulo">Publicaciones de la comunidad</string>
+    <string name="inicio_sem_publicacoes">Aún no hay publicaciones. Sé la primera persona en compartir algo con la comunidad.</string>
+    <string name="publicacao_contagem">%1$d me gusta · %2$d comentarios</string>
+    <string name="tipo_conta_pessoa">Persona candidata</string>
+    <string name="tipo_conta_empresa">Empresa</string>
+
+    <!-- Oportunidades (vacantes) -->
+    <string name="vagas_titulo">Vacantes inclusivas</string>
+    <string name="vagas_busca">Cargo, empresa o palabra clave</string>
+    <string name="acao_buscar">Buscar</string>
+    <string name="vagas_filtro_modalidade">Modalidad</string>
+    <string name="vagas_filtro_publico">Público de la vacante</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="modalidade_presencial">Presencial</string>
+    <string name="modalidade_hibrido">Híbrido</string>
+    <string name="modalidade_remoto">Remoto</string>
+    <string name="publico_geral">Todos los públicos</string>
+    <string name="publico_pcd">Exclusiva para personas con discapacidad</string>
+    <string name="publico_cinquenta_mais">Exclusiva 50+</string>
+    <string name="publico_pcd_cinquenta_mais">Personas con discapacidad y 50+</string>
+    <plurals name="vagas_contagem">
+        <item quantity="one">%d oportunidad encontrada.</item>
+        <item quantity="many">%d oportunidades encontradas.</item>
+        <item quantity="other">%d oportunidades encontradas.</item>
+    </plurals>
+    <string name="vagas_nenhuma">No se encontraron vacantes con esos filtros.</string>
+    <string name="vaga_empresa_verificada">Empresa verificada</string>
+    <string name="vaga_local_nao_informado">Ubicación no informada</string>
+    <string name="vaga_candidaturas">%1$d postulaciones recibidas</string>
+    <string name="contrato_clt">CLT (empleado)</string>
+    <string name="contrato_pj">PJ (autónomo)</string>
+    <string name="contrato_estagio">Prácticas</string>
+    <string name="contrato_jovem_aprendiz">Joven aprendiz</string>
+    <string name="contrato_temporario">Temporal</string>
+    <string name="recurso_interprete_libras">Intérprete de Libras</string>
+    <string name="recurso_tecnologia_assistiva">Tecnología de apoyo</string>
+    <string name="recurso_ambiente_fisico_acessivel">Entorno físico accesible</string>
+    <string name="recurso_banheiro_adaptado">Baño adaptado</string>
+    <string name="recurso_elevador_rampa">Ascensor o rampa de acceso</string>
+    <string name="recurso_jornada_adaptavel">Jornada adaptable</string>
+    <string name="recurso_ferramentas_digitais_acessiveis">Herramientas digitales accesibles</string>
+    <string name="recurso_outro">Otro recurso (ver descripción)</string>
+
+    <!-- Panel de la empresa -->
+    <string name="painel_titulo">Panel de la empresa</string>
+    <string name="painel_subtitulo">Gestiona tus vacantes publicadas y sigue las postulaciones recibidas.</string>
+    <string name="painel_vagas_publicadas">Vacantes publicadas</string>
+    <string name="painel_vagas_abertas">Vacantes abiertas</string>
+    <string name="painel_candidaturas">Postulaciones recibidas</string>
+    <string name="painel_seguidores">Seguidores</string>
+    <string name="painel_minhas_vagas">Mis vacantes</string>
+    <string name="painel_sem_vagas">Aún no has publicado vacantes.</string>
+    <string name="acao_publicar_vaga">Publicar nueva vacante</string>
+
+    <!-- Crear -->
+    <string name="criar_titulo">Crear</string>
+    <string name="criar_opcao_publicacao">Publicación</string>
+    <string name="criar_opcao_vaga">Vacante</string>
+    <string name="criar_publicacao_rotulo">¿Qué quieres compartir?</string>
+    <string name="criar_publicacao_ajuda">No publiques datos personales tuyos ni de otras personas.</string>
+    <string name="acao_publicar">Publicar</string>
+    <string name="acao_publicando">Publicando…</string>
+    <string name="criar_publicacao_sucesso_demo">Publicación simulada (modo demostración): no se envió nada a un servidor.</string>
+    <string name="criar_publicacao_sucesso">¡Publicación enviada!</string>
+    <string name="rotulo_titulo_vaga">Título de la vacante</string>
+    <string name="rotulo_descricao_vaga">Descripción de la vacante</string>
+    <string name="ajuda_descricao_vaga">Mínimo de 20 caracteres. Incluye actividades y requisitos.</string>
+    <string name="rotulo_modalidade">Modalidad</string>
+    <string name="rotulo_contrato">Tipo de contrato</string>
+    <string name="rotulo_publico_alvo">Público de la vacante</string>
+    <string name="rotulo_cidade_vaga">Ciudad (opcional)</string>
+    <string name="rotulo_uf_vaga">Estado (opcional)</string>
+    <string name="criar_recursos_titulo">Recursos de accesibilidad ofrecidos</string>
+    <string name="criar_vaga_sucesso_demo">Vacante simulada (modo demostración): no se envió nada a un servidor.</string>
+    <string name="criar_vaga_sucesso">¡Vacante publicada!</string>
+
+    <!-- Búsqueda -->
+    <string name="pesquisa_titulo">Buscar</string>
+    <string name="pesquisa_campo">Nombre, cargo, empresa o vacante</string>
+    <string name="pesquisa_categoria">Qué buscas</string>
+    <string name="pesquisa_categoria_pessoas">Personas</string>
+    <string name="pesquisa_categoria_empresas">Empresas</string>
+    <string name="pesquisa_categoria_vagas">Vacantes</string>
+    <string name="pesquisa_instrucao">Escribe lo que buscas y toca Buscar.</string>
+    <string name="pesquisa_nada_encontrado">No se encontró nada para esa búsqueda.</string>
+
+    <!-- Perfil -->
+    <string name="perfil_secao_conta">Cuenta</string>
+    <string name="perfil_secao_app">Aplicación</string>
+    <string name="perfil_editar">Editar perfil</string>
+    <string name="perfil_acessibilidade">Accesibilidad del teléfono</string>
+    <string name="perfil_termos">Términos y privacidad</string>
+    <string name="perfil_fale_conosco">Contáctanos</string>
+    <string name="perfil_email_contato">projetoacessoinclusivo@gmail.com</string>
+    <string name="perfil_status_empresa">Situación: %1$s</string>
+    <string name="status_aprovada">aprobada</string>
+    <string name="status_pendente">en revisión</string>
+    <string name="status_reprovada">no aprobada</string>
+    <string name="status_suspensa">suspendida</string>
+    <string name="sem_app_email">No se encontró ninguna aplicación de correo. Escribe a projetoacessoinclusivo@gmail.com.</string>
+
+    <!-- Empresa en espera de aprobación (como la pantalla de estado de empresa del sitio) -->
+    <string name="status_empresa_titulo_pendente">Tu empresa está en revisión</string>
+    <string name="status_empresa_texto_pendente">Tu registro fue recibido y espera la aprobación de un administrador de ACESSO. Mientras tanto, publicar vacantes, editar el perfil de la empresa y ver postulaciones no están disponibles.\n\nCuando termine la revisión, cierra sesión e inicia de nuevo para actualizar la situación.</string>
+    <string name="status_empresa_titulo_suspensa">Cuenta empresarial suspendida</string>
+    <string name="status_empresa_texto_suspensa">Tu empresa fue suspendida por la moderación de ACESSO. Mientras la suspensión esté activa, el acceso a la plataforma sigue bloqueado.</string>
+    <string name="status_empresa_titulo_reprovada">Tu registro empresarial no fue aprobado</string>
+    <string name="status_empresa_texto_reprovada">El equipo de ACESSO revisó tu registro y no fue aprobado. Los recursos empresariales siguen no disponibles mientras este estado no cambie.</string>
+
+    <!-- Términos -->
+    <string name="termos_titulo">Términos y Privacidad</string>
+    <string name="termos_texto">Los Términos de Uso y el Aviso de Privacidad de ACESSO son los mismos del sitio web y se abren en el navegador, siempre en la versión vigente. Lee los dos antes de crear tu cuenta.</string>
+    <string name="termos_abrir_termos">Abrir los Términos de Uso</string>
+    <string name="termos_abrir_privacidade">Abrir el Aviso de Privacidad</string>
+    <string name="termos_sem_navegador">No hay un navegador en este dispositivo para abrir la página.</string>
+</resources>

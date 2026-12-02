@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idioma_titulo">Language</string>
+    <string name="idioma_item_menu">Language</string>
+    <string name="idioma_do_aparelho">Follow the device language</string>
+    <string name="idioma_botao_login">Language: português · English · Español</string>
+</resources>

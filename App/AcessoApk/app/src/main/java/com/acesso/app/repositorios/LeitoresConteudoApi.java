@@ -11,6 +11,7 @@ import com.acesso.app.modelos.Publicacao;
 import com.acesso.app.modelos.ResumoEmpresa;
 import com.acesso.app.modelos.TipoConta;
 import com.acesso.app.modelos.Vaga;
+import com.acesso.app.utilitarios.Frases;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -509,8 +510,8 @@ final class LeitoresConteudoApi {
             notificacao.id = texto(dados, "id");
             notificacao.tipo = texto(dados, "tipo");
             notificacao.subtipo = texto(dados, "subtipo");
-            notificacao.titulo = texto(dados, "titulo");
-            notificacao.descricao = texto(dados, "descricao");
+            notificacao.titulo = Frases.t(texto(dados, "titulo"));
+            notificacao.descricao = Frases.t(texto(dados, "descricao"));
             notificacao.lida = booleano(dados, "lida");
             notificacao.quando = TempoRelativo.formatar(texto(dados, "criadoEm"), agora);
             notificacao.entidadeTipo = texto(dados, "entidadeTipo");
@@ -677,28 +678,28 @@ final class LeitoresConteudoApi {
             }
             long minutos = Math.max(0, (agora - momento) / 60_000);
             if (minutos < 1) {
-                return "agora mesmo";
+                return Frases.t("agora mesmo");
             }
             if (minutos < 60) {
-                return "há " + minutos + (minutos == 1 ? " minuto" : " minutos");
+                return Frases.t(minutos == 1 ? "há {0} minuto" : "há {0} minutos", minutos);
             }
             long horas = minutos / 60;
             if (horas < 24) {
-                return "há " + horas + (horas == 1 ? " hora" : " horas");
+                return Frases.t(horas == 1 ? "há {0} hora" : "há {0} horas", horas);
             }
             long dias = horas / 24;
             if (dias == 1) {
-                return "ontem";
+                return Frases.t("ontem");
             }
             if (dias < 30) {
-                return "há " + dias + " dias";
+                return Frases.t("há {0} dias", dias);
             }
             long meses = dias / 30;
             if (meses < 12) {
-                return "há " + meses + (meses == 1 ? " mês" : " meses");
+                return Frases.t(meses == 1 ? "há {0} mês" : "há {0} meses", meses);
             }
             long anos = meses / 12;
-            return "há " + anos + (anos == 1 ? " ano" : " anos");
+            return Frases.t(anos == 1 ? "há {0} ano" : "há {0} anos", anos);
         }
     }
 }

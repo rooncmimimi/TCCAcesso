@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Publicaciones: comentar, editar y eliminar -->
+    <string name="publicacao_comentar">Comentar</string>
+    <string name="publicacao_mais_opcoes">Más opciones de la publicación</string>
+    <string name="publicacao_editar">Editar publicación</string>
+    <string name="publicacao_excluir">Eliminar publicación</string>
+    <string name="publicacao_editada">editada</string>
+    <string name="publicacao_editar_titulo">Editar publicación</string>
+    <string name="publicacao_editar_campo">Texto de la publicación</string>
+    <string name="publicacao_salvar">Guardar</string>
+    <string name="publicacao_excluir_titulo">¿Eliminar esta publicación?</string>
+    <string name="publicacao_excluir_mensagem">Desaparece del feed y sus comentarios también. Esto no se puede deshacer.</string>
+    <string name="publicacao_atualizada">Publicación actualizada.</string>
+    <string name="publicacao_excluida">Publicación eliminada.</string>
+    <string name="publicacao_texto_vazio">Escribe algo para publicar.</string>
+    <string name="publicacao_texto_longo">El texto puede tener como máximo 3000 caracteres.</string>
+    <string name="publicacao_imagem_sem_descricao">Imagen de la publicación, sin descripción</string>
+    <string name="publicacao_imagem_com_descricao">Imagen: %1$s</string>
+
+    <!-- Comentarios -->
+    <string name="comentarios_titulo">Comentarios</string>
+    <string name="comentarios_campo">Escribe un comentario</string>
+    <string name="comentarios_enviar">Enviar comentario</string>
+    <string name="comentarios_vazio">Aún no hay comentarios. ¡Sé la primera persona en comentar!</string>
+    <string name="comentarios_responder">Responder</string>
+    <string name="comentarios_responder_a">Responder a %1$s</string>
+    <string name="comentarios_respondendo">Respondiendo a %1$s</string>
+    <string name="comentarios_cancelar_resposta">Cancelar respuesta</string>
+    <string name="comentarios_excluir">Eliminar</string>
+    <string name="comentarios_excluir_a">Eliminar el comentario de %1$s</string>
+    <string name="comentarios_excluir_titulo">¿Eliminar este comentario?</string>
+    <string name="comentarios_excluir_mensagem">Esto no se puede deshacer.</string>
+    <string name="comentarios_excluido">Comentario eliminado.</string>
+    <string name="comentarios_enviado">Comentario enviado.</string>
+    <string name="comentarios_editado">editado</string>
+    <string name="comentarios_resposta_de">Respuesta de %1$s, %2$s: %3$s</string>
+
+    <!-- Seguir -->
+    <string name="perfil_seguir">Seguir</string>
+    <string name="perfil_seguindo">Siguiendo</string>
+    <string name="perfil_solicitar_seguir">Solicitar seguir</string>
+    <string name="perfil_solicitacao_enviada">Solicitud enviada</string>
+    <string name="perfil_seguir_a">Seguir a %1$s</string>
+    <string name="perfil_deixar_de_seguir_a">Siguiendo a %1$s. Toca para dejar de seguir</string>
+    <string name="perfil_cancelar_pedido_a">Solicitud para seguir a %1$s enviada. Toca para cancelar</string>
+    <string name="perfil_seguiu">Ahora sigues a %1$s.</string>
+    <string name="perfil_deixou_de_seguir">Dejaste de seguir a %1$s.</string>
+    <string name="perfil_pedido_enviado">Solicitud enviada. %1$s debe aceptar para que puedas ver las publicaciones.</string>
+    <string name="perfil_pedido_cancelado">Solicitud cancelada.</string>
+    <string name="perfil_perfil_privado">Este perfil es privado: para seguir, hay que enviar una solicitud.</string>
+    <plurals name="perfil_seguidores">
+        <item quantity="one">%d seguidor</item>
+        <item quantity="many">%d seguidores</item>
+        <item quantity="other">%d seguidores</item>
+    </plurals>
+    <string name="perfil_seguidores_seguindo">%1$s · %2$d siguiendo</string>
+
+    <!-- Editar perfil -->
+    <string name="editar_perfil_titulo">Editar perfil</string>
+    <string name="editar_perfil_imagens">Fotos</string>
+    <string name="editar_perfil_dados">Datos del perfil</string>
+    <string name="editar_foto">Cambiar foto</string>
+    <string name="editar_logo">Cambiar logotipo</string>
+    <string name="editar_capa">Cambiar portada</string>
+    <string name="editar_foto_atual">Foto de perfil</string>
+    <string name="editar_logo_atual">Logotipo de la empresa</string>
+    <string name="editar_capa_atual">Portada del perfil</string>
+    <string name="editar_enviando">Enviando imagen…</string>
+    <string name="editar_foto_sucesso">Foto actualizada.</string>
+    <string name="editar_logo_sucesso">Logotipo actualizado.</string>
+    <string name="editar_capa_sucesso">Portada actualizada.</string>
+    <string name="editar_imagem_dica">La imagen se reduce antes del envío. Formatos aceptados: JPEG, PNG y WebP.</string>
+    <string name="editar_imagem_ilegivel">No fue posible usar esa imagen.</string>
+    <string name="editar_nome">Nombre</string>
+    <string name="editar_nome_fantasia">Nombre de la empresa</string>
+    <string name="editar_titulo_profissional">Título profesional</string>
+    <string name="editar_sobre_pessoa">Sobre ti</string>
+    <string name="editar_sobre_empresa">Descripción de la empresa</string>
+    <string name="editar_cultura">Cultura inclusiva</string>
+    <string name="editar_setor">Sector</string>
+    <string name="editar_site">Sitio web (https://…)</string>
+    <string name="editar_cidade">Ciudad</string>
+    <string name="editar_estado">Estado (sigla, ej.: SP)</string>
+    <string name="editar_salvar">Guardar cambios</string>
+    <string name="editar_salvando">Guardando…</string>
+    <string name="editar_sucesso">Perfil actualizado.</string>
+    <string name="editar_descartar_titulo">¿Descartar los cambios?</string>
+    <string name="editar_descartar_mensagem">Lo que cambiaste en los campos aún no se guardó.</string>
+    <string name="editar_descartar">Descartar</string>
+    <string name="editar_continuar">Seguir editando</string>
+    <string name="editar_erro_nome">Escribe un nombre con al menos 3 caracteres.</string>
+    <string name="editar_erro_estado">Usa la sigla del estado, con dos letras (ej.: SP).</string>
+    <string name="editar_erro_site">Escribe una dirección completa, como https://ejemplo.com.</string>
+    <string name="editar_erro_carregar">No fue posible cargar tu perfil para editar.</string>
+    <string name="editar_empresa_pendente">El envío de logotipo y portada solo está disponible para empresas aprobadas.</string>
+</resources>

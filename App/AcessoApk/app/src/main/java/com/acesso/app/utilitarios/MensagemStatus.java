@@ -39,7 +39,7 @@ public final class MensagemStatus {
         texto.setBackground(null);
         texto.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0);
         texto.setTextColor(ContextCompat.getColor(texto.getContext(), R.color.acesso_texto_secundario));
-        texto.setText(mensagem);
+        texto.setText(Frases.t(mensagem));
         texto.setVisibility(View.VISIBLE);
     }
 
@@ -54,7 +54,8 @@ public final class MensagemStatus {
         TextViewCompat.setCompoundDrawableTintList(texto, null);
         texto.setCompoundDrawablesRelativeWithIntrinsicBounds(icone, 0, 0, 0);
         texto.setTextColor(ContextCompat.getColor(texto.getContext(), corTexto));
-        texto.setText(mensagem);
+        // Mensagens do servidor e de dentro do app chegam em português; aqui vão para o idioma em uso.
+        texto.setText(Frases.t(mensagem));
         texto.setVisibility(View.VISIBLE);
     }
 }

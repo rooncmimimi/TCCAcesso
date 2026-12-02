@@ -136,6 +136,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/acao_criar_conta" />
+
+            <Button
+                android:id="@+id/botaoIdioma"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:text="@string/idioma_botao_login" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

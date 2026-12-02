@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the professional network areas: notifications, messages, job details, profiles and applications -->
+<resources>
+    <!-- Navigation and header -->
+    <string name="aba_notificacoes">Notifications</string>
+    <string name="cabecalho_mensagens">Messages</string>
+    <plurals name="cabecalho_mensagens_nao_lidas">
+        <item quantity="one">Messages, %d unread message</item>
+        <item quantity="other">Messages, %d unread messages</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="notificacoes_titulo">Notifications</string>
+    <string name="notificacoes_marcar_todas">Mark all as read</string>
+    <string name="notificacoes_vazio">You have no notifications. Applications, messages and likes show up here.</string>
+    <string name="notificacao_nao_lida">Unread</string>
+
+    <!-- Messages -->
+    <string name="mensagens_titulo">Messages</string>
+    <string name="mensagens_nova">New message</string>
+    <string name="mensagens_vazio">No conversations yet. Open a person’s or company’s profile and tap \"Message\".</string>
+    <string name="mensagens_sem_previa">Conversation started</string>
+    <string name="mensagens_usuario_removido">Removed user</string>
+    <plurals name="mensagens_nao_lidas">
+        <item quantity="one">%d unread</item>
+        <item quantity="other">%d unread</item>
+    </plurals>
+    <string name="conversa_campo">Write a message</string>
+    <string name="conversa_enviar">Send message</string>
+    <string name="conversa_vazia">No messages yet. Say hello!</string>
+    <string name="conversa_somente_leitura">The other account was removed. The history stays here, but new messages cannot be sent.</string>
+    <string name="conversa_voce">You</string>
+    <!-- Read by TalkBack when the other person replies while the conversation is open -->
+    <string name="conversa_anuncio_nova">New message from %1$s: %2$s</string>
+    <plurals name="conversa_anuncio_novas">
+        <item quantity="one">%1$d new message from %2$s. The latest: %3$s</item>
+        <item quantity="other">%1$d new messages from %2$s. The latest: %3$s</item>
+    </plurals>
+    <string name="conversa_lida">Read</string>
+    <string name="conversa_enviada">Sent</string>
+    <string name="conversa_abrir_perfil">Open %1$s’s profile</string>
+
+    <!-- Job details -->
+    <string name="vaga_titulo_tela">Job</string>
+    <string name="vaga_candidatar">Apply</string>
+    <string name="vaga_candidatando">Sending application…</string>
+    <string name="vaga_candidatura_enviada">Application sent</string>
+    <string name="vaga_candidatura_sucesso">Application sent! The company was notified and you can follow its status in Profile > My applications.</string>
+    <string name="vaga_candidatura_dialogo_titulo">Apply for this job</string>
+    <string name="vaga_candidatura_dialogo_texto">If you like, write an introduction for the company. Your profile goes along with the application.</string>
+    <string name="vaga_candidatura_mensagem">Introduction (optional)</string>
+    <string name="vaga_candidatura_confirmar">Send application</string>
+    <string name="vaga_nao_aberta">This job is not accepting applications at the moment.</string>
+    <string name="vaga_publicada">Posted %1$s</string>
+    <string name="vaga_secao_descricao">About the job</string>
+    <string name="vaga_secao_requisitos">Requirements</string>
+    <string name="vaga_secao_beneficios">Benefits</string>
+    <string name="vaga_secao_detalhes">Details</string>
+    <string name="vaga_secao_acessibilidade">Accessibility resources</string>
+    <string name="vaga_salario">Salary: %1$s</string>
+    <string name="vaga_carga_horaria">Hours: %1$s</string>
+    <string name="vaga_contrato">Contract: %1$s</string>
+    <string name="vaga_publico">Audience: %1$s</string>
+    <string name="vaga_ver_empresa">View company profile</string>
+    <string name="status_vaga_aberta">Open</string>
+    <string name="status_vaga_pausada">Paused</string>
+    <string name="status_vaga_encerrada">Closed</string>
+
+    <!-- Profiles -->
+    <string name="perfil_titulo_tela">Profile</string>
+    <string name="perfil_acao_mensagem">Message</string>
+    <string name="perfil_abrindo_conversa">Opening conversation…</string>
+    <string name="perfil_secao_sobre">About</string>
+    <string name="perfil_secao_competencias">Skills</string>
+    <string name="perfil_secao_experiencia">Experience</string>
+    <string name="perfil_secao_formacao">Education</string>
+    <string name="perfil_secao_cultura">Inclusive culture</string>
+    <string name="perfil_secao_informacoes">Information</string>
+    <string name="perfil_secao_vagas_abertas">Open jobs</string>
+    <string name="perfil_porte">Size: %1$s</string>
+    <string name="perfil_site">Website: %1$s</string>
+    <string name="perfil_sem_informacoes">This profile has no professional information yet.</string>
+    <string name="perfil_proprio_sem_informacoes">Your profile has no professional information yet. Complete it on the website to show up better in company searches.</string>
+    <string name="perfil_minhas_candidaturas">My applications</string>
+    <string name="perfil_mensagens">Messages</string>
+
+    <!-- Applications -->
+    <string name="candidaturas_titulo">My applications</string>
+    <string name="candidaturas_vazio">You have not applied to any job yet. Find opportunities in the Jobs tab.</string>
+    <string name="candidatura_status">Status: %1$s</string>
+    <string name="candidatura_enviada_quando">Sent %1$s</string>
+    <string name="status_candidatura_pendente">sent</string>
+    <string name="status_candidatura_visualizada">viewed by the company</string>
+    <string name="status_candidatura_em_analise">under review</string>
+    <string name="status_candidatura_aprovada">approved</string>
+    <string name="status_candidatura_rejeitada">not selected</string>
+    <string name="status_candidatura_cancelada">canceled</string>
+
+    <!-- Feed -->
+    <string name="publicacao_curtir">Like</string>
+    <string name="publicacao_curtido">Liked</string>
+    <string name="publicacao_abrir_autor">Open %1$s’s profile</string>
+</resources>

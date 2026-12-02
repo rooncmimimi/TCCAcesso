@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las áreas de red profesional: notificaciones, mensajes, detalle de la vacante, perfiles y postulaciones -->
+<resources>
+    <!-- Navegación y encabezado -->
+    <string name="aba_notificacoes">Notificaciones</string>
+    <string name="cabecalho_mensagens">Mensajes</string>
+    <plurals name="cabecalho_mensagens_nao_lidas">
+        <item quantity="one">Mensajes, %d mensaje sin leer</item>
+        <item quantity="many">Mensajes, %d mensajes sin leer</item>
+        <item quantity="other">Mensajes, %d mensajes sin leer</item>
+    </plurals>
+
+    <!-- Notificaciones -->
+    <string name="notificacoes_titulo">Notificaciones</string>
+    <string name="notificacoes_marcar_todas">Marcar todas como leídas</string>
+    <string name="notificacoes_vazio">No tienes notificaciones. Las postulaciones, los mensajes y los me gusta aparecen aquí.</string>
+    <string name="notificacao_nao_lida">Sin leer</string>
+
+    <!-- Mensajes -->
+    <string name="mensagens_titulo">Mensajes</string>
+    <string name="mensagens_nova">Nuevo mensaje</string>
+    <string name="mensagens_vazio">Aún no hay conversaciones. Abre el perfil de una persona o empresa y toca \"Mensaje\".</string>
+    <string name="mensagens_sem_previa">Conversación iniciada</string>
+    <string name="mensagens_usuario_removido">Usuario eliminado</string>
+    <plurals name="mensagens_nao_lidas">
+        <item quantity="one">%d sin leer</item>
+        <item quantity="many">%d sin leer</item>
+        <item quantity="other">%d sin leer</item>
+    </plurals>
+    <string name="conversa_campo">Escribe un mensaje</string>
+    <string name="conversa_enviar">Enviar mensaje</string>
+    <string name="conversa_vazia">Aún no hay mensajes. ¡Saluda!</string>
+    <string name="conversa_somente_leitura">La otra cuenta fue eliminada. El historial sigue aquí, pero no es posible enviar mensajes nuevos.</string>
+    <string name="conversa_voce">Tú</string>
+    <!-- Leídos por TalkBack cuando la otra persona responde con la conversación abierta -->
+    <string name="conversa_anuncio_nova">Nuevo mensaje de %1$s: %2$s</string>
+    <plurals name="conversa_anuncio_novas">
+        <item quantity="one">%1$d nuevo mensaje de %2$s. El último: %3$s</item>
+        <item quantity="many">%1$d nuevos mensajes de %2$s. El último: %3$s</item>
+        <item quantity="other">%1$d nuevos mensajes de %2$s. El último: %3$s</item>
+    </plurals>
+    <string name="conversa_lida">Leído</string>
+    <string name="conversa_enviada">Enviado</string>
+    <string name="conversa_abrir_perfil">Abrir el perfil de %1$s</string>
+
+    <!-- Detalle de la vacante -->
+    <string name="vaga_titulo_tela">Vacante</string>
+    <string name="vaga_candidatar">Postularme</string>
+    <string name="vaga_candidatando">Enviando postulación…</string>
+    <string name="vaga_candidatura_enviada">Postulación enviada</string>
+    <string name="vaga_candidatura_sucesso">¡Postulación enviada! La empresa fue avisada y puedes seguir la situación en Perfil > Mis postulaciones.</string>
+    <string name="vaga_candidatura_dialogo_titulo">Postularme a esta vacante</string>
+    <string name="vaga_candidatura_dialogo_texto">Si quieres, escribe una presentación para la empresa. Tu perfil va junto con la postulación.</string>
+    <string name="vaga_candidatura_mensagem">Presentación (opcional)</string>
+    <string name="vaga_candidatura_confirmar">Enviar postulación</string>
+    <string name="vaga_nao_aberta">Esta vacante no está recibiendo postulaciones por el momento.</string>
+    <string name="vaga_publicada">Publicada %1$s</string>
+    <string name="vaga_secao_descricao">Sobre la vacante</string>
+    <string name="vaga_secao_requisitos">Requisitos</string>
+    <string name="vaga_secao_beneficios">Beneficios</string>
+    <string name="vaga_secao_detalhes">Detalles</string>
+    <string name="vaga_secao_acessibilidade">Recursos de accesibilidad</string>
+    <string name="vaga_salario">Salario: %1$s</string>
+    <string name="vaga_carga_horaria">Carga horaria: %1$s</string>
+    <string name="vaga_contrato">Contrato: %1$s</string>
+    <string name="vaga_publico">Público: %1$s</string>
+    <string name="vaga_ver_empresa">Ver el perfil de la empresa</string>
+    <string name="status_vaga_aberta">Abierta</string>
+    <string name="status_vaga_pausada">Pausada</string>
+    <string name="status_vaga_encerrada">Cerrada</string>
+
+    <!-- Perfiles -->
+    <string name="perfil_titulo_tela">Perfil</string>
+    <string name="perfil_acao_mensagem">Mensaje</string>
+    <string name="perfil_abrindo_conversa">Abriendo conversación…</string>
+    <string name="perfil_secao_sobre">Acerca de</string>
+    <string name="perfil_secao_competencias">Competencias</string>
+    <string name="perfil_secao_experiencia">Experiencia</string>
+    <string name="perfil_secao_formacao">Formación</string>
+    <string name="perfil_secao_cultura">Cultura inclusiva</string>
+    <string name="perfil_secao_informacoes">Información</string>
+    <string name="perfil_secao_vagas_abertas">Vacantes abiertas</string>
+    <string name="perfil_porte">Tamaño: %1$s</string>
+    <string name="perfil_site">Sitio web: %1$s</string>
+    <string name="perfil_sem_informacoes">Este perfil aún no tiene información profesional.</string>
+    <string name="perfil_proprio_sem_informacoes">Tu perfil aún no tiene información profesional. Complétalo en el sitio web para aparecer mejor en las búsquedas de las empresas.</string>
+    <string name="perfil_minhas_candidaturas">Mis postulaciones</string>
+    <string name="perfil_mensagens">Mensajes</string>
+
+    <!-- Postulaciones -->
+    <string name="candidaturas_titulo">Mis postulaciones</string>
+    <string name="candidaturas_vazio">Aún no te has postulado a ninguna vacante. Encuentra oportunidades en la pestaña Vacantes.</string>
+    <string name="candidatura_status">Situación: %1$s</string>
+    <string name="candidatura_enviada_quando">Enviada %1$s</string>
+    <string name="status_candidatura_pendente">enviada</string>
+    <string name="status_candidatura_visualizada">vista por la empresa</string>
+    <string name="status_candidatura_em_analise">en revisión</string>
+    <string name="status_candidatura_aprovada">aprobada</string>
+    <string name="status_candidatura_rejeitada">no seleccionada</string>
+    <string name="status_candidatura_cancelada">cancelada</string>
+
+    <!-- Feed -->
+    <string name="publicacao_curtir">Me gusta</string>
+    <string name="publicacao_curtido">Te gusta</string>
+    <string name="publicacao_abrir_autor">Abrir el perfil de %1$s</string>
+</resources>

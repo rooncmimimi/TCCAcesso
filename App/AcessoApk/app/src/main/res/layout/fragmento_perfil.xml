@@ -104,6 +104,12 @@
                     app:icon="@drawable/ic_acessibilidade" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botaoIdioma"
+                    style="@style/Estilo.Acesso.ItemMenu"
+                    android:text="@string/idioma_item_menu"
+                    app:icon="@drawable/ic_informacao" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/botaoTermos"
                     style="@style/Estilo.Acesso.ItemMenu"
                     android:text="@string/perfil_termos"

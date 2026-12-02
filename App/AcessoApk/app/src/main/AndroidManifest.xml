@@ -5,12 +5,24 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:name=".AplicacaoAcesso"
         android:allowBackup="false"
+        android:localeConfig="@xml/locales_config"
         android:icon="@mipmap/icone_app"
         android:label="@string/nome_app"
         android:roundIcon="@mipmap/icone_app_redondo"
         android:supportsRtl="true"
         android:theme="@style/Tema.Acesso">
+
+        <!-- Guarda o idioma escolhido para o app nas versões do Android sem a tela de idioma por app (antes do 13) -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
 
         <!-- Primeira tela: com sessão salva, segue direto para a área da conta;
              sem sessão, mostra a apresentação com os caminhos para entrar ou criar conta -->

@@ -33,10 +33,10 @@ public final class Validador {
 
     public static String validarEmail(String email) {
         if (estaVazio(email)) {
-            return "Informe seu e-mail.";
+            return Frases.t("Informe seu e-mail.");
         }
         if (!PADRAO_EMAIL.matcher(email.trim()).matches()) {
-            return "Digite um e-mail válido, por exemplo: nome@email.com";
+            return Frases.t("Digite um e-mail válido, por exemplo: nome@email.com");
         }
         return null;
     }
@@ -44,7 +44,7 @@ public final class Validador {
     /** Usada no login: aqui basta a senha não estar vazia. */
     public static String validarSenhaLogin(String senha) {
         if (senha == null || senha.isEmpty()) {
-            return "Informe sua senha.";
+            return Frases.t("Informe sua senha.");
         }
         return null;
     }
@@ -56,10 +56,10 @@ public final class Validador {
      */
     public static String validarNovaSenha(String senha) {
         if (senha == null || senha.isEmpty()) {
-            return "Crie uma senha.";
+            return Frases.t("Crie uma senha.");
         }
         if (senha.length() < TAMANHO_MINIMO_SENHA || senha.length() > TAMANHO_MAXIMO_SENHA) {
-            return "A senha deve ter entre " + TAMANHO_MINIMO_SENHA + " e " + TAMANHO_MAXIMO_SENHA + " caracteres.";
+            return Frases.t("A senha deve ter entre {0} e {1} caracteres.", TAMANHO_MINIMO_SENHA, TAMANHO_MAXIMO_SENHA);
         }
         boolean temMinuscula = false;
         boolean temMaiuscula = false;
@@ -72,16 +72,16 @@ public final class Validador {
             else temSimbolo = true;
         }
         if (!temMinuscula) {
-            return "A senha deve conter ao menos uma letra minúscula.";
+            return Frases.t("A senha deve conter ao menos uma letra minúscula.");
         }
         if (!temMaiuscula) {
-            return "A senha deve conter ao menos uma letra maiúscula.";
+            return Frases.t("A senha deve conter ao menos uma letra maiúscula.");
         }
         if (!temNumero) {
-            return "A senha deve conter ao menos um número.";
+            return Frases.t("A senha deve conter ao menos um número.");
         }
         if (!temSimbolo) {
-            return "A senha deve conter ao menos um caractere especial (ex.: @, #, !).";
+            return Frases.t("A senha deve conter ao menos um caractere especial (ex.: @, #, !).");
         }
         return null;
     }
@@ -89,34 +89,34 @@ public final class Validador {
     /** Código de confirmação de e-mail: exatamente 6 dígitos (sessaoValidator.validarConfirmarCadastro da API). */
     public static String validarCodigoEmail(String codigo) {
         if (estaVazio(codigo)) {
-            return "Digite o código que enviamos para o seu e-mail.";
+            return Frases.t("Digite o código que enviamos para o seu e-mail.");
         }
         String digitos = codigo.trim();
         return digitos.length() == 6 && digitos.chars().allMatch(c -> c >= '0' && c <= '9')
                 ? null
-                : "O código deve ter 6 dígitos.";
+                : Frases.t("O código deve ter 6 dígitos.");
     }
 
     public static String validarConfirmacaoSenha(String senha, String confirmacao) {
         if (confirmacao == null || confirmacao.isEmpty()) {
-            return "Repita a senha para confirmar.";
+            return Frases.t("Repita a senha para confirmar.");
         }
         if (!confirmacao.equals(senha)) {
-            return "As senhas não são iguais.";
+            return Frases.t("As senhas não são iguais.");
         }
         return null;
     }
 
     public static String validarNome(String nome) {
         if (estaVazio(nome)) {
-            return "Informe seu nome completo.";
+            return Frases.t("Informe seu nome completo.");
         }
         String nomeLimpo = nome.trim();
         if (nomeLimpo.length() < 3 || !nomeLimpo.contains(" ")) {
-            return "Informe nome e sobrenome.";
+            return Frases.t("Informe nome e sobrenome.");
         }
         if (nomeLimpo.length() > 120) {
-            return "O nome pode ter no máximo 120 caracteres.";
+            return Frases.t("O nome pode ter no máximo 120 caracteres.");
         }
         return null;
     }
@@ -124,10 +124,10 @@ public final class Validador {
     /** Mesmo intervalo da API (autenticacaoValidator.js): 2 a 100 caracteres. */
     public static String validarCidade(String cidade) {
         if (estaVazio(cidade) || cidade.trim().length() < 2) {
-            return "Informe a cidade onde você mora.";
+            return Frases.t("Informe a cidade onde você mora.");
         }
         if (cidade.trim().length() > 100) {
-            return "A cidade pode ter no máximo 100 caracteres.";
+            return Frases.t("A cidade pode ter no máximo 100 caracteres.");
         }
         return null;
     }
@@ -139,13 +139,13 @@ public final class Validador {
         }
         LocalDate data = converterDataBrasileira(dataNascimento);
         if (data == null) {
-            return "Use o formato dia/mês/ano, por exemplo: 25/09/2000";
+            return Frases.t("Use o formato dia/mês/ano, por exemplo: 25/09/2000");
         }
         if (data.isAfter(hoje.minusYears(14))) {
-            return "É preciso ter pelo menos 14 anos para usar o ACESSO.";
+            return Frases.t("É preciso ter pelo menos 14 anos para usar o ACESSO.");
         }
         if (data.isBefore(hoje.minusYears(120))) {
-            return "Confira o ano de nascimento.";
+            return Frases.t("Confira o ano de nascimento.");
         }
         return null;
     }
@@ -153,13 +153,13 @@ public final class Validador {
     /** Obrigatória no cadastro de pessoa: a API recusa o cadastro sem ela. */
     public static String validarDataNascimentoObrigatoria(String dataNascimento, LocalDate hoje) {
         if (estaVazio(dataNascimento)) {
-            return "Informe sua data de nascimento.";
+            return Frases.t("Informe sua data de nascimento.");
         }
         return validarDataNascimento(dataNascimento, hoje);
     }
 
     public static String validarAceiteTermos(boolean aceitou) {
-        return aceitou ? null : "Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.";
+        return aceitou ? null : Frases.t("Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.");
     }
 
     // ---------------------------------------------------------------------
@@ -172,22 +172,22 @@ public final class Validador {
             return null;
         }
         int digitos = somenteDigitos(telefone).length();
-        return digitos == 10 || digitos == 11 ? null : "Informe o telefone com DDD, por exemplo: (11) 98765-4321";
+        return digitos == 10 || digitos == 11 ? null : Frases.t("Informe o telefone com DDD, por exemplo: (11) 98765-4321");
     }
 
     public static String validarTelefoneObrigatorio(String telefone) {
-        return estaVazio(telefone) ? "Informe seu telefone com DDD." : validarTelefone(telefone);
+        return estaVazio(telefone) ? Frases.t("Informe seu telefone com DDD.") : validarTelefone(telefone);
     }
 
     public static String validarCpf(String cpf) {
         if (estaVazio(cpf)) {
             return null;
         }
-        return digitosVerificadoresValidos(somenteDigitos(cpf), 11) ? null : "Informe um CPF válido.";
+        return digitosVerificadoresValidos(somenteDigitos(cpf), 11) ? null : Frases.t("Informe um CPF válido.");
     }
 
     public static String validarCpfObrigatorio(String cpf) {
-        return estaVazio(cpf) ? "Informe seu CPF." : validarCpf(cpf);
+        return estaVazio(cpf) ? Frases.t("Informe seu CPF.") : validarCpf(cpf);
     }
 
     // ---------------------------------------------------------------------
@@ -195,17 +195,17 @@ public final class Validador {
 
     public static String validarCnpj(String cnpj) {
         if (estaVazio(cnpj)) {
-            return "Informe o CNPJ da empresa.";
+            return Frases.t("Informe o CNPJ da empresa.");
         }
-        return digitosVerificadoresValidos(somenteDigitos(cnpj), 14) ? null : "Informe um CNPJ válido.";
+        return digitosVerificadoresValidos(somenteDigitos(cnpj), 14) ? null : Frases.t("Informe um CNPJ válido.");
     }
 
     public static String validarRazaoSocial(String razaoSocial) {
         if (estaVazio(razaoSocial)) {
-            return "Informe a razão social.";
+            return Frases.t("Informe a razão social.");
         }
         int tamanho = razaoSocial.trim().length();
-        return tamanho >= 3 && tamanho <= 200 ? null : "Informe a razão social (3 a 200 caracteres).";
+        return tamanho >= 3 && tamanho <= 200 ? null : Frases.t("Informe a razão social (3 a 200 caracteres).");
     }
 
     public static String validarUf(String uf) {
@@ -213,18 +213,18 @@ public final class Validador {
             return null;
         }
         String sigla = uf.trim().toUpperCase(Locale.ROOT);
-        return sigla.length() == 2 && UFS.contains(sigla) ? null : "Informe a UF com 2 letras, por exemplo: SP";
+        return sigla.length() == 2 && UFS.contains(sigla) ? null : Frases.t("Informe a UF com 2 letras, por exemplo: SP");
     }
 
     public static String validarUfObrigatoria(String uf) {
-        return estaVazio(uf) ? "Informe o estado (UF), por exemplo: SP" : validarUf(uf);
+        return estaVazio(uf) ? Frases.t("Informe o estado (UF), por exemplo: SP") : validarUf(uf);
     }
 
     public static String validarCep(String cep) {
         if (estaVazio(cep)) {
             return null;
         }
-        return somenteDigitos(cep).length() == 8 ? null : "Informe um CEP válido (8 dígitos).";
+        return somenteDigitos(cep).length() == 8 ? null : Frases.t("Informe um CEP válido (8 dígitos).");
     }
 
     public static String validarSite(String site) {
@@ -233,7 +233,7 @@ public final class Validador {
         }
         return site.trim().matches("(?i)^https?://[^\\s.]+\\.[^\\s]+$")
                 ? null
-                : "Informe uma URL válida (começando com http:// ou https://).";
+                : Frases.t("Informe uma URL válida (começando com http:// ou https://).");
     }
 
     /** Para campos opcionais com limite de tamanho (ex.: cidade, setor, endereço). */
@@ -241,7 +241,7 @@ public final class Validador {
         if (estaVazio(valor) || valor.trim().length() <= maximo) {
             return null;
         }
-        return "Use no máximo " + maximo + " caracteres.";
+        return Frases.t("Use no máximo {0} caracteres.", maximo);
     }
 
     // ---------------------------------------------------------------------
@@ -249,21 +249,21 @@ public final class Validador {
 
     public static String validarPublicacao(String conteudo) {
         if (estaVazio(conteudo)) {
-            return "Escreva algo para publicar.";
+            return Frases.t("Escreva algo para publicar.");
         }
         return conteudo.trim().length() <= TAMANHO_MAXIMO_PUBLICACAO
                 ? null
-                : "A publicação pode ter no máximo " + TAMANHO_MAXIMO_PUBLICACAO + " caracteres.";
+                : Frases.t("A publicação pode ter no máximo {0} caracteres.", TAMANHO_MAXIMO_PUBLICACAO);
     }
 
     public static String validarTituloVaga(String titulo) {
         int tamanho = estaVazio(titulo) ? 0 : titulo.trim().length();
-        return tamanho >= 5 && tamanho <= 200 ? null : "O título deve ter entre 5 e 200 caracteres.";
+        return tamanho >= 5 && tamanho <= 200 ? null : Frases.t("O título deve ter entre 5 e 200 caracteres.");
     }
 
     public static String validarDescricaoVaga(String descricao) {
         int tamanho = estaVazio(descricao) ? 0 : descricao.trim().length();
-        return tamanho >= 20 && tamanho <= 8000 ? null : "A descrição deve ter entre 20 e 8000 caracteres.";
+        return tamanho >= 20 && tamanho <= 8000 ? null : Frases.t("A descrição deve ter entre 20 e 8000 caracteres.");
     }
 
     // ---------------------------------------------------------------------

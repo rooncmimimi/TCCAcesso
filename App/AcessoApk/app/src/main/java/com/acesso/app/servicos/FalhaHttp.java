@@ -1,6 +1,9 @@
 package com.acesso.app.servicos;
 
+import com.acesso.app.utilitarios.Frases;
+
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -30,13 +33,21 @@ public class FalhaHttp {
         this(mensagem, null);
     }
 
+    /** A mensagem no idioma do app (as do servidor chegam em português; ver {@link Frases}). */
     public String getMensagem() {
-        return mensagem;
+        return Frases.t(mensagem);
     }
 
-    /** Campo (no nome usado pela API, ex.: "email", "cnpj") e a mensagem dele. */
+    /** Campo (no nome usado pela API, ex.: "email", "cnpj") e a mensagem dele, no idioma do app. */
     public Map<String, String> getErrosCampos() {
-        return errosCampos;
+        if (errosCampos.isEmpty()) {
+            return errosCampos;
+        }
+        Map<String, String> traduzidos = new LinkedHashMap<>();
+        for (Map.Entry<String, String> erro : errosCampos.entrySet()) {
+            traduzidos.put(erro.getKey(), Frases.t(erro.getValue()));
+        }
+        return traduzidos;
     }
 
     /** Status HTTP da resposta, ou 0 quando a falha não veio de uma resposta (rede, configuração). */

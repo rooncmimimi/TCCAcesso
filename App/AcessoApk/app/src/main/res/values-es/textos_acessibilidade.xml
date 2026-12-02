@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guía de accesibilidad del teléfono (TelaAcessibilidade). Explica los recursos que el propio Android
+     ofrece y lleva a los ajustes; la app no rehace lo que el sistema ya hace. Las rutas son las de Android
+     puro y cambian un poco según la marca, por eso la nota al final de la pantalla. -->
+<resources>
+    <string name="guia_titulo">Accesibilidad en tu teléfono</string>
+    <string name="guia_introducao">Tu teléfono ya tiene recursos de accesibilidad, y ACESSO funciona con ellos. Mira qué hace cada uno y cómo activarlo. Puedes encenderlos y apagarlos cuando quieras.</string>
+    <string name="guia_abrir_configuracoes">Abrir los ajustes de accesibilidad</string>
+    <string name="guia_nota_caminhos">Los nombres y rutas cambian un poco según la marca y la versión de Android (Samsung, Motorola, Xiaomi y otras). Si no lo encuentras, usa el buscador de Ajustes y escribe el nombre del recurso.</string>
+    <!-- %1$s: qué hace el recurso; %2$s: dónde activarlo -->
+    <string name="guia_recurso_texto">%1$s\n\nCómo activarlo: %2$s</string>
+
+    <!-- Las tres listas van juntas: el elemento N de cada una es el mismo recurso. -->
+    <string-array name="guia_recursos_nomes">
+        <item>TalkBack (lector de pantalla)</item>
+        <item>Tamaño del texto y de la pantalla</item>
+        <item>Ampliación</item>
+        <item>Contraste y colores</item>
+        <item>Seleccionar para escuchar</item>
+        <item>Acceso por voz</item>
+        <item>Acceso con interruptor</item>
+        <item>Subtítulos instantáneos</item>
+        <item>Transcripción y notificaciones de sonido</item>
+        <item>Menos animaciones y más tiempo para leer</item>
+    </string-array>
+
+    <string-array name="guia_recursos_descricoes">
+        <item>Lee en voz alta lo que aparece en la pantalla. Toca una vez algo para escucharlo y toca dos veces para activarlo. Para desplazarte, desliza con dos dedos.</item>
+        <item>Agranda las letras y los elementos de la pantalla. ACESSO sigue este ajuste en todas las pantallas.</item>
+        <item>Acerca una parte de la pantalla, como una lupa, con un atajo (por ejemplo, tocar tres veces la pantalla).</item>
+        <item>Hace el texto más nítido, ajusta los colores para quien tiene daltonismo o invierte los colores de la pantalla.</item>
+        <item>Toca un texto y el teléfono lo lee en voz alta, sin necesidad de activar TalkBack.</item>
+        <item>Controla el teléfono hablando, por ejemplo: \"tocar Iniciar sesión\" o \"desplazar hacia abajo\".</item>
+        <item>Usa el teléfono con un interruptor, un teclado o movimientos del rostro con la cámara, sin tocar la pantalla.</item>
+        <item>Crea subtítulos automáticos para audios y videos que suenan en el teléfono. Disponible en parte de los dispositivos.</item>
+        <item>Transforma en texto el habla de las personas a tu alrededor y avisa de sonidos importantes, como el timbre y la alarma, con vibración y luz.</item>
+        <item>Reduce los movimientos en la pantalla y da más tiempo para leer avisos que desaparecen solos.</item>
+    </string-array>
+
+    <string-array name="guia_recursos_caminhos">
+        <item>Ajustes › Accesibilidad › TalkBack. Si el atajo está activado, también puedes mantener presionados los dos botones de volumen durante 3 segundos.</item>
+        <item>Ajustes › Accesibilidad › Tamaño de pantalla y texto (en algunos dispositivos: Ajustes › Pantalla › Tamaño de fuente).</item>
+        <item>Ajustes › Accesibilidad › Ampliación.</item>
+        <item>Ajustes › Accesibilidad › Color y movimiento (o Texto y pantalla): Texto de alto contraste, Corrección de color e Inversión de color.</item>
+        <item>Ajustes › Accesibilidad › Seleccionar para escuchar.</item>
+        <item>Ajustes › Accesibilidad › Acceso por voz. Si no aparece, instala la app Voice Access desde Play Store.</item>
+        <item>Ajustes › Accesibilidad › Acceso con interruptor.</item>
+        <item>Ajustes › Accesibilidad › Subtítulos instantáneos (o con el botón de subtítulos que aparece junto al volumen).</item>
+        <item>Instala \"Transcripción instantánea y notificaciones de sonido\" desde Play Store y actívala en Ajustes › Accesibilidad.</item>
+        <item>Ajustes › Accesibilidad › Color y movimiento › Quitar animaciones; y Ajustes › Accesibilidad › Tiempo para actuar.</item>
+    </string-array>
+</resources>

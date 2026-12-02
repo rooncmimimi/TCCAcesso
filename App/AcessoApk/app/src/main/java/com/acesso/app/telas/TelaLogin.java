@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.acesso.app.R;
 import com.acesso.app.databinding.TelaLoginBinding;
 import com.acesso.app.repositorios.FabricaRepositorios;
+import com.acesso.app.utilitarios.DialogoDeIdioma;
 import com.acesso.app.utilitarios.MargensSistema;
 import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.utilitarios.Navegacao;
@@ -70,6 +71,7 @@ public class TelaLogin extends AppCompatActivity {
             }
             return false;
         });
+        componentes.botaoIdioma.setOnClickListener(v -> DialogoDeIdioma.mostrar(this));
         componentes.botaoEsqueciSenha.setOnClickListener(v ->
                 startActivity(new Intent(this, TelaEsqueciSenha.class)));
         componentes.botaoCriarConta.setOnClickListener(v ->

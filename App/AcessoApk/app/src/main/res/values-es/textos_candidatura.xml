@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Postulación inclusiva: lo que la persona elige compartir con la empresa (como en el sitio) -->
+<resources>
+    <string name="cand_adaptacoes_titulo">Adaptaciones para compartir (opcional)</string>
+    <string name="cand_adaptacoes_explicacao">No se comparte nada sin tu elección. Marca solo lo que quieres que esta empresa sepa; lo demás queda privado.</string>
+    <string name="cand_carregando_opcoes">Cargando lo que registraste en Mi accesibilidad…</string>
+    <string name="cand_sem_opcoes">Aún no registraste adaptaciones en ACESSO. Para elegir qué compartir, completa Mi accesibilidad en el sitio web.</string>
+    <string name="cand_erro_opcoes">No fue posible cargar tus adaptaciones ahora. Aún puedes postularte sin compartir nada.</string>
+    <string name="cand_opcao_canais_preferidos">Mis canales de comunicación preferidos</string>
+    <string name="cand_opcao_canais_evitar">Canales de comunicación que prefiero evitar</string>
+    <string name="cand_opcao_horario">Mi mejor horario para el contacto</string>
+    <string name="cand_opcao_deficiencia">Mi categoría de discapacidad declarada (%1$s)</string>
+    <string name="cand_opcao_obs_adaptacao">Mi observación sobre adaptaciones</string>
+    <string name="cand_opcao_obs_comunicacao">Mi observación sobre comunicación</string>
+    <string name="cand_outra_dica">Otra necesidad (opcional, hasta 300 caracteres)</string>
+    <string name="cand_previa_botao">Ver lo que la empresa recibirá</string>
+    <string name="cand_previa_carregando">Preparando la vista previa…</string>
+    <string name="cand_previa_cabecalho">Lo que %1$s recibirá en la vacante “%2$s”:</string>
+    <string name="cand_previa_profissional">Tus datos profesionales: nombre, correo de contacto, título, ciudad, formación y experiencia.</string>
+    <string name="cand_previa_adaptacoes">Adaptaciones: %1$s</string>
+    <string name="cand_previa_deficiencia">Categoría de discapacidad: %1$s</string>
+    <string name="cand_previa_comunicacao">Las preferencias de comunicación que marcaste</string>
+    <string name="cand_previa_observacoes">Las observaciones que marcaste</string>
+    <string name="cand_previa_outra">Otra necesidad: %1$s</string>
+    <string name="cand_previa_nada">No se compartirá ninguna información de accesibilidad.</string>
+    <string name="cand_previa_nao_compartilhado">Nunca va a la empresa: %1$s</string>
+    <string name="cand_autorizo">Autorizo compartir con esta empresa solo lo que marqué arriba.</string>
+    <string name="cand_erro_autorizo">Confirma la autorización para enviar lo que marcaste.</string>
+
+    <!-- Adaptaciones profesionales (catálogo del servidor) -->
+    <string name="adaptacao_instrucoes_escritas">Instrucciones por escrito</string>
+    <string name="adaptacao_interprete_libras">Intérprete de Libras</string>
+    <string name="adaptacao_legendas">Subtítulos en videos y llamadas</string>
+    <string name="adaptacao_comunicacao_alternativa">Comunicación alternativa</string>
+    <string name="adaptacao_ambiente_silencioso">Ambiente silencioso</string>
+    <string name="adaptacao_iluminacao_ajustavel">Iluminación ajustable</string>
+    <string name="adaptacao_acessibilidade_fisica">Accesibilidad física (rampa, ascensor, baño accesible)</string>
+    <string name="adaptacao_pausas">Posibilidad de pausas</string>
+    <string name="adaptacao_modalidade_flexivel">Modalidad de trabajo flexible (remoto o híbrido)</string>
+    <string name="adaptacao_instrucoes_por_etapas">Instrucciones por etapas</string>
+    <string name="adaptacao_exemplos_praticos">Ejemplos prácticos</string>
+    <string name="adaptacao_tempo_adicional">Tiempo adicional</string>
+    <string name="adaptacao_orientacoes_objetivas">Orientaciones objetivas</string>
+    <string name="adaptacao_leitor_de_tela">Compatibilidad con lector de pantalla</string>
+    <string name="adaptacao_ampliacao_de_tela">Ampliación de pantalla</string>
+    <string name="adaptacao_teclado_adaptado">Teclado adaptado</string>
+    <string name="adaptacao_acionamento_alternativo">Dispositivo de accionamiento alternativo</string>
+    <string name="adaptacao_entrevista_por_video">Entrevista por video</string>
+    <string name="adaptacao_entrevista_por_texto">Entrevista por texto</string>
+    <string name="adaptacao_perguntas_antecipadas">Recibir las preguntas antes</string>
+    <string name="adaptacao_local_acessivel">Lugar de entrevista accesible</string>
+</resources>

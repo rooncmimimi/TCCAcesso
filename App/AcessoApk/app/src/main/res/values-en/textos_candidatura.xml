@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inclusive application: what the person chooses to share with the company (as on the website) -->
+<resources>
+    <string name="cand_adaptacoes_titulo">Accommodations to share (optional)</string>
+    <string name="cand_adaptacoes_explicacao">Nothing is shared without your choice. Tick only what you want this company to know; the rest stays private.</string>
+    <string name="cand_carregando_opcoes">Loading what you registered in My accessibility…</string>
+    <string name="cand_sem_opcoes">You have not registered any accommodations on ACESSO yet. To choose what to share, fill in My accessibility on the website.</string>
+    <string name="cand_erro_opcoes">Your accommodations could not be loaded right now. You can still apply without sharing anything.</string>
+    <string name="cand_opcao_canais_preferidos">My preferred communication channels</string>
+    <string name="cand_opcao_canais_evitar">Communication channels I prefer to avoid</string>
+    <string name="cand_opcao_horario">My best time to be contacted</string>
+    <string name="cand_opcao_deficiencia">My declared disability category (%1$s)</string>
+    <string name="cand_opcao_obs_adaptacao">My note about accommodations</string>
+    <string name="cand_opcao_obs_comunicacao">My note about communication</string>
+    <string name="cand_outra_dica">Other need (optional, up to 300 characters)</string>
+    <string name="cand_previa_botao">See what the company will receive</string>
+    <string name="cand_previa_carregando">Building the preview…</string>
+    <string name="cand_previa_cabecalho">What %1$s will receive for the job “%2$s”:</string>
+    <string name="cand_previa_profissional">Your professional details: name, contact email, title, city, education and experience.</string>
+    <string name="cand_previa_adaptacoes">Accommodations: %1$s</string>
+    <string name="cand_previa_deficiencia">Disability category: %1$s</string>
+    <string name="cand_previa_comunicacao">The communication preferences you ticked</string>
+    <string name="cand_previa_observacoes">The notes you ticked</string>
+    <string name="cand_previa_outra">Other need: %1$s</string>
+    <string name="cand_previa_nada">No accessibility information will be shared.</string>
+    <string name="cand_previa_nao_compartilhado">Never goes to the company: %1$s</string>
+    <string name="cand_autorizo">I authorize sharing with this company only what I ticked above.</string>
+    <string name="cand_erro_autorizo">Confirm the authorization to send what you ticked.</string>
+
+    <!-- Professional accommodations (server catalog) -->
+    <string name="adaptacao_instrucoes_escritas">Instructions in writing</string>
+    <string name="adaptacao_interprete_libras">Libras interpreter</string>
+    <string name="adaptacao_legendas">Captions in videos and calls</string>
+    <string name="adaptacao_comunicacao_alternativa">Alternative communication</string>
+    <string name="adaptacao_ambiente_silencioso">Quiet environment</string>
+    <string name="adaptacao_iluminacao_ajustavel">Adjustable lighting</string>
+    <string name="adaptacao_acessibilidade_fisica">Physical accessibility (ramp, elevator, accessible restroom)</string>
+    <string name="adaptacao_pausas">Possibility of breaks</string>
+    <string name="adaptacao_modalidade_flexivel">Flexible work mode (remote or hybrid)</string>
+    <string name="adaptacao_instrucoes_por_etapas">Step-by-step instructions</string>
+    <string name="adaptacao_exemplos_praticos">Practical examples</string>
+    <string name="adaptacao_tempo_adicional">Extra time</string>
+    <string name="adaptacao_orientacoes_objetivas">Clear, objective guidance</string>
+    <string name="adaptacao_leitor_de_tela">Screen reader compatibility</string>
+    <string name="adaptacao_ampliacao_de_tela">Screen magnification</string>
+    <string name="adaptacao_teclado_adaptado">Adapted keyboard</string>
+    <string name="adaptacao_acionamento_alternativo">Alternative input device</string>
+    <string name="adaptacao_entrevista_por_video">Video interview</string>
+    <string name="adaptacao_entrevista_por_texto">Text interview</string>
+    <string name="adaptacao_perguntas_antecipadas">Receive the questions beforehand</string>
+    <string name="adaptacao_local_acessivel">Accessible interview location</string>
+</resources>

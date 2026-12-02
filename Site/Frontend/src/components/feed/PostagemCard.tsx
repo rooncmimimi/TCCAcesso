@@ -25,15 +25,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Textarea } from "@/components/ui/textarea";
 import { iniciaisDoNome } from "@/utils/formatacao";
+import { mencoesPresentes } from "@/lib/mencoes";
 import { useSessao } from "@/hooks/useSessao";
 import { urlArquivo } from "@/utils/arquivos";
 import { formatarTempoRelativo } from "@/utils/formatacao";
-import type { PostagemCompleta } from "@/types";
+import type { Mencao, PostagemCompleta } from "@/types";
 import { LinkAutor } from "@/components/perfil/LinkAutor";
 import { DenunciarDialog } from "@/components/moderacao/DenunciarDialog";
 import { TextoOuvivel } from "@/components/acessibilidade/TextoOuvivel";
+import { CampoComMencoes } from "./CampoComMencoes";
+import { TextoComMencoes } from "./TextoComMencoes";
 import { CompartilharDialog } from "./CompartilharDialog";
 import { GaleriaAnexos } from "./GaleriaAnexos";
 import { SecaoComentarios } from "./SecaoComentarios";
@@ -61,6 +63,7 @@ export function PostagemCard({
   const traducao = useTraducao({ conteudo: postagem.conteudo });
   const [editando, setEditando] = useState(false);
   const [textoEdicao, setTextoEdicao] = useState(postagem.conteudo);
+  const [mencoesEdicao, setMencoesEdicao] = useState<Mencao[]>(postagem.mencoes ?? []);
   const [comentariosAbertos, setComentariosAbertos] = useState(mostrarComentariosAbertos);
   const [denunciando, setDenunciando] = useState(false);
   // Foco volta pra este botão ao fechar o DenunciarDialog (ver comentário
@@ -76,7 +79,7 @@ export function PostagemCard({
   function salvarEdicao() {
     if (!textoEdicao.trim()) return;
     atualizar.mutate(
-      { id: postagem.id, conteudo: textoEdicao.trim() },
+      { id: postagem.id, conteudo: textoEdicao.trim(), mencoes: mencoesPresentes(textoEdicao, mencoesEdicao) },
       { onSuccess: () => setEditando(false) },
     );
   }
@@ -184,10 +187,12 @@ export function PostagemCard({
               <label htmlFor={`editar-${postagem.id}`} className="sr-only">
                 {t("post.editarRotulo")}
               </label>
-              <Textarea
+              <CampoComMencoes
                 id={`editar-${postagem.id}`}
                 value={textoEdicao}
-                onChange={(e) => setTextoEdicao(e.target.value)}
+                onChange={setTextoEdicao}
+                mencoes={mencoesEdicao}
+                onMencoesChange={setMencoesEdicao}
                 className="min-h-24 resize-none"
               />
               <div className="flex gap-2">
@@ -206,6 +211,7 @@ export function PostagemCard({
                   onClick={() => {
                     setEditando(false);
                     setTextoEdicao(postagem.conteudo);
+                    setMencoesEdicao(postagem.mencoes ?? []);
                   }}
                 >
                   {t("post.cancelar")}
@@ -215,7 +221,14 @@ export function PostagemCard({
           ) : (
             <>
               <TextoOuvivel rotulo={t("feed.postagemCard.ouvirAPublicacao")} className="mt-4">
-                <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{traducao.texto("conteudo")}</p>
+                <p className="whitespace-pre-wrap text-[15px] leading-relaxed">
+                  {/* Traduzido, o nome marcado pode ter mudado: aí mostra o texto traduzido como veio. */}
+                  {traducao.texto("conteudo") === postagem.conteudo ? (
+                    <TextoComMencoes texto={postagem.conteudo} mencoes={postagem.mencoes} />
+                  ) : (
+                    traducao.texto("conteudo")
+                  )}
+                </p>
               </TextoOuvivel>
               {postagem.conteudo.trim() && <ControleDeTraducao traducao={traducao} conteudo="publicacao" />}
             </>

@@ -14,7 +14,7 @@ import { extrairMensagemErro } from "@/services/api";
 import { ouvirEvento } from "@/services/socket";
 import postagensService, { type FiltroFeed, type NovaPostagem } from "@/services/postagens.service";
 import type { Paginado } from "@/services/http";
-import type { ComentarioCompleto, PostagemCompleta } from "@/types";
+import type { ComentarioCompleto, Mencao, PostagemCompleta } from "@/types";
 
 const LIMITE_PADRAO = 10;
 
@@ -178,8 +178,8 @@ export function useAtualizarPostagem() {
   const { t } = useIdioma();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, conteudo }: { id: string; conteudo: string }) =>
-      postagensService.atualizar(id, { conteudo }),
+    mutationFn: ({ id, conteudo, mencoes }: { id: string; conteudo: string; mencoes?: Mencao[] }) =>
+      postagensService.atualizar(id, { conteudo, mencoes }),
     onSuccess: (postagemAtualizada) => {
       queryClient.setQueriesData<PaginasFeed>({ queryKey: ["postagens"] }, (atual) =>
         atualizarPostagemNoCacheFeed(atual, postagemAtualizada.id, () => postagemAtualizada),
@@ -285,8 +285,8 @@ export function useCriarComentario(postagemId: string) {
   const { t } = useIdioma();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ comentario, comentarioPaiId }: { comentario: string; comentarioPaiId?: string | null }) =>
-      postagensService.comentar(postagemId, comentario, comentarioPaiId),
+    mutationFn: ({ comentario, comentarioPaiId, mencoes }: { comentario: string; comentarioPaiId?: string | null; mencoes?: Mencao[] }) =>
+      postagensService.comentar(postagemId, comentario, comentarioPaiId, mencoes),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["comentarios", postagemId] });
       queryClient.setQueriesData<PaginasFeed>({ queryKey: ["postagens"] }, (atual) =>

@@ -38,6 +38,14 @@ const Postagem = sequelize.define(
 
         editadoEm: {
             type: DataTypes.DATE
+        },
+
+        // Perfis marcados ("@Nome"): `[{ usuarioId, nome }]`. O texto fica puro; esta lista diz quais
+        // "@Nome" do texto são links. Saneada por `MencaoService.sanear` antes de gravar.
+        mencoes: {
+            type: DataTypes.JSONB,
+            allowNull: false,
+            defaultValue: []
         }
     },
     {

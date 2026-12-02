@@ -1313,4 +1313,8 @@ export const ES: Record<string, string> = {
   "Não foi possível carregar as empresas.": "No fue posible cargar las empresas.",
   "Por privacidade, o administrador vê só os números das candidaturas, não quem se candidatou.": "Por privacidad, el administrador ve solo el número de candidaturas, no quién se postuló.",
   "Vagas da empresa": "Vacantes de la empresa",
+  "{0} perfis encontrados. Use as setas para escolher e Enter para marcar.": "{0} perfiles encontrados. Usa las flechas para elegir y Enter para etiquetar.",
+  "Nenhum perfil encontrado.": "No se encontraron perfiles.",
+  "Perfis para marcar": "Perfiles para etiquetar",
+  "Pessoa": "Persona",
 };

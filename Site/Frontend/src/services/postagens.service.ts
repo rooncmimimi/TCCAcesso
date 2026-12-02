@@ -2,7 +2,7 @@ import clienteApi from "./api";
 import { buscarPaginado, type Paginado } from "./http";
 import { prepararImagemParaDescricao } from "@/lib/imagemParaDescricao";
 import type { CodigoIdioma } from "@/i18n/idiomas";
-import type { ComentarioCompleto, ItemLinhaDoTempo, PostagemCompleta } from "@/types";
+import type { ComentarioCompleto, ItemLinhaDoTempo, Mencao, PostagemCompleta } from "@/types";
 
 export interface FiltroFeed {
   page?: number;
@@ -19,6 +19,8 @@ export interface NovaPostagem {
   anexos?: File[];
   /** Descrição acessível de cada anexo, no mesmo índice de `anexos` (string vazia = sem descrição). */
   descricoesAnexos?: string[];
+  /** Perfis marcados com "@Nome" no texto. O servidor confere cada um antes de gravar. */
+  mencoes?: Mencao[];
 }
 
 /** Feed: publicações, curtidas, comentários, respostas e compartilhamentos. */
@@ -44,10 +46,11 @@ export const postagensService = {
     return data.postagem;
   },
 
-  async criar({ conteudo, publica = true, anexos = [], descricoesAnexos = [] }: NovaPostagem): Promise<PostagemCompleta> {
+  async criar({ conteudo, publica = true, anexos = [], descricoesAnexos = [], mencoes = [] }: NovaPostagem): Promise<PostagemCompleta> {
     const form = new FormData();
     form.append("conteudo", conteudo);
     form.append("publica", String(publica));
+    if (mencoes.length > 0) form.append("mencoes", JSON.stringify(mencoes));
     // O campo precisa se chamar "arquivos": é o nome que o Multer espera
     // em `uploadAnexos.array("arquivos", 4)` (Site/Backend/src/routes/postagemRoutes.js).
     anexos.slice(0, 4).forEach((arquivo) => form.append("arquivos", arquivo));
@@ -64,7 +67,7 @@ export const postagensService = {
     return data.postagem;
   },
 
-  async atualizar(id: string, payload: { conteudo?: string; publica?: boolean }): Promise<PostagemCompleta> {
+  async atualizar(id: string, payload: { conteudo?: string; publica?: boolean; mencoes?: Mencao[] }): Promise<PostagemCompleta> {
     const { data } = await clienteApi.put<{ postagem: PostagemCompleta }>(`/postagens/${id}`, payload);
     return data.postagem;
   },
@@ -161,10 +164,11 @@ export const postagensService = {
     postagemId: string,
     comentario: string,
     comentarioPaiId?: string | null,
+    mencoes: Mencao[] = [],
   ): Promise<ComentarioCompleto> {
     const { data } = await clienteApi.post<{ comentario: ComentarioCompleto }>(
       `/postagens/${postagemId}/comentarios`,
-      { comentario, comentarioPaiId: comentarioPaiId ?? null },
+      { comentario, comentarioPaiId: comentarioPaiId ?? null, mencoes },
     );
     return data.comentario;
   },

@@ -373,9 +373,16 @@ export interface Candidatura {
   adaptacoes?: AdaptacoesDoCandidato | AdaptacoesDaEmpresa | null;
 }
 
+/** Perfil marcado com "@Nome" numa publicação ou comentário. O texto guarda "@Nome"; isto diz de quem é. */
+export interface Mencao {
+  usuarioId: string;
+  nome: string;
+}
+
 export interface Postagem {
   id: string;
   conteudo: string;
+  mencoes?: Mencao[];
   criadoEm?: string;
   atualizadoEm?: string;
   autor?: Usuario;
@@ -389,6 +396,7 @@ export interface Postagem {
 export interface Comentario {
   id: string;
   comentario: string;
+  mencoes?: Mencao[];
   criadoEm?: string;
   autor?: Usuario;
   postagemId?: string;

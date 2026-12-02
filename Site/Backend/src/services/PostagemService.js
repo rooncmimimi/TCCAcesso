@@ -19,6 +19,7 @@ import AdminAuditoriaService from "./AdminAuditoriaService.js";
 import SeguidorService from "./SeguidorService.js";
 import BloqueioService from "./BloqueioService.js";
 import ArmazenamentoService from "./ArmazenamentoService.js";
+import MencaoService from "./MencaoService.js";
 import { emitirFeed } from "../realtime/socket.js";
 import { urlPublica, tipoDoArquivo } from "../middlewares/uploadMiddleware.js";
 import { gerarUrlAssinada, gerarUrlsAssinadas } from "../utils/supabaseStorage.js";
@@ -590,6 +591,8 @@ class PostagemService {
 
         await garantirEmpresaAprovadaSeForEmpresa(solicitante);
 
+        const mencoes = await MencaoService.sanear(conteudo, data.mencoes, solicitante);
+
         const transaction = await sequelize.transaction();
 
         let postagem;
@@ -599,6 +602,7 @@ class PostagemService {
                 {
                     usuarioId: solicitante.id,
                     conteudo,
+                    mencoes,
                     publica: data.publica === undefined ? true : Boolean(data.publica)
                 },
                 { transaction }
@@ -631,6 +635,9 @@ class PostagemService {
 
         // Fora da transação: uma falha aqui não pode disparar rollback
         // de uma transação já confirmada.
+        // Um aviso que falhe não pode desfazer a publicação já gravada.
+        await MencaoService.notificar({ mencoes, solicitante, postagemId: postagem.id, em: "postagem" }).catch(() => {});
+
         const criada = await this.buscarPorId(postagem.id, solicitante);
 
         // Nunca inclua o objeto de domínio completo aqui (ver o comentário
@@ -649,14 +656,33 @@ class PostagemService {
 
         garantirDono(solicitante, postagem.usuarioId);
 
+        const novoConteudo = data.conteudo ?? postagem.conteudo;
+        // As marcações são conferidas de novo contra o texto novo: quem apagou o "@Nome" perde o link.
+        const mencoes = await MencaoService.sanear(
+            novoConteudo,
+            data.mencoes === undefined ? postagem.mencoes : data.mencoes,
+            solicitante
+        );
+        const jaMarcados = (postagem.mencoes ?? []).map((m) => m.usuarioId);
+
         await postagem.update({
-            conteudo: data.conteudo ?? postagem.conteudo,
+            conteudo: novoConteudo,
+            mencoes,
             publica:
                 data.publica === undefined
                     ? postagem.publica
                     : Boolean(data.publica),
             editadoEm: new Date()
         });
+
+        // Só quem acabou de ser marcado recebe aviso; quem já estava marcado antes da edição não.
+        await MencaoService.notificar({
+            mencoes,
+            solicitante,
+            postagemId: id,
+            em: "postagem",
+            jaNotificados: jaMarcados
+        }).catch(() => {});
 
         const atualizada = await this.buscarPorId(id, solicitante);
 
@@ -825,7 +851,7 @@ class PostagemService {
     }
 
     /* Comentários */
-    async comentar(id, comentario, solicitante, comentarioPaiId = null) {
+    async comentar(id, comentario, solicitante, comentarioPaiId = null, mencoesBrutas = undefined) {
         const postagem = await this.buscarAtiva(id, undefined, solicitante);
         let pai = null;
 
@@ -837,11 +863,14 @@ class PostagemService {
             }
         }
 
+        const mencoes = await MencaoService.sanear(comentario, mencoesBrutas, solicitante);
+
         const criado = await Comentario.create({
             postagemId: id,
             usuarioId: solicitante.id,
             comentario,
-            comentarioPaiId
+            comentarioPaiId,
+            mencoes
         });
 
         const previa = String(comentario).slice(0, 120);
@@ -879,6 +908,16 @@ class PostagemService {
                 atorId: solicitante.id
             });
         }
+
+        // Quem já foi avisado do comentário (dono da publicação e autor do comentário respondido)
+        // não recebe um segundo aviso por ter sido marcado nele.
+        await MencaoService.notificar({
+            mencoes,
+            solicitante,
+            postagemId: postagem.id,
+            em: "comentario",
+            jaNotificados: [postagem.usuarioId, pai?.usuarioId].filter(Boolean)
+        }).catch(() => {});
 
         const total = await Comentario.count({
             where: { postagemId: id, ativo: true }

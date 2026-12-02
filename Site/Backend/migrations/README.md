@@ -23,6 +23,7 @@ SQL numerados, aplicados em ordem e uma única vez por banco.
 | `0014_personalizacao_visual.sql` | Personalização visual para daltonismo na conta: acrescenta `preferencias_acessibilidade.visual` (jsonb, nula — nulo significa "nunca personalizou"). Só acrescenta. Só tem efeito depois de ligar `VISUAL_NA_CONTA_HABILITADO`, e a migration precisa rodar ANTES da chave (o model passa a declarar a coluna). Traz no cabeçalho como voltar atrás. |
 | `0015_cache_de_traducao.sql` | Cache da tradução de conteúdo público: cria `traducoes` (hash sha256 de origem/destino/texto, a tradução, o motor e o tamanho do original), com RLS e sem acesso para anon/authenticated. O texto ORIGINAL não é guardado. Faz o mesmo texto ser traduzido uma vez por idioma em vez de uma vez por leitor, que é o que faz caber na camada gratuita do tradutor. Só cria. Sem `DEEPL_API_KEY` a tabela fica vazia e o Site usa a reserva gratuita de antes. Traz no cabeçalho como voltar atrás. |
 | `0016_foto_da_conta_de_empresa.sql` | Dados, sem mexer no schema: copia `empresas.logo` para `usuarios.foto_perfil` das empresas cuja conta ainda está sem foto. O cabeçalho, o feed, os comentários e a busca mostram a foto da conta, e só a página da empresa lia o logotipo. Só atualiza linhas, não toca em conta que já tem foto e é repetível. Daqui em diante o servidor grava os dois juntos (`EmpresaService.atualizar`). |
+| `0017_mencoes_em_publicacoes_e_comentarios.sql` | Acrescenta `mencoes` (jsonb, padrão `[]`) em `postagens` e `comentarios`: a lista de perfis marcados com "@Nome", `{ usuarioId, nome }`. O texto continua puro (legível na busca, nas notificações e na tradução); a lista diz quais "@Nome" são links. `IF NOT EXISTS`, repetível, o que já foi publicado fica sem marcações. Traz no cabeçalho como voltar atrás. |
 
 As descrições representam o efeito de cada migration. Para detalhes de regras, constraints e decisões,
 consulte os comentários no próprio arquivo SQL e o [guia do schema](../ESQUEMA_DO_BANCO.md).
@@ -68,8 +69,8 @@ depende dela.
 
 ## Regra para novas mudanças
 
-A última migration versionada neste repositório é a `0016`. Portanto, a próxima deve ser
-`0017_<descricao_curta>.sql`, e assim por diante.
+A última migration versionada neste repositório é a `0017`. Portanto, a próxima deve ser
+`0018_<descricao_curta>.sql`, e assim por diante.
 
 A numeração tem uma **lacuna de propósito**: a `0008` (verificação em duas etapas por aplicativo autenticador) foi escrita, nunca aplicada em
 nenhum banco e removida. O código dela está preservado na branch `totp-bloco1-preservado`. O executor de migrations trabalha pelo nome

@@ -16,7 +16,11 @@ export const validarCriacaoPostagem = [
 
     body("imagem").optional({ values: "falsy" }).isString().trim(),
 
-    body("descricoesAnexos").optional({ values: "falsy" }).isString()
+    body("descricoesAnexos").optional({ values: "falsy" }).isString(),
+
+    // Perfis marcados: JSON (multipart) com o limite de tamanho. O conteúdo é conferido por
+    // `MencaoService.sanear`, que descarta o que não for válido.
+    body("mencoes").optional({ values: "falsy" }).isString().isLength({ max: 2000 })
 ];
 
 export const validarAtualizacaoPostagem = [
@@ -28,7 +32,9 @@ export const validarAtualizacaoPostagem = [
         .isLength({ min: 1, max: 3000 })
         .withMessage("O conteúdo deve ter entre 1 e 3000 caracteres."),
 
-    body("imagem").optional({ values: "falsy" }).isString().trim()
+    body("imagem").optional({ values: "falsy" }).isString().trim(),
+
+    body("mencoes").optional({ values: "falsy" }).isArray({ max: 10 })
 ];
 
 /** Edita só a descrição de um anexo. `null`/vazio remove a descrição. */

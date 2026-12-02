@@ -45,14 +45,6 @@ const ROTULO_DO_STATUS: Record<string, ChaveBase> = {
   cancelada: "status.cancelada",
 };
 
-const configVisaoGeral = {
-  total: { label: "admin.graficosRelatorios.total", color: "var(--chart-1)" },
-} satisfies ChartConfig;
-
-const configCandidaturas = {
-  total: { label: "admin.graficosRelatorios.candidaturas", color: "var(--chart-2)" },
-} satisfies ChartConfig;
-
 type RelatoriosChartsProps = {
   visaoGeral: { categoria: string; total: number }[];
   candidaturasPorStatus: CandidaturaPorStatus[];
@@ -62,6 +54,14 @@ export function GraficosRelatorios({ visaoGeral, candidaturasPorStatus }: Relato
   const { t } = useIdioma();
   // Pode haver dois gráficos na mesma tela, e o id de uma `<pattern>` tem de ser único no documento.
   const prefixo = useId().replace(/:/g, "");
+
+  // O rótulo da série aparece no balão do gráfico: tem de ser o texto já traduzido, nunca a chave.
+  const configVisaoGeral = {
+    total: { label: t("admin.graficosRelatorios.total"), color: "var(--chart-1)" },
+  } satisfies ChartConfig;
+  const configCandidaturas = {
+    total: { label: t("admin.graficosRelatorios.candidaturas"), color: "var(--chart-2)" },
+  } satisfies ChartConfig;
 
   const dadosCandidaturas = candidaturasPorStatus.map((item) => ({
     status: ROTULO_DO_STATUS[item.status] ? t(ROTULO_DO_STATUS[item.status]) : item.status,
@@ -88,7 +88,8 @@ export function GraficosRelatorios({ visaoGeral, candidaturasPorStatus }: Relato
             role="img"
             aria-label={`${t("admin.graficosRelatorios.visaoGeralDaPlataforma")}. ${resumo(linhasVisaoGeral)}`}
           >
-            <BarChart data={visaoGeral}>
+            {/* A margem à esquerda impede que o primeiro rótulo inclinado ("Candidatos") seja cortado no celular. */}
+            <BarChart data={visaoGeral} margin={{ left: 28, right: 8, bottom: 8 }}>
               <defs>
                 <HachurasDeGrafico prefixo={prefixo} />
               </defs>

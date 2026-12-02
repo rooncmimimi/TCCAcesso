@@ -150,6 +150,8 @@ public class FragmentoInicio extends Fragment {
                     MensagemStatus.mostrarErro(componentes.mensagemStatus, erro)));
             item.botaoComentar.setOnClickListener(v -> comentarios.launch(TelaComentarios.intencao(
                     requireContext(), publicacao.id, publicacao.nomeAutor, publicacao.conteudo)));
+            item.botaoCompartilhar.setOnClickListener(v -> com.acesso.app.utilitarios.DialogoCompartilhar.mostrar(
+                    requireContext(), publicacao.id, null));
             componentes.listaPublicacoes.addView(item.getRoot());
         }
     }

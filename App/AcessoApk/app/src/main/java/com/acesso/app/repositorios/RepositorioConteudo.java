@@ -63,6 +63,15 @@ public interface RepositorioConteudo {
     }
 
     /**
+     * POST /api/compartilhamentos/postagem/:id { comentario? }: compartilha a publicação no perfil de quem está
+     * logado. Sem integração, falha com um aviso (nada é compartilhado de mentira).
+     */
+    default void compartilhar(SessaoUsuario sessao, String publicacaoId, String comentario,
+                              RetornoRepositorio<Void> retorno) {
+        retorno.aoFalhar("Compartilhar depende da conexão com o servidor.");
+    }
+
+    /**
      * POST /api/traducoes { textos, origem, destino }: traduz conteúdo público (publicação, comentário) pelo servidor,
      * na mesma ordem. Sem integração, devolve os textos como estão.
      */

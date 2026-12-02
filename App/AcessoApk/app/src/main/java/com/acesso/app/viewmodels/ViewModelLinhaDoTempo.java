@@ -35,14 +35,22 @@ public class ViewModelLinhaDoTempo extends AndroidViewModel {
     /** Busca de novo; a lista que já está na tela fica até a resposta chegar (sem piscar a cada volta à aba). */
     public void carregar() {
         com.acesso.app.modelos.SessaoUsuario sessao = gerenciadorSessao.obter();
-        if (sessao == null || sessao.getIdUsuario() == null) {
+        if (sessao != null) {
+            carregar(sessao.getIdUsuario());
+        }
+    }
+
+    /** A linha do tempo de qualquer perfil (a do próprio ou a de outra pessoa ou empresa). */
+    public void carregar(String usuarioId) {
+        com.acesso.app.modelos.SessaoUsuario sessao = gerenciadorSessao.obter();
+        if (sessao == null || usuarioId == null) {
             return;
         }
         EstadoConteudo<List<ItemLinhaDoTempo>> atual = itens.getValue();
         if (atual == null || atual.dados == null) {
             itens.setValue(EstadoConteudo.carregando());
         }
-        repositorio.linhaDoTempo(sessao, sessao.getIdUsuario(), new RetornoRepositorio<List<ItemLinhaDoTempo>>() {
+        repositorio.linhaDoTempo(sessao, usuarioId, new RetornoRepositorio<List<ItemLinhaDoTempo>>() {
             @Override
             public void aoConcluir(List<ItemLinhaDoTempo> resultado) {
                 itens.setValue(EstadoConteudo.pronto(resultado));

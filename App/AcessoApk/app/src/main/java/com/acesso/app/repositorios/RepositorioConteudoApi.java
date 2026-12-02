@@ -184,6 +184,22 @@ public class RepositorioConteudoApi implements RepositorioConteudo {
                 json -> LeitoresConteudoApi.linhaDoTempo(json, relogio.get()));
     }
 
+    /** POST /api/compartilhamentos/postagem/:id { comentario? } */
+    @Override
+    public void compartilhar(SessaoUsuario sessao, String publicacaoId, String comentario,
+                             RetornoRepositorio<Void> retorno) {
+        if (!estaConfigurada(retorno) || !idValido(publicacaoId, retorno)) {
+            return;
+        }
+        JsonObject corpo = new JsonObject();
+        if (comentario != null && !comentario.trim().isEmpty()) {
+            corpo.addProperty("comentario", comentario.trim());
+        }
+        executor.executarComSessao(
+                token -> requisicoes.post("compartilhamentos/postagem/" + publicacaoId, token, corpo),
+                retorno, json -> null);
+    }
+
     /** POST /api/traducoes { textos, origem, destino } -> { textos } */
     @Override
     public void traduzir(SessaoUsuario sessao, List<String> textos, String origem, String destino,

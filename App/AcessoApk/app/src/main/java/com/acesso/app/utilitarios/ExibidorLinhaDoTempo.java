@@ -20,14 +20,20 @@ import java.util.List;
 /**
  * A linha do tempo de um perfil: cada publicação da pessoa e cada publicação que ela compartilhou, intercaladas por
  * data (como a linha do tempo do perfil no site). Só leitura: autor (abre o perfil), texto com os links de
- * marcações e hashtags, imagens e a contagem; curtir e comentar ficam no feed.
+ * marcações e hashtags, imagens e a contagem, e o botão Compartilhar; curtir e comentar ficam no feed.
  */
 public final class ExibidorLinhaDoTempo {
 
     private ExibidorLinhaDoTempo() {
     }
 
-    public static void mostrar(Context contexto, LayoutInflater inflador, LinearLayout lista, List<ItemLinhaDoTempo> itens) {
+    /**
+     * @param nomeDono       nome da pessoa dona do perfil, quando não é a própria conta ("Fulano compartilhou · …");
+     *                       null no perfil de quem está logado ("Você compartilhou · …")
+     * @param aoCompartilhar roda depois de compartilhar uma publicação daqui (o perfil próprio recarrega a lista)
+     */
+    public static void mostrar(Context contexto, LayoutInflater inflador, LinearLayout lista, List<ItemLinhaDoTempo> itens,
+                               String nomeDono, Runnable aoCompartilhar) {
         lista.removeAllViews();
         float densidade = contexto.getResources().getDisplayMetrics().density;
         RepositorioConteudo repositorio = FabricaRepositorios.conteudo(contexto);
@@ -37,7 +43,9 @@ public final class ExibidorLinhaDoTempo {
             ItemPublicacaoBinding vista = ItemPublicacaoBinding.inflate(inflador, lista, false);
 
             if (item.compartilhamento) {
-                String linha = contexto.getString(R.string.perfil_compartilhou, item.quando);
+                String linha = nomeDono == null
+                        ? contexto.getString(R.string.perfil_compartilhou, item.quando)
+                        : contexto.getString(R.string.perfil_compartilhou_outro, nomeDono, item.quando);
                 if (item.comentario != null && !item.comentario.trim().isEmpty()) {
                     linha += "\n" + item.comentario.trim();
                 }
@@ -69,6 +77,8 @@ public final class ExibidorLinhaDoTempo {
             vista.botaoMais.setVisibility(View.GONE);
             vista.botaoCurtir.setVisibility(View.GONE);
             vista.botaoComentar.setVisibility(View.GONE);
+            vista.botaoCompartilhar.setOnClickListener(v ->
+                    DialogoCompartilhar.mostrar(contexto, publicacao.id, aoCompartilhar));
             lista.addView(vista.getRoot());
         }
     }

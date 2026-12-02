@@ -15,6 +15,8 @@ import com.acesso.app.modelos.PermissaoConversa;
 import com.acesso.app.modelos.ResumoSeguidores;
 import com.acesso.app.modelos.TipoConta;
 import com.acesso.app.utilitarios.ExibidorEstado;
+import com.acesso.app.utilitarios.ExibidorLinhaDoTempo;
+import com.acesso.app.viewmodels.ViewModelLinhaDoTempo;
 import com.acesso.app.utilitarios.ExibidorPerfil;
 import com.acesso.app.utilitarios.MargensSistema;
 import com.acesso.app.utilitarios.MensagemStatus;
@@ -32,6 +34,7 @@ public class TelaPerfilUsuario extends TelaAutenticada {
 
     private TelaPerfilUsuarioBinding componentes;
     private ViewModelPerfilUsuario viewModel;
+    private ViewModelLinhaDoTempo viewModelLinhaDoTempo;
     private String usuarioId;
 
     public static void abrir(Context contexto, String usuarioId) {
@@ -63,6 +66,22 @@ public class TelaPerfilUsuario extends TelaAutenticada {
         componentes.botaoSeguir.setOnClickListener(v -> alternarSeguir());
         componentes.botaoMensagem.setOnClickListener(v -> viewModel.abrirConversa());
         viewModel.carregar(usuarioId);
+
+        // Publicações e compartilhamentos desta conta, como na linha do tempo do perfil no site. Se o perfil é
+        // privado e a pessoa não segue, a API recusa e a mensagem dela aparece no lugar da lista.
+        viewModelLinhaDoTempo = new ViewModelProvider(this).get(ViewModelLinhaDoTempo.class);
+        viewModelLinhaDoTempo.getItens().observe(this, estado -> {
+            componentes.listaLinhaDoTempo.removeAllViews();
+            boolean vazio = estado != null && estado.dados != null && estado.dados.isEmpty();
+            if (ExibidorEstado.mostrar(componentes.estadoLinhaDoTempo, estado, vazio,
+                    getString(R.string.perfil_sem_publicacoes_outro), () -> viewModelLinhaDoTempo.carregar(usuarioId))) {
+                EstadoConteudo<PerfilConta> perfil = viewModel.getPerfil().getValue();
+                String nome = perfil != null && perfil.dados != null ? perfil.dados.nome : getString(R.string.perfil_titulo_tela);
+                ExibidorLinhaDoTempo.mostrar(this, getLayoutInflater(), componentes.listaLinhaDoTempo, estado.dados,
+                        ehOProprio() ? null : nome, () -> viewModelLinhaDoTempo.carregar(usuarioId));
+            }
+        });
+        viewModelLinhaDoTempo.carregar(usuarioId);
     }
 
     private boolean ehOProprio() {

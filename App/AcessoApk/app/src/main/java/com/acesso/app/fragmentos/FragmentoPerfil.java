@@ -63,7 +63,7 @@ public class FragmentoPerfil extends Fragment {
             if (ExibidorEstado.mostrar(componentes.estadoLinhaDoTempo, estado, vazio,
                     getString(R.string.perfil_sem_publicacoes), viewModelLinhaDoTempo::carregar)) {
                 ExibidorLinhaDoTempo.mostrar(requireContext(), getLayoutInflater(),
-                        componentes.listaLinhaDoTempo, estado.dados);
+                        componentes.listaLinhaDoTempo, estado.dados, null, viewModelLinhaDoTempo::carregar);
             }
         });
         viewModelLinhaDoTempo.carregar();

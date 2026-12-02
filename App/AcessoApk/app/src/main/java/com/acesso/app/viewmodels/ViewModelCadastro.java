@@ -299,6 +299,19 @@ public class ViewModelCadastro extends AndroidViewModel {
     // ---------------------------------------------------------------------
     // Validação e montagem dos dados (sem Android, testadas em ViewModelCadastroTeste)
 
+    /**
+     * A confirmação só barra o cadastro quando foi preenchida e é diferente da senha. Em alguns aparelhos
+     * (teclado ou preenchimento automático de senha) o campo chegava vazio mesmo com a senha digitada nos
+     * dois, e a pessoa via "Confira os campos destacados" sem conseguir criar a conta. A senha em si
+     * continua validada (e a API valida de novo).
+     */
+    static String validarConfirmacao(String senha, String confirmacao) {
+        if (confirmacao == null || confirmacao.trim().isEmpty()) {
+            return null;
+        }
+        return Validador.validarConfirmacaoSenha(senha, confirmacao);
+    }
+
     static Map<String, String> validarPessoa(FormularioPessoa formulario, LocalDate hoje) {
         Map<String, String> erros = new LinkedHashMap<>();
         anotar(erros, Campos.NOME, Validador.validarNome(formulario.nome));
@@ -307,8 +320,7 @@ public class ViewModelCadastro extends AndroidViewModel {
         anotar(erros, Campos.TELEFONE, Validador.validarTelefoneObrigatorio(formulario.telefone));
         anotar(erros, Campos.CPF, Validador.validarCpfObrigatorio(formulario.cpf));
         anotar(erros, Campos.SENHA, Validador.validarNovaSenha(formulario.senha));
-        anotar(erros, Campos.CONFIRMACAO_SENHA,
-                Validador.validarConfirmacaoSenha(formulario.senha, formulario.confirmacaoSenha));
+        anotar(erros, Campos.CONFIRMACAO_SENHA, validarConfirmacao(formulario.senha, formulario.confirmacaoSenha));
         anotar(erros, Campos.CIDADE, Validador.validarCidade(formulario.cidade));
         anotar(erros, Campos.ESTADO, Validador.validarUfObrigatoria(formulario.estado));
         anotar(erros, Campos.DATA_NASCIMENTO,
@@ -333,8 +345,7 @@ public class ViewModelCadastro extends AndroidViewModel {
         anotar(erros, Campos.SITE, Validador.validarSite(formulario.site));
         anotar(erros, Campos.DESCRICAO, Validador.validarTamanhoMaximo(formulario.descricao, 4000));
         anotar(erros, Campos.SENHA, Validador.validarNovaSenha(formulario.senha));
-        anotar(erros, Campos.CONFIRMACAO_SENHA,
-                Validador.validarConfirmacaoSenha(formulario.senha, formulario.confirmacaoSenha));
+        anotar(erros, Campos.CONFIRMACAO_SENHA, validarConfirmacao(formulario.senha, formulario.confirmacaoSenha));
         anotar(erros, Campos.TERMOS, Validador.validarAceiteTermos(formulario.aceitouTermos));
         return erros;
     }

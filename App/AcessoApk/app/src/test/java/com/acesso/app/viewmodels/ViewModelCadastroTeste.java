@@ -77,6 +77,25 @@ public class ViewModelCadastroTeste {
     }
 
     @Test
+    public void confirmacaoVaziaNaoBarraOCadastro() {
+        ViewModelCadastro.FormularioPessoa pessoa = pessoaValida();
+        pessoa.confirmacaoSenha = "";
+        assertTrue(ViewModelCadastro.validarPessoa(pessoa, HOJE).isEmpty());
+
+        ViewModelCadastro.FormularioEmpresa empresa = empresaValida();
+        empresa.confirmacaoSenha = "";
+        assertTrue(ViewModelCadastro.validarEmpresa(empresa).isEmpty());
+    }
+
+    @Test
+    public void confirmacaoDiferenteContinuaApontada() {
+        ViewModelCadastro.FormularioPessoa pessoa = pessoaValida();
+        pessoa.confirmacaoSenha = "Outra@2026";
+        assertEquals(Arrays.asList(Campos.CONFIRMACAO_SENHA),
+                new ArrayList<>(ViewModelCadastro.validarPessoa(pessoa, HOJE).keySet()));
+    }
+
+    @Test
     public void dadosDaPessoaSaemLimposParaOServidor() {
         DadosCadastroPessoa dados = ViewModelCadastro.montarDadosPessoa(pessoaValida());
         assertEquals("Joana Exemplo", dados.nome);

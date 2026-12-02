@@ -266,5 +266,8 @@
 
     <!-- Termos -->
     <string name="termos_titulo">Termos e Privacidade</string>
-    <string name="termos_texto">ACESSO é um projeto de TCC que conecta profissionais e oportunidades com foco em acessibilidade e inclusão.\n\n<b>Quais dados coletamos e por quê</b>\n• Nome e e-mail: para criar sua conta e identificar você na plataforma.\n• Cidade: para mostrar oportunidades perto de você.\n• Data de nascimento (opcional): nunca é exibida para outras pessoas.\n• Informações de acessibilidade (opcionais): só são informadas se você quiser, e você decide se elas aparecem no seu perfil.\n\n<b>Como protegemos</b>\nSua senha é guardada de forma criptografada pelo Supabase Auth; nem a equipe do ACESSO tem acesso a ela. Cada pessoa só consegue alterar os próprios dados.\n\n<b>Seus direitos (LGPD)</b>\nVocê pode consultar, corrigir ou excluir seus dados a qualquer momento pelo próprio app ou falando com a equipe do projeto.\n\n<b>Uso da plataforma</b>\nNão publique conteúdo ofensivo, discriminatório ou dados pessoais de outras pessoas. Os dados de demonstração exibidos no app são fictícios.</string>
+    <string name="termos_texto">Os Termos de Uso e o Aviso de Privacidade do ACESSO são os mesmos do site e abrem no navegador, sempre na versão atual. Leia os dois antes de criar a sua conta.</string>
+    <string name="termos_abrir_termos">Abrir os Termos de Uso</string>
+    <string name="termos_abrir_privacidade">Abrir o Aviso de Privacidade</string>
+    <string name="termos_sem_navegador">Não há um navegador neste aparelho para abrir a página.</string>
 </resources>

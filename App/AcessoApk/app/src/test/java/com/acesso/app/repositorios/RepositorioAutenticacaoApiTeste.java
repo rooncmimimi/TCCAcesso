@@ -105,17 +105,21 @@ public class RepositorioAutenticacaoApiTeste {
         dados.cidade = "São Paulo";
         dados.estado = "SP";
         dados.dataNascimentoIso = "1970-09-25";
+        dados.termosVersao = "2026-11-04";
 
         JsonObject corpo = RepositorioAutenticacaoApi.corpoCadastroPessoa(dados);
 
         assertEquals(new TreeSet<>(Arrays.asList(
-                        "nome", "email", "senha", "telefone", "cpf", "pais", "dataNascimento", "cidade", "estado")),
+                        "nome", "email", "senha", "telefone", "cpf", "pais", "dataNascimento", "cidade", "estado",
+                        "termosVersao")),
                 new TreeSet<>(corpo.keySet()));
         assertEquals("BR", corpo.get("pais").getAsString());
         assertEquals("1970-09-25", corpo.get("dataNascimento").getAsString());
         assertEquals("SP", corpo.get("estado").getAsString());
         assertEquals("11987654321", corpo.get("telefone").getAsString());
         assertEquals("52998224725", corpo.get("cpf").getAsString());
+        // Sem a versão dos termos a API responde 422 ("termosVersao"): foi o que impedia todo cadastro pelo app.
+        assertEquals("2026-11-04", corpo.get("termosVersao").getAsString());
     }
 
     /** O servidor normaliza o e-mail, mas o app já manda limpo; o código vai como texto, sem espaços. */
@@ -145,11 +149,12 @@ public class RepositorioAutenticacaoApiTeste {
         dados.estado = "SP";
         dados.telefone = null;
         dados.nomeFantasia = "";
+        dados.termosVersao = "2026-11-04";
 
         JsonObject corpo = RepositorioAutenticacaoApi.corpoCadastroEmpresa(dados);
 
         assertEquals(new TreeSet<>(Arrays.asList(
-                        "nome", "email", "senha", "cnpj", "razaoSocial", "porte", "cidade", "estado")),
+                        "nome", "email", "senha", "cnpj", "razaoSocial", "porte", "cidade", "estado", "termosVersao")),
                 new TreeSet<>(corpo.keySet()));
         assertFalse(corpo.has("usuarioCandidatoId"));
     }

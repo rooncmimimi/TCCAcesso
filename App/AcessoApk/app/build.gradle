@@ -42,6 +42,13 @@ android {
         // Endereço base da API do Site, terminando em /api. O padrão é a API publicada no Render (HTTPS);
         // para uma API local no emulador, use URL_API=http://10.0.2.2:3000/api. Não é segredo.
         buildConfigField 'String', 'URL_API', "\"${configuracao('URL_API', 'https://acesso-backend.onrender.com/api')}\""
+        // Endereço do Site (onde estão as páginas /termos e /privacidade que a pessoa lê antes de aceitar).
+        buildConfigField 'String', 'URL_SITE', "\"${configuracao('URL_SITE', 'https://acessoinclusivo.vercel.app')}\""
+        // Versão dos Termos de Uso e do Aviso de Privacidade que o app apresenta no cadastro. É gravada
+        // junto do aceite (usuarios.termos_versao) e o servidor só aceita uma versão que ele já publicou
+        // (Site/Backend/src/config/documentosLegais.js). Ao publicar documentos novos, mude aqui também;
+        // um teste do Site confere que as duas pontas concordam.
+        buildConfigField 'String', 'VERSAO_TERMOS', '"2026-11-04"'
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }

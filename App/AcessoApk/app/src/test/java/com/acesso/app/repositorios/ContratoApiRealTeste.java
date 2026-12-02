@@ -104,6 +104,7 @@ public class ContratoApiRealTeste {
     public void t01_cadastroDePessoaComOCorpoDoAppCriaContaComSessao() throws IOException {
         emailPessoa = "pessoa." + sufixo + "@acesso.test";
         DadosCadastroPessoa dados = new DadosCadastroPessoa();
+        dados.termosVersao = com.acesso.app.BuildConfig.VERSAO_TERMOS;
         dados.nome = "Pessoa Contrato " + sufixo;
         dados.email = emailPessoa;
         dados.senha = SENHA;
@@ -378,6 +379,7 @@ public class ContratoApiRealTeste {
 
     private static DadosCadastroEmpresa dadosEmpresa(String prefixo) {
         DadosCadastroEmpresa dados = new DadosCadastroEmpresa();
+        dados.termosVersao = com.acesso.app.BuildConfig.VERSAO_TERMOS;
         dados.nome = "Responsável Contrato";
         dados.email = prefixo + "." + sufixo + "@acesso.test";
         dados.senha = SENHA;

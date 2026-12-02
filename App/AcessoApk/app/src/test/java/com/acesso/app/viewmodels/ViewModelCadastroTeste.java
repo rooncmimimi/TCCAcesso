@@ -88,6 +88,17 @@ public class ViewModelCadastroTeste {
         assertEquals("1970-09-25", dados.dataNascimentoIso);
     }
 
+    /** A versão dos termos que o app mostrou vai junto do aceite; sem aceite, não vai versão nenhuma. */
+    @Test
+    public void aVersaoDosTermosVaiSoQuandoAPessoaAceitou() {
+        assertEquals(com.acesso.app.BuildConfig.VERSAO_TERMOS, ViewModelCadastro.montarDadosPessoa(pessoaValida()).termosVersao);
+        assertEquals(com.acesso.app.BuildConfig.VERSAO_TERMOS, ViewModelCadastro.montarDadosEmpresa(empresaValida()).termosVersao);
+
+        ViewModelCadastro.FormularioPessoa semAceite = pessoaValida();
+        semAceite.aceitouTermos = false;
+        assertNull(ViewModelCadastro.montarDadosPessoa(semAceite).termosVersao);
+    }
+
     /** A API recusa o cadastro de pessoa sem estes campos, então o app não deixa enviar vazio. */
     @Test
     public void pessoaSemOsCamposObrigatoriosDaApiNaoPodeEnviar() {

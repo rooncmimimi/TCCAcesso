@@ -29,4 +29,6 @@ public class DadosCadastroEmpresa {
     /** Só os 8 dígitos. */
     public String cep;
     public boolean aceitouTermos;
+    /** Versão dos Termos e do Aviso de Privacidade aceitos (BuildConfig.VERSAO_TERMOS); a API recusa sem ela. */
+    public String termosVersao;
 }

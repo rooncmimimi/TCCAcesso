@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.acesso.app.BuildConfig;
 import com.acesso.app.modelos.DadosCadastroEmpresa;
 import com.acesso.app.modelos.DadosCadastroPessoa;
 import com.acesso.app.modelos.ResultadoCadastro;
@@ -315,6 +316,7 @@ public class ViewModelCadastro extends AndroidViewModel {
         LocalDate dataNascimento = Validador.converterDataBrasileira(formulario.dataNascimento);
         dados.dataNascimentoIso = dataNascimento != null ? dataNascimento.toString() : null;
         dados.aceitouTermos = formulario.aceitouTermos;
+        dados.termosVersao = formulario.aceitouTermos ? BuildConfig.VERSAO_TERMOS : null;
         return dados;
     }
 
@@ -337,6 +339,7 @@ public class ViewModelCadastro extends AndroidViewModel {
         dados.endereco = textoOuNulo(formulario.endereco);
         dados.cep = digitosOuNulo(formulario.cep);
         dados.aceitouTermos = formulario.aceitouTermos;
+        dados.termosVersao = formulario.aceitouTermos ? BuildConfig.VERSAO_TERMOS : null;
         return dados;
     }
 

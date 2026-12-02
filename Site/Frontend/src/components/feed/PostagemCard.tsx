@@ -222,12 +222,11 @@ export function PostagemCard({
             <>
               <TextoOuvivel rotulo={t("feed.postagemCard.ouvirAPublicacao")} className="mt-4">
                 <p className="whitespace-pre-wrap text-[15px] leading-relaxed">
-                  {/* Traduzido, o nome marcado pode ter mudado: aí mostra o texto traduzido como veio. */}
-                  {traducao.texto("conteudo") === postagem.conteudo ? (
-                    <TextoComMencoes texto={postagem.conteudo} mencoes={postagem.mencoes} />
-                  ) : (
-                    traducao.texto("conteudo")
-                  )}
+                  {/* Traduzido, o nome marcado pode ter mudado: aí só as hashtags viram link. */}
+                  <TextoComMencoes
+                    texto={traducao.texto("conteudo")}
+                    mencoes={traducao.texto("conteudo") === postagem.conteudo ? postagem.mencoes : undefined}
+                  />
                 </p>
               </TextoOuvivel>
               {postagem.conteudo.trim() && <ControleDeTraducao traducao={traducao} conteudo="publicacao" />}

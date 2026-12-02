@@ -70,12 +70,11 @@ function LinhaComentario({
               </LinkAutor>
             </p>
             <p className="text-sm leading-relaxed">
-              {/* Traduzido, o nome marcado pode ter mudado: aí mostra o texto traduzido como veio. */}
-              {traducao.texto("comentario") === comentario.comentario ? (
-                <TextoComMencoes texto={comentario.comentario} mencoes={comentario.mencoes} />
-              ) : (
-                traducao.texto("comentario")
-              )}
+              {/* Traduzido, o nome marcado pode ter mudado: aí só as hashtags viram link. */}
+              <TextoComMencoes
+                texto={traducao.texto("comentario")}
+                mencoes={traducao.texto("comentario") === comentario.comentario ? comentario.mencoes : undefined}
+              />
             </p>
           </div>
           {comentario.comentario.trim() && <ControleDeTraducao traducao={traducao} conteudo="comentario" className="px-1" />}

@@ -244,6 +244,12 @@ public class TelaCadastro extends AppCompatActivity {
     }
 
     private void enviar() {
+        // Tira o foco do campo em edição antes de ler: alguns teclados só entregam o último texto digitado
+        // ao campo quando ele perde o foco.
+        View focado = getCurrentFocus();
+        if (focado != null) {
+            focado.clearFocus();
+        }
         if (ehEmpresa()) {
             ViewModelCadastro.FormularioEmpresa formulario = new ViewModelCadastro.FormularioEmpresa();
             formulario.nome = texto(componentes.entradaNomeCompleto.getText());

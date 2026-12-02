@@ -10,6 +10,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.acesso.app.modelos.ItemBusca;
 import com.acesso.app.repositorios.FabricaRepositorios;
 import com.acesso.app.repositorios.RepositorioConteudo;
+import com.acesso.app.utilitarios.Frases;
 import com.acesso.app.repositorios.RetornoRepositorio;
 import com.acesso.app.utilitarios.GerenciadorSessao;
 
@@ -42,7 +43,7 @@ public class ViewModelPesquisa extends AndroidViewModel {
     public void pesquisar(String termo, ItemBusca.Categoria categoria) {
         String termoLimpo = termo != null ? termo.trim() : "";
         if (termoLimpo.length() < TAMANHO_MINIMO_TERMO) {
-            erroTermo.setValue("Digite pelo menos " + TAMANHO_MINIMO_TERMO + " letras para pesquisar.");
+            erroTermo.setValue(Frases.t("Digite pelo menos {0} letras para pesquisar.", TAMANHO_MINIMO_TERMO));
             return;
         }
         erroTermo.setValue(null);

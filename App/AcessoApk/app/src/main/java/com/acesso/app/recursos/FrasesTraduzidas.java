@@ -13,7 +13,7 @@ public final class FrasesTraduzidas {
 
     /** Todas as frases, em partes pequenas para caber no limite de tamanho de método do Java. */
     public static String[][] todas() {
-        java.util.List<String[]> lista = new java.util.ArrayList<>(712);
+        java.util.List<String[]> lista = new java.util.ArrayList<>(716);
         java.util.Collections.addAll(lista, parte1());
         java.util.Collections.addAll(lista, parte2());
         java.util.Collections.addAll(lista, parte3());
@@ -170,6 +170,7 @@ public final class FrasesTraduzidas {
             {"Confira o ano de nascimento.", "Check the year of birth.", "Revisa el año de nacimiento."},
             {"Confira os campos destacados.", "Check the highlighted fields.", "Revisa los campos destacados."},
             {"Confirme a autorização depois de ver a prévia.", "Confirm the authorisation after seeing the preview.", "Confirma la autorización después de ver la vista previa."},
+            {"Confirme seu e-mail antes de entrar. Procure a mensagem do ACESSO na sua caixa de entrada e no spam.", "Confirm your email before signing in. Look for the ACESSO message in your inbox and in spam.", "Confirma tu correo antes de iniciar sesión. Busca el mensaje de ACESSO en tu bandeja de entrada y en spam."},
             {"Conta bloqueada", "Account blocked", "Cuenta bloqueada"},
             {"Conta bloqueada pela moderação.", "Account blocked by moderation.", "Cuenta bloqueada por la moderación."},
             {"Conta bloqueada: {0}", "Account blocked: {0}", "Cuenta bloqueada: {0}"},
@@ -207,6 +208,7 @@ public final class FrasesTraduzidas {
             {"Denúncia ou conteúdo inadequado", "Report or inappropriate content", "Denuncia o contenido inapropiado"},
             {"Descrição deve ter no máximo 1000 caracteres.", "The description must have at most 1000 characters.", "La descripción debe tener como máximo 1000 caracteres."},
             {"Digite o código que enviamos para o seu e-mail.", "Enter the code we sent to your email.", "Escribe el código que enviamos a tu correo."},
+            {"Digite pelo menos {0} letras para pesquisar.", "Type at least {0} letters to search.", "Escribe al menos {0} letras para buscar."},
             {"Digite um e-mail válido, por exemplo: nome@email.com", "Enter a valid email, for example: name@email.com", "Escribe un correo válido, por ejemplo: nombre@email.com"},
             {"Dispositivo de acionamento alternativo", "Alternative switch device", "Dispositivo de accionamiento alternativo"},
             {"Dispositivo não encontrado.", "Device not found.", "Dispositivo no encontrado."},
@@ -269,14 +271,14 @@ public final class FrasesTraduzidas {
             {"Esta conta Google já está vinculada a outra conta.", "This Google account is already linked to another account.", "Esta cuenta de Google ya está vinculada a otra cuenta."},
             {"Esta conta Google já está vinculada a outro usuário.", "This Google account is already linked to another user.", "Esta cuenta de Google ya está vinculada a otro usuario."},
             {"Esta conta já tem outro Google vinculado. Desvincule-o antes de vincular outro.", "This account already has another linked Google account. Unlink it before linking another.", "Esta cuenta ya tiene otro Google vinculado. Desvincúlalo antes de vincular otro."},
-            {"Esta conta já tem um Google vinculado. Desvincule-o antes de vincular outro.", "This account already has a linked Google account. Unlink it before linking another.", "Esta cuenta ya tiene un Google vinculado. Desvincúlalo antes de vincular otro."},
-            {"Esta conta não tem Google vinculado.", "This account has no linked Google account.", "Esta cuenta no tiene un Google vinculado."},
-            {"Esta conversa não permite novas mensagens porque o outro usuário foi removido.", "This conversation does not allow new messages because the other user was removed.", "Esta conversación no permite mensajes nuevos porque el otro usuario fue eliminado."}
+            {"Esta conta já tem um Google vinculado. Desvincule-o antes de vincular outro.", "This account already has a linked Google account. Unlink it before linking another.", "Esta cuenta ya tiene un Google vinculado. Desvincúlalo antes de vincular otro."}
         };
     }
 
     private static String[][] parte2() {
         return new String[][]{
+            {"Esta conta não tem Google vinculado.", "This account has no linked Google account.", "Esta cuenta no tiene un Google vinculado."},
+            {"Esta conversa não permite novas mensagens porque o outro usuário foi removido.", "This conversation does not allow new messages because the other user was removed.", "Esta conversación no permite mensajes nuevos porque el otro usuario fue eliminado."},
             {"Esta deficiência já está cadastrada.", "This disability is already registered.", "Esta discapacidad ya está registrada."},
             {"Esta denúncia já está com {0}. Confirme para assumi-la.", "This report is already with {0}. Confirm to take it over.", "Esta denuncia ya la tiene {0}. Confirma para asumirla."},
             {"Esta denúncia já foi encerrada e não pode ser alterada.", "This report has already been closed and cannot be changed.", "Esta denuncia ya fue cerrada y no se puede modificar."},
@@ -299,6 +301,7 @@ public final class FrasesTraduzidas {
             {"Este CPF já está cadastrado.", "This CPF is already registered.", "Este CPF ya está registrado."},
             {"Este e-mail já está cadastrado.", "This e-mail is already registered.", "Este correo ya está registrado."},
             {"Este já é o seu e-mail atual.", "This is already your current e-mail.", "Este ya es tu correo actual."},
+            {"Este link de recuperação é inválido ou expirou. Peça um novo link.", "This recovery link is invalid or has expired. Ask for a new link.", "Este enlace de recuperación no es válido o venció. Pide un enlace nuevo."},
             {"Este link expirou ou já foi usado. Peça um novo na tela de entrada.", "This link expired or has already been used. Request a new one on the sign-in screen.", "Este enlace venció o ya se usó. Pide uno nuevo en la pantalla de entrada."},
             {"Este perfil é privado. Envie uma solicitação para seguir.", "This profile is private. Send a follow request.", "Este perfil es privado. Envía una solicitud para seguirlo."},
             {"Este perfil é privado. Siga para ver as publicações.", "This profile is private. Follow it to see the posts.", "Este perfil es privado. Síguelo para ver las publicaciones."},
@@ -467,6 +470,7 @@ public final class FrasesTraduzidas {
             {"Não foi possível gerar uma sugestão de descrição a tempo. Tente novamente.", "A description suggestion could not be generated in time. Try again.", "No fue posible generar una sugerencia de descripción a tiempo. Inténtalo de nuevo."},
             {"Não foi possível identificar a sessão que você está usando. Entre novamente antes de encerrar as outras.", "The session you are using could not be identified. Sign in again before ending the others.", "No fue posible identificar la sesión que estás usando. Entra de nuevo antes de cerrar las otras."},
             {"Não foi possível identificar este navegador. Atualize a página e tente de novo.", "This browser could not be identified. Refresh the page and try again.", "No fue posible identificar este navegador. Actualiza la página e inténtalo de nuevo."},
+            {"Não foi possível ler a imagem escolhida.", "The chosen image could not be read.", "No fue posible leer la imagen elegida."},
             {"Não foi possível validar o retorno do Google. Tente entrar novamente.", "The Google response could not be validated. Try signing in again.", "No fue posible validar el retorno de Google. Intenta entrar de nuevo."},
             {"Não há pedido de adaptação nesta candidatura.", "There is no adjustment request in this application.", "No hay solicitud de adaptación en esta candidatura."},
             {"Não há texto para a sugestão.", "There is no text for the suggestion.", "No hay texto para la sugerencia."},
@@ -522,16 +526,16 @@ public final class FrasesTraduzidas {
             {"O texto já está no idioma pedido.", "The text is already in the requested language.", "El texto ya está en el idioma pedido."},
             {"O título deve ter entre 5 e 200 caracteres.", "The title must have between 5 and 200 characters.", "El título debe tener entre 5 y 200 caracteres."},
             {"Observação deve ter no máximo 1000 caracteres.", "The note must have at most 1000 characters.", "La observación debe tener como máximo 1000 caracteres."},
-            {"Ocasionais", "Occasional", "Ocasionales"},
-            {"ontem", "yesterday", "ayer"},
-            {"Opção de privacidade de mensagens inválida.", "Invalid message privacy option.", "Opción de privacidad de mensajes no válida."},
-            {"Operação viola a integridade referencial.", "The operation breaks referential integrity.", "La operación viola la integridad referencial."},
-            {"Oral", "Spoken", "Oral"}
+            {"Ocasionais", "Occasional", "Ocasionales"}
         };
     }
 
     private static String[][] parte3() {
         return new String[][]{
+            {"ontem", "yesterday", "ayer"},
+            {"Opção de privacidade de mensagens inválida.", "Invalid message privacy option.", "Opción de privacidad de mensajes no válida."},
+            {"Operação viola a integridade referencial.", "The operation breaks referential integrity.", "La operación viola la integridad referencial."},
+            {"Oral", "Spoken", "Oral"},
             {"Orientações objetivas", "Clear, direct guidance", "Orientaciones concretas"},
             {"Origem não permitida pelo CORS.", "Origin not allowed by CORS.", "Origen no permitido por CORS."},
             {"Os canais a evitar devem ser uma lista.", "The channels to avoid must be a list.", "Los canales a evitar deben ser una lista."},

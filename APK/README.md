@@ -4,11 +4,12 @@
 |---|---|
 | Arquivo | `Acesso-Android.apk` |
 | Versão | 1.0 (versionCode 1) |
-| Gerado em | 02/11/2026, a partir da `main` (código do app em `App/AcessoApk`) |
+| Gerado em | 02/12/2026, a partir da branch `feat/app-paridade-com-o-site` (código do app em `App/AcessoApk`) |
+| O que mudou | Cadastro de pessoa e de empresa voltou a funcionar (o servidor exige a versão dos Termos); candidatura inclusiva; fotos e vídeos nas publicações; `@` e `#` como link; português, inglês e espanhol |
 | Tipo | Release (sem depuração, sem minificação) |
 | Android mínimo | 8.0 (API 26) |
 | API usada | `https://acesso-backend.onrender.com/api` (a publicada) |
-| SHA-256 do arquivo | `3a648269e5958621fd888eda2bb2f544c21868fd2d889fe68fcba78003a6ac94` |
+| SHA-256 do arquivo | `b97d870b4ba0e4a2415e30d2d119fcc21ec0f81b432e2a8696d8c74491f4492d` |
 
 ## Como instalar
 

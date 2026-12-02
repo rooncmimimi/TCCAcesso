@@ -32,6 +32,8 @@ import com.acesso.app.utilitarios.GerenciadorSessao;
 import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.utilitarios.Rotulos;
 import com.acesso.app.utilitarios.TextoComLinks;
+import com.acesso.app.utilitarios.TraducaoDeConteudo;
+import com.acesso.app.repositorios.FabricaRepositorios;
 import com.acesso.app.viewmodels.ViewModelInicio;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -121,6 +123,8 @@ public class FragmentoInicio extends Fragment {
                     ? View.GONE : View.VISIBLE);
             item.textoInteracoes.setText(getString(R.string.publicacao_contagem,
                     publicacao.curtidas, publicacao.comentarios));
+            TraducaoDeConteudo.ligar(item.botaoTraduzir, item.textoConteudo, publicacao.conteudo, publicacao.mencoes,
+                    FabricaRepositorios.conteudo(requireContext()), sessao);
             mostrarImagens(item, publicacao);
 
             // Autor: abre o perfil (o próprio, na aba Perfil). Sem conta conhecida, a linha só informa.

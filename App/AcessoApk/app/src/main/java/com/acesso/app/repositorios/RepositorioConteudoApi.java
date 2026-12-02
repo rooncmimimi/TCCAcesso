@@ -170,6 +170,18 @@ public class RepositorioConteudoApi implements RepositorioConteudo {
                 retorno, json -> null);
     }
 
+    /** POST /api/traducoes { textos, origem, destino } -> { textos } */
+    @Override
+    public void traduzir(SessaoUsuario sessao, List<String> textos, String origem, String destino,
+                         RetornoRepositorio<List<String>> retorno) {
+        if (!estaConfigurada(retorno)) {
+            return;
+        }
+        JsonObject corpo = LeitoresSocialApi.corpoDeTraducao(textos, origem, destino);
+        executor.executarComSessao(
+                token -> requisicoes.post("traducoes", token, corpo), retorno, LeitoresSocialApi::textosTraduzidos);
+    }
+
     /** GET /api/busca/mencoes?q= */
     @Override
     public void perfisParaMarcar(SessaoUsuario sessao, String termo, RetornoRepositorio<List<PerfilParaMarcar>> retorno) {

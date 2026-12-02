@@ -13,12 +13,12 @@ const Comentario = sequelize.define(
             primaryKey: true
         },
 
-        postagemId: {
+        postagemId: {
             type: DataTypes.UUID,
             allowNull: false
         },
 
-        usuarioId: {
+        usuarioId: {
             type: DataTypes.UUID,
             allowNull: false
         },
@@ -29,11 +29,11 @@ const Comentario = sequelize.define(
         }
 ,
 
-        comentarioPaiId: {
+        comentarioPaiId: {
             type: DataTypes.UUID
         },
 
-        editadoEm: {
+        editadoEm: {
             type: DataTypes.DATE
         },
 
@@ -41,10 +41,17 @@ const Comentario = sequelize.define(
             type: DataTypes.BOOLEAN,
             allowNull: false,
             defaultValue: true
+        },
+
+        // Perfis marcados ("@Nome"): `[{ usuarioId, nome }]`, como em `Postagem.mencoes`.
+        mencoes: {
+            type: DataTypes.JSONB,
+            allowNull: false,
+            defaultValue: []
         }
     },
     {
-        tableName: "comentarios",
+        tableName: "comentarios",
     }
 );
 

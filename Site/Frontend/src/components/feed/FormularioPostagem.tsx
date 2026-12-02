@@ -9,12 +9,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { CampoDeArquivoOculto } from "@/components/ui/campo-de-arquivo-oculto";
 import { DitadoParaCampo } from "@/components/acessibilidade/DitadoParaCampo";
 import { iniciaisDoNome } from "@/utils/formatacao";
 import { useSessao } from "@/hooks/useSessao";
 import { urlArquivo } from "@/utils/arquivos";
+import { mencoesPresentes } from "@/lib/mencoes";
+import type { Mencao } from "@/types";
+import { CampoComMencoes } from "./CampoComMencoes";
 import { CampoDescricaoImagem } from "./CampoDescricaoImagem";
 import { imagensSemDescricao } from "./imagensSemDescricao";
 import { useCriarPostagem } from "./hooks";
@@ -35,6 +37,8 @@ export function FormularioPostagem() {
   const { t } = useIdioma();
   const { usuario } = useSessao();
   const [conteudo, setConteudo] = useState("");
+  // Perfis marcados com "@Nome" no texto (ver CampoComMencoes).
+  const [mencoes, setMencoes] = useState<Mencao[]>([]);
   const [anexos, setAnexos] = useState<File[]>([]);
   // Uma descrição por anexo, no mesmo índice: nunca gerada automaticamente,
   // sempre em branco até o usuário escrever (ver PostagemAnexo.descricao).
@@ -101,10 +105,11 @@ export function FormularioPostagem() {
     }
 
     criar.mutate(
-      { conteudo: conteudo.trim(), anexos, descricoesAnexos: descricoes },
+      { conteudo: conteudo.trim(), anexos, descricoesAnexos: descricoes, mencoes: mencoesPresentes(conteudo, mencoes) },
       {
         onSuccess: () => {
           setConteudo("");
+          setMencoes([]);
           setAnexos([]);
           setDescricoes([]);
           setDecorativas([]);
@@ -129,12 +134,14 @@ export function FormularioPostagem() {
               <label htmlFor="novo-post" className="sr-only">
                 {t("formPost.rotulo")}
               </label>
-              <Textarea
+              <CampoComMencoes
                 id="novo-post"
                 placeholder={t("formPost.placeholder")}
                 value={conteudo}
                 maxLength={LIMITE_CARACTERES}
-                onChange={(e) => setConteudo(e.target.value)}
+                onChange={setConteudo}
+                mencoes={mencoes}
+                onMencoesChange={setMencoes}
                 className="min-h-12 resize-none"
                 aria-describedby="contador-caracteres"
               />

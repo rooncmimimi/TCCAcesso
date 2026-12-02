@@ -41,8 +41,8 @@ class ComentarioService {
         return montarResposta("comentarios", rows, count, pagina, limite);
     }
 
-    async criar(postagemId, comentario, solicitante, comentarioPaiId = null) {
-        return PostagemService.comentar(postagemId, comentario, solicitante, comentarioPaiId);
+    async criar(postagemId, comentario, solicitante, comentarioPaiId = null, mencoes = undefined) {
+        return PostagemService.comentar(postagemId, comentario, solicitante, comentarioPaiId, mencoes);
     }
 
     async responder(comentarioPaiId, comentario, solicitante) {

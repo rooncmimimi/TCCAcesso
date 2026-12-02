@@ -13,5 +13,7 @@ export const validarCriacaoComentario = [
     body("comentarioPaiId")
         .optional({ values: "falsy" })
         .isUUID()
-        .withMessage("Comentário respondido inválido.")
+        .withMessage("Comentário respondido inválido."),
+
+    body("mencoes").optional({ values: "falsy" }).isArray({ max: 10 })
 ];

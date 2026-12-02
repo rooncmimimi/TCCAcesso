@@ -26,7 +26,8 @@ class ComentarioController {
                 req.params.postagemId,
                 req.body.comentario,
                 req.user,
-                req.body.comentarioPaiId || null
+                req.body.comentarioPaiId || null,
+                req.body.mencoes
             );
 
             return res.status(201).json({ sucesso: true, comentario });

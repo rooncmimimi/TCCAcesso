@@ -17,14 +17,16 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { iniciaisDoNome } from "@/utils/formatacao";
+import { mencoesPresentes } from "@/lib/mencoes";
 import { useSessao } from "@/hooks/useSessao";
 import { urlArquivo } from "@/utils/arquivos";
 import { formatarTempoRelativo } from "@/utils/formatacao";
-import type { ComentarioCompleto } from "@/types";
+import type { ComentarioCompleto, Mencao } from "@/types";
 import { LinkAutor } from "@/components/perfil/LinkAutor";
 import { DenunciarDialog } from "@/components/moderacao/DenunciarDialog";
+import { CampoComMencoes } from "./CampoComMencoes";
+import { TextoComMencoes } from "./TextoComMencoes";
 import { useComentarios, useCriarComentario, useRemoverComentario } from "./hooks";
 
 function LinhaComentario({
@@ -67,7 +69,14 @@ function LinhaComentario({
                 {nomeDoAutor}
               </LinkAutor>
             </p>
-            <p className="text-sm leading-relaxed">{traducao.texto("comentario")}</p>
+            <p className="text-sm leading-relaxed">
+              {/* Traduzido, o nome marcado pode ter mudado: aí mostra o texto traduzido como veio. */}
+              {traducao.texto("comentario") === comentario.comentario ? (
+                <TextoComMencoes texto={comentario.comentario} mencoes={comentario.mencoes} />
+              ) : (
+                traducao.texto("comentario")
+              )}
+            </p>
           </div>
           {comentario.comentario.trim() && <ControleDeTraducao traducao={traducao} conteudo="comentario" className="px-1" />}
           <div className="mt-1 flex items-center gap-3 px-1 text-xs text-muted-foreground">
@@ -153,16 +162,18 @@ export function SecaoComentarios({ postagemId }: { postagemId: string }) {
   const { data, isLoading, isError } = useComentarios(postagemId);
   const criar = useCriarComentario(postagemId);
   const [texto, setTexto] = useState("");
+  const [mencoes, setMencoes] = useState<Mencao[]>([]);
   const [respondendoA, setRespondendoA] = useState<ComentarioCompleto | null>(null);
 
   function aoEnviar(evento: React.FormEvent) {
     evento.preventDefault();
     if (!texto.trim()) return;
     criar.mutate(
-      { comentario: texto.trim(), comentarioPaiId: respondendoA?.id ?? null },
+      { comentario: texto.trim(), comentarioPaiId: respondendoA?.id ?? null, mencoes: mencoesPresentes(texto, mencoes) },
       {
         onSuccess: () => {
           setTexto("");
+          setMencoes([]);
           setRespondendoA(null);
         },
       },
@@ -194,10 +205,12 @@ export function SecaoComentarios({ postagemId }: { postagemId: string }) {
           <label htmlFor={`comentario-${postagemId}`} className="sr-only">
             {t("comentario.escreva")}
           </label>
-          <Textarea
+          <CampoComMencoes
             id={`comentario-${postagemId}`}
             value={texto}
-            onChange={(e) => setTexto(e.target.value)}
+            onChange={setTexto}
+            mencoes={mencoes}
+            onMencoesChange={setMencoes}
             placeholder={t("comentario.placeholder")}
             className="min-h-10 resize-none"
           />

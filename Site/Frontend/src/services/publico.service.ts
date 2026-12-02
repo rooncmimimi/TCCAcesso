@@ -79,6 +79,21 @@ export const buscaService = {
     });
     return data;
   },
+
+  /** Perfis para marcar com "@" numa publicação ou comentário (até 6, só campos públicos). */
+  async perfisParaMarcar(termo: string): Promise<PerfilParaMarcar[]> {
+    const { data } = await clienteApi.get<{ perfis: PerfilParaMarcar[] }>("/busca/mencoes", { params: { q: termo } });
+    return data.perfis;
+  },
 };
+
+export interface PerfilParaMarcar {
+  id: string;
+  nome: string;
+  fotoPerfil?: string | null;
+  tipoUsuario: string;
+  /** Setor da empresa ou título profissional da pessoa, para distinguir nomes parecidos. */
+  detalhe?: string | null;
+}
 
 export default publicoService;

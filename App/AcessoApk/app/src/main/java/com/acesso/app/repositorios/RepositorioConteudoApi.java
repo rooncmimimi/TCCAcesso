@@ -3,8 +3,11 @@ package com.acesso.app.repositorios;
 import android.content.Context;
 
 import com.acesso.app.modelos.Candidatura;
+import com.acesso.app.modelos.EscolhaDeCompartilhamento;
 import com.acesso.app.modelos.ItemBusca;
+import com.acesso.app.modelos.OpcoesDeCompartilhamento;
 import com.acesso.app.modelos.PerfilConta;
+import com.acesso.app.modelos.PreviaDaCandidatura;
 import com.acesso.app.modelos.Publicacao;
 import com.acesso.app.modelos.ResumoEmpresa;
 import com.acesso.app.modelos.SessaoUsuario;
@@ -212,6 +215,41 @@ public class RepositorioConteudoApi implements RepositorioConteudo {
             return;
         }
         JsonObject corpo = LeitoresConteudoApi.corpoCandidatura(mensagem);
+        executor.executarComSessao(
+                token -> requisicoes.post("vagas/" + vagaId + "/candidaturas", token, corpo), retorno, json -> null);
+    }
+
+    /** GET /api/minha-acessibilidade */
+    @Override
+    public void obterOpcoesDeCompartilhamento(SessaoUsuario sessao, RetornoRepositorio<OpcoesDeCompartilhamento> retorno) {
+        if (!estaConfigurada(retorno)) {
+            return;
+        }
+        executor.executarComSessao(
+                token -> requisicoes.get("minha-acessibilidade", token), retorno, LeitoresCandidaturaApi::opcoes);
+    }
+
+    /** POST /api/vagas/:vagaId/candidaturas/previa { compartilhar } */
+    @Override
+    public void previaDaCandidatura(SessaoUsuario sessao, String vagaId, EscolhaDeCompartilhamento escolha,
+                                    RetornoRepositorio<PreviaDaCandidatura> retorno) {
+        if (!estaConfigurada(retorno) || !idValido(vagaId, retorno)) {
+            return;
+        }
+        JsonObject corpo = LeitoresCandidaturaApi.corpoDaPrevia(escolha);
+        executor.executarComSessao(
+                token -> requisicoes.post("vagas/" + vagaId + "/candidaturas/previa", token, corpo),
+                retorno, LeitoresCandidaturaApi::previa);
+    }
+
+    /** POST /api/vagas/:vagaId/candidaturas { mensagem?, compartilhar?, aceita? } */
+    @Override
+    public void candidatar(SessaoUsuario sessao, String vagaId, String mensagem, EscolhaDeCompartilhamento escolha,
+                           boolean aceita, RetornoRepositorio<Void> retorno) {
+        if (!estaConfigurada(retorno) || !idValido(vagaId, retorno)) {
+            return;
+        }
+        JsonObject corpo = LeitoresCandidaturaApi.corpoDaCandidatura(mensagem, escolha, aceita);
         executor.executarComSessao(
                 token -> requisicoes.post("vagas/" + vagaId + "/candidaturas", token, corpo), retorno, json -> null);
     }

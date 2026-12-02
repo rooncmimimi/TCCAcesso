@@ -62,6 +62,7 @@ import { Route as ConfiguracoesSenhaRouteImport } from './routes/configuracoes/s
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardCandidatoRouteImport } from './routes/dashboard/candidato'
 import { Route as DashboardEmpresaRouteImport } from './routes/dashboard/empresa'
+import { Route as HashtagTagRouteImport } from './routes/hashtag.$tag'
 import { Route as PerfilIndexRouteImport } from './routes/perfil.index'
 import { Route as PerfilUsuarioIdRouteImport } from './routes/perfil.$usuarioId'
 import { Route as PostagemPostagemIdRouteImport } from './routes/postagem.$postagemId'
@@ -340,6 +341,11 @@ const DashboardEmpresaRoute = DashboardEmpresaRouteImport.update({
   path: '/empresa',
   getParentRoute: () => DashboardRoute,
 } as any)
+const HashtagTagRoute = HashtagTagRouteImport.update({
+  id: '/hashtag/$tag',
+  path: '/hashtag/$tag',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerfilIndexRoute = PerfilIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -432,6 +438,7 @@ export interface FileRoutesByFullPath {
   '/configuracoes/senha': typeof ConfiguracoesSenhaRoute
   '/dashboard/candidato': typeof DashboardCandidatoRoute
   '/dashboard/empresa': typeof DashboardEmpresaRoute
+  '/hashtag/$tag': typeof HashtagTagRoute
   '/perfil/$usuarioId': typeof PerfilUsuarioIdRoute
   '/postagem/$postagemId': typeof PostagemPostagemIdRoute
   '/vaga/$vagaId': typeof VagaVagaIdRoute
@@ -490,6 +497,7 @@ export interface FileRoutesByTo {
   '/configuracoes/senha': typeof ConfiguracoesSenhaRoute
   '/dashboard/candidato': typeof DashboardCandidatoRoute
   '/dashboard/empresa': typeof DashboardEmpresaRoute
+  '/hashtag/$tag': typeof HashtagTagRoute
   '/perfil/$usuarioId': typeof PerfilUsuarioIdRoute
   '/postagem/$postagemId': typeof PostagemPostagemIdRoute
   '/vaga/$vagaId': typeof VagaVagaIdRoute
@@ -554,6 +562,7 @@ export interface FileRoutesById {
   '/configuracoes/senha': typeof ConfiguracoesSenhaRoute
   '/dashboard/candidato': typeof DashboardCandidatoRoute
   '/dashboard/empresa': typeof DashboardEmpresaRoute
+  '/hashtag/$tag': typeof HashtagTagRoute
   '/perfil/$usuarioId': typeof PerfilUsuarioIdRoute
   '/postagem/$postagemId': typeof PostagemPostagemIdRoute
   '/vaga/$vagaId': typeof VagaVagaIdRoute
@@ -619,6 +628,7 @@ export interface FileRouteTypes {
     | '/configuracoes/senha'
     | '/dashboard/candidato'
     | '/dashboard/empresa'
+    | '/hashtag/$tag'
     | '/perfil/$usuarioId'
     | '/postagem/$postagemId'
     | '/vaga/$vagaId'
@@ -677,6 +687,7 @@ export interface FileRouteTypes {
     | '/configuracoes/senha'
     | '/dashboard/candidato'
     | '/dashboard/empresa'
+    | '/hashtag/$tag'
     | '/perfil/$usuarioId'
     | '/postagem/$postagemId'
     | '/vaga/$vagaId'
@@ -740,6 +751,7 @@ export interface FileRouteTypes {
     | '/configuracoes/senha'
     | '/dashboard/candidato'
     | '/dashboard/empresa'
+    | '/hashtag/$tag'
     | '/perfil/$usuarioId'
     | '/postagem/$postagemId'
     | '/vaga/$vagaId'
@@ -795,6 +807,7 @@ export interface RootRouteChildren {
   ConfiguracoesPrivacidadeRoute: typeof ConfiguracoesPrivacidadeRoute
   ConfiguracoesSegurancaRoute: typeof ConfiguracoesSegurancaRoute
   ConfiguracoesSenhaRoute: typeof ConfiguracoesSenhaRoute
+  HashtagTagRoute: typeof HashtagTagRoute
   PostagemPostagemIdRoute: typeof PostagemPostagemIdRoute
   VagaVagaIdRoute: typeof VagaVagaIdRoute
   CadastroIndexRoute: typeof CadastroIndexRoute
@@ -1174,6 +1187,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardEmpresaRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/hashtag/$tag': {
+      id: '/hashtag/$tag'
+      path: '/hashtag/$tag'
+      fullPath: '/hashtag/$tag'
+      preLoaderRoute: typeof HashtagTagRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/perfil/': {
       id: '/perfil/'
       path: '/'
@@ -1355,6 +1375,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConfiguracoesPrivacidadeRoute: ConfiguracoesPrivacidadeRoute,
   ConfiguracoesSegurancaRoute: ConfiguracoesSegurancaRoute,
   ConfiguracoesSenhaRoute: ConfiguracoesSenhaRoute,
+  HashtagTagRoute: HashtagTagRoute,
   PostagemPostagemIdRoute: PostagemPostagemIdRoute,
   VagaVagaIdRoute: VagaVagaIdRoute,
   CadastroIndexRoute: CadastroIndexRoute,

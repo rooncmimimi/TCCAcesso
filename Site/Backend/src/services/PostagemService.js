@@ -1,4 +1,4 @@
-import { Op } from "sequelize";
+import { Op, fn, col, where as sqlWhere } from "sequelize";
 
 import sequelize from "../config/bancoDeDados.js";
 import env from "../config/env.js";
@@ -20,6 +20,7 @@ import SeguidorService from "./SeguidorService.js";
 import BloqueioService from "./BloqueioService.js";
 import ArmazenamentoService from "./ArmazenamentoService.js";
 import MencaoService from "./MencaoService.js";
+import { padraoDeHashtag } from "../utils/hashtag.js";
 import { emitirFeed } from "../realtime/socket.js";
 import { urlPublica, tipoDoArquivo } from "../middlewares/uploadMiddleware.js";
 import { gerarUrlAssinada, gerarUrlsAssinadas } from "../utils/supabaseStorage.js";
@@ -370,6 +371,18 @@ class PostagemService {
             where.conteudo = {
                 [Op.iLike]: `%${String(query.q).slice(0, 120)}%`
             };
+        }
+
+        // Publicações com a hashtag: a palavra inteira ("#Vagas" não pega "#VagasPCD"), sem
+        // diferenciar maiúsculas nem acentos. A tag só tem letras, números e "_" depois de normalizada,
+        // então entra no padrão sem escape.
+        const padraoHashtag = padraoDeHashtag(query.hashtag);
+
+        if (padraoHashtag) {
+            where[Op.and] = [
+                ...(where[Op.and] ?? []),
+                sqlWhere(fn("acesso_normalizar", col("Postagem.conteudo")), { [Op.regexp]: padraoHashtag })
+            ];
         }
 
         const { rows, count } = await Postagem.findAndCountAll({

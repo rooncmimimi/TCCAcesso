@@ -1317,4 +1317,7 @@ export const ES: Record<string, string> = {
   "Nenhum perfil encontrado.": "No se encontraron perfiles.",
   "Perfis para marcar": "Perfiles para etiquetar",
   "Pessoa": "Persona",
+  "1 publicação": "1 publicación",
+  "{0} publicações": "{0} publicaciones",
+  "Nenhuma publicação com esta hashtag.": "Ninguna publicación con este hashtag.",
 };

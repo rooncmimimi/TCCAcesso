@@ -58,6 +58,28 @@ final class LeitoresSocialApi {
         return comentarios;
     }
 
+    /** Corpo de POST /traducoes: {@code { textos: [...], origem, destino }}. */
+    static JsonObject corpoDeTraducao(List<String> textos, String origem, String destino) {
+        JsonObject corpo = new JsonObject();
+        com.google.gson.JsonArray lista = new com.google.gson.JsonArray();
+        for (String texto : textos) {
+            lista.add(texto);
+        }
+        corpo.add("textos", lista);
+        corpo.addProperty("origem", origem);
+        corpo.addProperty("destino", destino);
+        return corpo;
+    }
+
+    /** {@code { textos: [...] }} de POST /traducoes, na ordem pedida; item que não é texto vira {@code null}. */
+    static List<String> textosTraduzidos(JsonObject json) {
+        List<String> textos = new ArrayList<>();
+        for (JsonElement item : lista(json, "textos")) {
+            textos.add(item.isJsonPrimitive() ? item.getAsString() : null);
+        }
+        return textos;
+    }
+
     /** {@code { perfis: [{ id, nome, fotoPerfil, tipoUsuario, detalhe }] }} de GET /busca/mencoes. */
     static List<com.acesso.app.modelos.PerfilParaMarcar> perfisParaMarcar(JsonObject json) {
         List<com.acesso.app.modelos.PerfilParaMarcar> perfis = new ArrayList<>();

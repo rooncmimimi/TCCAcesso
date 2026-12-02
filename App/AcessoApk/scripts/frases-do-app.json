@@ -64,6 +64,11 @@
   ["Esta forma de login não confirma o e-mail por código.", "This sign-in method does not confirm the email by code.", "Este método de inicio de sesión no confirma el correo por código."],
   ["A prévia depende da API do ACESSO.", "The preview depends on the ACESSO API.", "La vista previa depende de la API de ACESSO."],
 
+  ["Digite pelo menos {0} letras para pesquisar.", "Type at least {0} letters to search.", "Escribe al menos {0} letras para buscar."],
+  ["Este link de recuperação é inválido ou expirou. Peça um novo link.", "This recovery link is invalid or has expired. Ask for a new link.", "Este enlace de recuperación no es válido o venció. Pide un enlace nuevo."],
+  ["Confirme seu e-mail antes de entrar. Procure a mensagem do ACESSO na sua caixa de entrada e no spam.", "Confirm your email before signing in. Look for the ACESSO message in your inbox and in spam.", "Confirma tu correo antes de iniciar sesión. Busca el mensaje de ACESSO en tu bandeja de entrada y en spam."],
+  ["Não foi possível ler a imagem escolhida.", "The chosen image could not be read.", "No fue posible leer la imagen elegida."],
+
   ["agora mesmo", "just now", "ahora mismo"],
   ["ontem", "yesterday", "ayer"],
   ["há {0} minuto", "{0} minute ago", "hace {0} minuto"],

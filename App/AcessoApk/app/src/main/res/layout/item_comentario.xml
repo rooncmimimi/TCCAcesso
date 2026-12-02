@@ -73,6 +73,15 @@
                     android:layout_marginTop="6dp"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="@color/acesso_texto" />
+
+                <Button
+                    android:id="@+id/botaoTraduzir"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/traduzir_botao"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <LinearLayout

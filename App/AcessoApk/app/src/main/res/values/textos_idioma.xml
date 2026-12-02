@@ -8,4 +8,10 @@
     <string name="idioma_ingles" translatable="false">English</string>
     <string name="idioma_espanhol" translatable="false">Español</string>
     <string name="idioma_botao_login">Idioma: português · English · Español</string>
+
+    <!-- Tradução do conteúdo escrito por outras pessoas (publicações e comentários) -->
+    <string name="traduzir_botao">Traduzir</string>
+    <string name="traduzir_original">Ver original</string>
+    <string name="traduzir_carregando">Traduzindo…</string>
+    <string name="traduzir_erro">Não foi possível traduzir agora.</string>
 </resources>

@@ -53,6 +53,15 @@ public interface RepositorioConteudo {
         publicar(sessao, publicacao.conteudo, retorno);
     }
 
+    /**
+     * POST /api/traducoes { textos, origem, destino }: traduz conteúdo público (publicação, comentário) pelo servidor,
+     * na mesma ordem. Sem integração, devolve os textos como estão.
+     */
+    default void traduzir(SessaoUsuario sessao, List<String> textos, String origem, String destino,
+                          RetornoRepositorio<List<String>> retorno) {
+        retorno.aoConcluir(textos);
+    }
+
     /** GET /api/busca/mencoes?q=: até 6 perfis para marcar com "@". */
     default void perfisParaMarcar(SessaoUsuario sessao, String termo, RetornoRepositorio<List<PerfilParaMarcar>> retorno) {
         retorno.aoConcluir(new java.util.ArrayList<>());

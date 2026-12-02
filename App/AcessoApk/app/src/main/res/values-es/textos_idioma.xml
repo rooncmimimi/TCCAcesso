@@ -4,4 +4,9 @@
     <string name="idioma_item_menu">Idioma</string>
     <string name="idioma_do_aparelho">Seguir el idioma del dispositivo</string>
     <string name="idioma_botao_login">Idioma: português · English · Español</string>
+
+    <string name="traduzir_botao">Traducir</string>
+    <string name="traduzir_original">Ver original</string>
+    <string name="traduzir_carregando">Traduciendo…</string>
+    <string name="traduzir_erro">No fue posible traducir ahora.</string>
 </resources>

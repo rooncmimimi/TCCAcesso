@@ -17,7 +17,10 @@ import com.acesso.app.utilitarios.ExibidorImagens;
 import com.acesso.app.utilitarios.ExibidorImagem;
 import com.acesso.app.utilitarios.MargensSistema;
 import com.acesso.app.utilitarios.Rotulos;
+import com.acesso.app.repositorios.FabricaRepositorios;
+import com.acesso.app.utilitarios.GerenciadorSessao;
 import com.acesso.app.utilitarios.TextoComLinks;
+import com.acesso.app.utilitarios.TraducaoDeConteudo;
 import com.acesso.app.viewmodels.ViewModelHashtag;
 
 import java.util.List;
@@ -83,6 +86,8 @@ public class TelaHashtag extends TelaAutenticada {
                 TextoComLinks.aplicar(item.textoConteudo, publicacao.conteudo, publicacao.mencoes);
             }
             item.textoInteracoes.setText(getString(R.string.publicacao_contagem, publicacao.curtidas, publicacao.comentarios));
+            TraducaoDeConteudo.ligar(item.botaoTraduzir, item.textoConteudo, publicacao.conteudo, publicacao.mencoes,
+                    FabricaRepositorios.conteudo(this), new GerenciadorSessao(this).obter());
             ExibidorImagens.mostrar(this, item.listaImagens, publicacao.anexos);
             if (publicacao.autorId != null) {
                 item.linhaAutor.setOnClickListener(v -> TelaPerfilUsuario.abrir(this, publicacao.autorId));

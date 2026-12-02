@@ -102,6 +102,16 @@
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="@color/acesso_texto" />
 
+        <!-- Só aparece quando o app não está em português: traduz o texto pelo servidor e volta ao original -->
+        <Button
+            android:id="@+id/botaoTraduzir"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/traduzir_botao"
+            android:visibility="gone" />
+
         <!-- Imagens anexadas: cada uma com o texto alternativo escrito por quem publicou -->
         <LinearLayout
             android:id="@+id/listaImagens"

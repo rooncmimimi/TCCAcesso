@@ -62,6 +62,38 @@ public final class Rotulos {
         }
     }
 
+    /** Texto de uma adaptação profissional (chave do catálogo do servidor); 0 se a chave não for conhecida. */
+    @StringRes
+    public static int adaptacao(String chave) {
+        if (chave == null) {
+            return 0;
+        }
+        switch (chave) {
+            case "instrucoes_escritas": return R.string.adaptacao_instrucoes_escritas;
+            case "interprete_libras": return R.string.adaptacao_interprete_libras;
+            case "legendas": return R.string.adaptacao_legendas;
+            case "comunicacao_alternativa": return R.string.adaptacao_comunicacao_alternativa;
+            case "ambiente_silencioso": return R.string.adaptacao_ambiente_silencioso;
+            case "iluminacao_ajustavel": return R.string.adaptacao_iluminacao_ajustavel;
+            case "acessibilidade_fisica": return R.string.adaptacao_acessibilidade_fisica;
+            case "pausas": return R.string.adaptacao_pausas;
+            case "modalidade_flexivel": return R.string.adaptacao_modalidade_flexivel;
+            case "instrucoes_por_etapas": return R.string.adaptacao_instrucoes_por_etapas;
+            case "exemplos_praticos": return R.string.adaptacao_exemplos_praticos;
+            case "tempo_adicional": return R.string.adaptacao_tempo_adicional;
+            case "orientacoes_objetivas": return R.string.adaptacao_orientacoes_objetivas;
+            case "leitor_de_tela": return R.string.adaptacao_leitor_de_tela;
+            case "ampliacao_de_tela": return R.string.adaptacao_ampliacao_de_tela;
+            case "teclado_adaptado": return R.string.adaptacao_teclado_adaptado;
+            case "acionamento_alternativo": return R.string.adaptacao_acionamento_alternativo;
+            case "entrevista_por_video": return R.string.adaptacao_entrevista_por_video;
+            case "entrevista_por_texto": return R.string.adaptacao_entrevista_por_texto;
+            case "perguntas_antecipadas": return R.string.adaptacao_perguntas_antecipadas;
+            case "local_acessivel": return R.string.adaptacao_local_acessivel;
+            default: return 0;
+        }
+    }
+
     /**
      * Situação de uma candidatura (STATUS_CANDIDATURA do backend). Separado de {@link #de}, porque
      * "aprovada" e "pendente" também são situações de empresa, com outro texto.

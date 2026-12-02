@@ -3,9 +3,7 @@ package com.acesso.app.telas;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.InputFilter;
 import android.view.View;
-import android.widget.LinearLayout;
 
 import androidx.lifecycle.ViewModelProvider;
 
@@ -21,9 +19,6 @@ import com.acesso.app.utilitarios.MensagemStatus;
 import com.acesso.app.utilitarios.Rotulos;
 import com.acesso.app.viewmodels.EstadoConteudo;
 import com.acesso.app.viewmodels.ViewModelVaga;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +31,6 @@ import java.util.List;
 public class TelaVaga extends TelaAutenticada {
 
     private static final String EXTRA_VAGA_ID = "vaga_id";
-    private static final int LIMITE_APRESENTACAO = 2000;
 
     private TelaVagaBinding componentes;
     private ViewModelVaga viewModel;
@@ -153,32 +147,11 @@ public class TelaVaga extends TelaAutenticada {
         }
     }
 
-    /** Como no site: apresentação opcional (até 2000 caracteres) antes de enviar. */
+    /**
+     * Como no site: apresentação opcional (até 2000 caracteres) e, se a pessoa quiser, o que compartilhar sobre
+     * acessibilidade, com a prévia do que a empresa receberia (ver {@link DialogoCandidatura}).
+     */
     private void confirmarCandidatura() {
-        TextInputLayout campo = new TextInputLayout(this);
-        campo.setHint(R.string.vaga_candidatura_mensagem);
-        campo.setCounterEnabled(true);
-        campo.setCounterMaxLength(LIMITE_APRESENTACAO);
-        TextInputEditText entrada = new TextInputEditText(campo.getContext());
-        entrada.setMinLines(3);
-        entrada.setMaxLines(6);
-        entrada.setFilters(new InputFilter[]{new InputFilter.LengthFilter(LIMITE_APRESENTACAO)});
-        campo.addView(entrada, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        int margem = getResources().getDimensionPixelSize(R.dimen.margem_tela);
-        LinearLayout recipiente = new LinearLayout(this);
-        recipiente.setPadding(margem, margem / 2, margem, 0);
-        recipiente.addView(campo, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.vaga_candidatura_dialogo_titulo)
-                .setMessage(R.string.vaga_candidatura_dialogo_texto)
-                .setView(recipiente)
-                .setNegativeButton(R.string.cancelar, null)
-                .setPositiveButton(R.string.vaga_candidatura_confirmar, (dialogo, botao) ->
-                        viewModel.candidatar(String.valueOf(entrada.getText()).trim(),
-                                getString(R.string.vaga_candidatura_sucesso)))
-                .show();
+        DialogoCandidatura.mostrar(this, viewModel);
     }
 }

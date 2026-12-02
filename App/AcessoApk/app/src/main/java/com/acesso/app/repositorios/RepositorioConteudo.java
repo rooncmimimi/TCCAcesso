@@ -1,8 +1,11 @@
 package com.acesso.app.repositorios;
 
 import com.acesso.app.modelos.Candidatura;
+import com.acesso.app.modelos.EscolhaDeCompartilhamento;
 import com.acesso.app.modelos.ItemBusca;
+import com.acesso.app.modelos.OpcoesDeCompartilhamento;
 import com.acesso.app.modelos.PerfilConta;
+import com.acesso.app.modelos.PreviaDaCandidatura;
 import com.acesso.app.modelos.Publicacao;
 import com.acesso.app.modelos.ResumoEmpresa;
 import com.acesso.app.modelos.SessaoUsuario;
@@ -55,6 +58,29 @@ public interface RepositorioConteudo {
 
     /** POST /api/vagas/:vagaId/candidaturas { mensagem? } (só pessoa candidata; a API recusa repetida com 409). */
     void candidatar(SessaoUsuario sessao, String vagaId, String mensagem, RetornoRepositorio<Void> retorno);
+
+    /**
+     * GET /api/minha-acessibilidade: o que a pessoa registrou no site e pode escolher compartilhar na candidatura.
+     * Sem integração (demonstração), não há nada a compartilhar.
+     */
+    default void obterOpcoesDeCompartilhamento(SessaoUsuario sessao, RetornoRepositorio<OpcoesDeCompartilhamento> retorno) {
+        retorno.aoConcluir(new OpcoesDeCompartilhamento());
+    }
+
+    /** POST /api/vagas/:vagaId/candidaturas/previa { compartilhar }: o que a empresa receberia; não envia nada. */
+    default void previaDaCandidatura(SessaoUsuario sessao, String vagaId, EscolhaDeCompartilhamento escolha,
+                                     RetornoRepositorio<PreviaDaCandidatura> retorno) {
+        retorno.aoFalhar("A prévia depende da API do ACESSO.");
+    }
+
+    /**
+     * POST /api/vagas/:vagaId/candidaturas { mensagem?, compartilhar?, aceita? }. Sem escolha de compartilhamento
+     * é a candidatura de sempre.
+     */
+    default void candidatar(SessaoUsuario sessao, String vagaId, String mensagem, EscolhaDeCompartilhamento escolha,
+                            boolean aceita, RetornoRepositorio<Void> retorno) {
+        candidatar(sessao, vagaId, mensagem, retorno);
+    }
 
     /** GET /api/candidaturas/minhas */
     void listarCandidaturas(SessaoUsuario sessao, RetornoRepositorio<List<Candidatura>> retorno);

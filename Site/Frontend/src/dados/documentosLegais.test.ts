@@ -19,6 +19,15 @@ describe("versão dos documentos", () => {
     expect(config).toContain("VERSOES_DE_DOCUMENTOS_CONHECIDAS = [");
   });
 
+  it("é a mesma que o app Android envia no cadastro (App/AcessoApk/app/build.gradle, VERSAO_TERMOS)", () => {
+    // Sem ela o servidor recusa o cadastro (422 em `termosVersao`); com outra, o app registraria que a pessoa
+    // aceitou um texto diferente do que o Site publica. Ao mudar a versão, mude também o app.
+    const gradle = readFileSync(resolve(__dirname, "../../../../App/AcessoApk/app/build.gradle"), "utf8");
+    const doApp = gradle.match(/VERSAO_TERMOS',\s*'"([^"]+)"'/)?.[1];
+
+    expect(doApp).toBe(VERSAO_DOCUMENTOS);
+  });
+
   it("cabe no campo do banco (varchar 20) e tem o formato AAAA-MM-DD", () => {
     expect(VERSAO_DOCUMENTOS).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(VERSAO_DOCUMENTOS.length).toBeLessThanOrEqual(20);

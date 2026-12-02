@@ -38,6 +38,23 @@
                 android:text="@string/termos_texto"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="@color/acesso_texto" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botaoAbrirTermos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:minHeight="48dp"
+                android:text="@string/termos_abrir_termos" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botaoAbrirPrivacidade"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                android:text="@string/termos_abrir_privacidade" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

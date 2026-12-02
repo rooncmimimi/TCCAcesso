@@ -29,4 +29,9 @@ public class DadosCadastroPessoa {
     /** Formato aaaa-mm-dd. */
     public String dataNascimentoIso;
     public boolean aceitouTermos;
+    /**
+     * Versão dos Termos de Uso e do Aviso de Privacidade que a pessoa aceitou (BuildConfig.VERSAO_TERMOS).
+     * A API recusa o cadastro sem ela: é o que prova qual texto foi aceito.
+     */
+    public String termosVersao;
 }

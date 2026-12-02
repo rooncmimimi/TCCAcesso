@@ -109,6 +109,8 @@ public class RepositorioAutenticacaoApi implements RepositorioAutenticacao {
         corpo.addProperty("dataNascimento", dados.dataNascimentoIso);
         corpo.addProperty("cidade", dados.cidade);
         corpo.addProperty("estado", dados.estado);
+        // A API recusa o cadastro sem a versão dos documentos legais que a pessoa aceitou.
+        corpo.addProperty("termosVersao", dados.termosVersao);
         return corpo;
     }
 
@@ -154,6 +156,8 @@ public class RepositorioAutenticacaoApi implements RepositorioAutenticacao {
         adicionarSePreenchido(corpo, "estado", dados.estado);
         adicionarSePreenchido(corpo, "endereco", dados.endereco);
         adicionarSePreenchido(corpo, "cep", dados.cep);
+        // A API recusa o cadastro sem a versão dos documentos legais que a pessoa aceitou.
+        corpo.addProperty("termosVersao", dados.termosVersao);
         return corpo;
     }
 

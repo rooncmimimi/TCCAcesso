@@ -3,7 +3,9 @@ package com.acesso.app.repositorios;
 import com.acesso.app.modelos.Candidatura;
 import com.acesso.app.modelos.EscolhaDeCompartilhamento;
 import com.acesso.app.modelos.ItemBusca;
+import com.acesso.app.modelos.NovaPublicacao;
 import com.acesso.app.modelos.OpcoesDeCompartilhamento;
+import com.acesso.app.modelos.PerfilParaMarcar;
 import com.acesso.app.modelos.PerfilConta;
 import com.acesso.app.modelos.PreviaDaCandidatura;
 import com.acesso.app.modelos.Publicacao;
@@ -24,6 +26,11 @@ public interface RepositorioConteudo {
     /** GET /api/postagens (feed paginado). */
     void listarPublicacoes(SessaoUsuario sessao, RetornoRepositorio<List<Publicacao>> retorno);
 
+    /** GET /api/postagens?hashtag=tag: as publicações que usam a hashtag (palavra inteira, sem diferenciar caixa nem acento). */
+    default void listarPublicacoesDaHashtag(SessaoUsuario sessao, String tag, RetornoRepositorio<List<Publicacao>> retorno) {
+        retorno.aoConcluir(new java.util.ArrayList<>());
+    }
+
     /** GET /api/vagas?q=&modalidade=&publicoAlvo= (mesmos filtros da página de vagas do Site). */
     void listarVagas(SessaoUsuario sessao, String busca, String modalidade, String publicoAlvo,
                      RetornoRepositorio<List<Vaga>> retorno);
@@ -37,6 +44,19 @@ public interface RepositorioConteudo {
 
     /** POST /api/postagens { conteudo } */
     void publicar(SessaoUsuario sessao, String conteudo, RetornoRepositorio<Void> retorno);
+
+    /**
+     * POST /api/postagens (multipart): texto, fotos ou vídeos com a descrição de cada um e os perfis marcados.
+     * Sem integração, só o texto é aproveitado.
+     */
+    default void publicar(SessaoUsuario sessao, NovaPublicacao publicacao, RetornoRepositorio<Void> retorno) {
+        publicar(sessao, publicacao.conteudo, retorno);
+    }
+
+    /** GET /api/busca/mencoes?q=: até 6 perfis para marcar com "@". */
+    default void perfisParaMarcar(SessaoUsuario sessao, String termo, RetornoRepositorio<List<PerfilParaMarcar>> retorno) {
+        retorno.aoConcluir(new java.util.ArrayList<>());
+    }
 
     /** POST /api/vagas (só empresa aprovada) */
     void criarVaga(SessaoUsuario sessao, Vaga vaga, RetornoRepositorio<Void> retorno);

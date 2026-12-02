@@ -17,6 +17,8 @@ public class Publicacao {
     public boolean curtidoPorMim;
     public String fotoAutorUrl;
     public boolean editada;
+    /** Perfis marcados com "@Nome" no texto (viram link para o perfil). */
+    public java.util.List<Mencao> mencoes = new java.util.ArrayList<>();
     /** Imagens anexadas (outras mídias não aparecem no app). */
     public java.util.List<Anexo> anexos = new java.util.ArrayList<>();
 

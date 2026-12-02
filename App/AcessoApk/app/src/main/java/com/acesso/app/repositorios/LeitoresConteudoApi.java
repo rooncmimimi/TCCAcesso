@@ -128,6 +128,7 @@ final class LeitoresConteudoApi {
         publicacao.comentarios = inteiro(json, "totalComentarios");
         publicacao.curtidoPorMim = booleano(json, "curtidoPorMim");
         publicacao.editada = texto(json, "editadoEm") != null;
+        publicacao.mencoes = LeitoresSocialApi.mencoes(json);
         publicacao.anexos = LeitoresSocialApi.anexosDeImagem(json);
         JsonObject autor = objeto(json, "usuario");
         if (autor != null) {
@@ -540,6 +541,39 @@ final class LeitoresConteudoApi {
             corpo.add("recursosAcessibilidade", recursos);
         }
         return corpo;
+    }
+
+    /**
+     * Campos de texto do multipart de POST /postagens: {@code conteudo}, {@code descricoesAnexos} (JSON de strings,
+     * no índice de cada arquivo) e {@code mencoes} (JSON de {@code {usuarioId, nome}}). Só vão os que têm valor.
+     */
+    static java.util.Map<String, String> camposDaPublicacao(com.acesso.app.modelos.NovaPublicacao publicacao) {
+        java.util.Map<String, String> campos = new java.util.LinkedHashMap<>();
+        campos.put("conteudo", publicacao.conteudo == null ? "" : publicacao.conteudo.trim());
+        boolean algumaDescricao = false;
+        JsonArray descricoes = new JsonArray();
+        for (com.acesso.app.modelos.NovaPublicacao.Anexo anexo : publicacao.anexos) {
+            String descricao = anexo.descricao == null ? "" : anexo.descricao.trim();
+            if (descricao.length() > com.acesso.app.modelos.NovaPublicacao.LIMITE_DA_DESCRICAO) {
+                descricao = descricao.substring(0, com.acesso.app.modelos.NovaPublicacao.LIMITE_DA_DESCRICAO);
+            }
+            algumaDescricao |= !descricao.isEmpty();
+            descricoes.add(descricao);
+        }
+        if (algumaDescricao) {
+            campos.put("descricoesAnexos", descricoes.toString());
+        }
+        if (!publicacao.mencoes.isEmpty()) {
+            JsonArray mencoes = new JsonArray();
+            for (com.acesso.app.modelos.Mencao mencao : publicacao.mencoes) {
+                JsonObject item = new JsonObject();
+                item.addProperty("usuarioId", mencao.usuarioId);
+                item.addProperty("nome", mencao.nome);
+                mencoes.add(item);
+            }
+            campos.put("mencoes", mencoes.toString());
+        }
+        return campos;
     }
 
     /** Corpo de POST /postagens. */

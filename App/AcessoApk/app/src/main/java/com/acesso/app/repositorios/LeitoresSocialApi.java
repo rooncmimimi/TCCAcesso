@@ -58,12 +58,48 @@ final class LeitoresSocialApi {
         return comentarios;
     }
 
+    /** {@code { perfis: [{ id, nome, fotoPerfil, tipoUsuario, detalhe }] }} de GET /busca/mencoes. */
+    static List<com.acesso.app.modelos.PerfilParaMarcar> perfisParaMarcar(JsonObject json) {
+        List<com.acesso.app.modelos.PerfilParaMarcar> perfis = new ArrayList<>();
+        for (JsonElement item : lista(json, "perfis")) {
+            if (!item.isJsonObject()) {
+                continue;
+            }
+            com.acesso.app.modelos.PerfilParaMarcar perfil = new com.acesso.app.modelos.PerfilParaMarcar();
+            perfil.id = texto(item.getAsJsonObject(), "id");
+            perfil.nome = texto(item.getAsJsonObject(), "nome");
+            perfil.tipoUsuario = texto(item.getAsJsonObject(), "tipoUsuario");
+            perfil.detalhe = texto(item.getAsJsonObject(), "detalhe");
+            if (perfil.id != null && perfil.nome != null) {
+                perfis.add(perfil);
+            }
+        }
+        return perfis;
+    }
+
+    /** {@code mencoes: [{ usuarioId, nome }]} de uma publicação ou comentário; item incompleto é ignorado. */
+    static List<com.acesso.app.modelos.Mencao> mencoes(JsonObject json) {
+        List<com.acesso.app.modelos.Mencao> mencoes = new ArrayList<>();
+        for (JsonElement item : lista(json, "mencoes")) {
+            if (!item.isJsonObject()) {
+                continue;
+            }
+            String usuarioId = texto(item.getAsJsonObject(), "usuarioId");
+            String nome = texto(item.getAsJsonObject(), "nome");
+            if (usuarioId != null && nome != null && !nome.isEmpty()) {
+                mencoes.add(new com.acesso.app.modelos.Mencao(usuarioId, nome));
+            }
+        }
+        return mencoes;
+    }
+
     private static Comentario comentario(JsonObject json, long agora, boolean comRespostas) {
         Comentario comentario = new Comentario();
         comentario.id = texto(json, "id");
         comentario.texto = texto(json, "comentario");
         comentario.quando = LeitoresConteudoApi.TempoRelativo.formatar(texto(json, "criadoEm"), agora);
         comentario.editado = texto(json, "editadoEm") != null;
+        comentario.mencoes = mencoes(json);
         JsonObject autor = objeto(json, "usuario");
         comentario.autorId = autor != null ? texto(autor, "id") : texto(json, "usuarioId");
         if (autor != null) {

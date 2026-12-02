@@ -7,11 +7,13 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.acesso.app.modelos.NovaPublicacao;
 import com.acesso.app.modelos.Vaga;
 import com.acesso.app.repositorios.FabricaRepositorios;
 import com.acesso.app.repositorios.RepositorioConteudo;
 import com.acesso.app.repositorios.RetornoRepositorio;
 import com.acesso.app.utilitarios.GerenciadorSessao;
+import com.acesso.app.utilitarios.TrechosDeTexto;
 import com.acesso.app.utilitarios.Validador;
 
 import java.util.Collections;
@@ -71,11 +73,23 @@ public class ViewModelCriar extends AndroidViewModel {
     }
 
     public void publicar(String conteudo) {
+        NovaPublicacao publicacao = new NovaPublicacao();
+        publicacao.conteudo = conteudo == null ? "" : conteudo;
+        publicar(publicacao);
+    }
+
+    /**
+     * Publicação com fotos ou vídeos e marcações. Como no site, vale publicar só com anexo (sem texto); o texto, se
+     * houver, tem o limite de sempre. As marcações cujo "@Nome" saiu do texto são descartadas.
+     */
+    public void publicar(NovaPublicacao publicacao) {
         if (estaEnviando()) {
             return;
         }
+        String conteudo = publicacao.conteudo == null ? "" : publicacao.conteudo;
         Map<String, String> problemas = new LinkedHashMap<>();
-        String problema = Validador.validarPublicacao(conteudo);
+        boolean soComAnexo = Validador.estaVazio(conteudo) && !publicacao.anexos.isEmpty();
+        String problema = soComAnexo ? null : Validador.validarPublicacao(conteudo);
         if (problema != null) {
             problemas.put(CAMPO_CONTEUDO, problema);
         }
@@ -83,8 +97,10 @@ public class ViewModelCriar extends AndroidViewModel {
         if (!problemas.isEmpty()) {
             return;
         }
+        publicacao.conteudo = conteudo.trim();
+        publicacao.mencoes = TrechosDeTexto.mencoesPresentes(publicacao.conteudo, publicacao.mencoes);
         envio.setValue(EstadoConteudo.carregando());
-        repositorio.publicar(gerenciadorSessao.obter(), conteudo.trim(), retornoEnvio());
+        repositorio.publicar(gerenciadorSessao.obter(), publicacao, retornoEnvio());
     }
 
     public void criarVaga(FormularioVaga formulario) {

@@ -15,5 +15,7 @@ public class Comentario {
     /** Texto pronto para exibir, ex.: "há 2 horas". */
     public String quando;
     public boolean editado;
+    /** Perfis marcados com "@Nome" no texto. */
+    public List<Mencao> mencoes = new ArrayList<>();
     public List<Comentario> respostas = new ArrayList<>();
 }

@@ -85,6 +85,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".telas.TelaHashtag"
+            android:exported="false" />
+
+        <activity
             android:name=".telas.TelaPerfilUsuario"
             android:exported="false" />
 
